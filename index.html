@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0E7C66">
+<title>زون — منصة عقارية مدعومة بالذكاء الاصطناعي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   زون — نظام التصميم
+   ============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --brand:#0E7C66;
+  --brand-2:#0B5F4E;
+  --brand-soft:#E6F2EF;
+  --gold:#C08A2E;
+  --gold-soft:#FBF3E4;
+  --ink:#0C1A17;
+  --ink-2:#33413E;
+  --muted:#7B8A87;
+  --line:#E3E9E7;
+  --bg:#F2F5F4;
+  --surface:#FFFFFF;
+  --surface-2:#F8FAF9;
+  --ok:#12855F;
+  --ok-soft:#E4F4EE;
+  --warn:#B8790B;
+  --warn-soft:#FDF2DC;
+  --danger:#C0392B;
+  --danger-soft:#FBEAE7;
+  --info:#2B6CB0;
+  --info-soft:#E8F0FA;
+  --r-sm:10px; --r:14px; --r-lg:20px; --r-xl:26px;
+  --sh-1:0 1px 2px rgba(12,26,23,.05), 0 1px 3px rgba(12,26,23,.04);
+  --sh-2:0 4px 16px rgba(12,26,23,.08);
+  --sh-3:0 14px 44px rgba(12,26,23,.16);
+  --ff:"IBM Plex Sans Arabic","Tajawal",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+
+/* حجم افتراضي لكل الأيقونات — القواعد الأخص تتجاوزه */
+svg{width:18px;height:18px;flex:none;display:inline-block;vertical-align:-.28em}
+
+html,body{height:100%}
+body{
+  font-family:var(--ff);
+  background:
+    radial-gradient(1100px 620px at 82% -12%, #0E7C6622, transparent 60%),
+    radial-gradient(900px 520px at 8% 108%, #C08A2E1c, transparent 62%),
+    #EDF1F0;
+  color:var(--ink);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  display:flex; align-items:center; justify-content:center;
+  min-height:100dvh;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer}
+input,textarea,select{width:100%}
+::-webkit-scrollbar{width:0;height:0}
+.hidden{display:none !important}
+
+/* ---------- إطار الجوال ---------- */
+#device{
+  width:min(430px,100vw);
+  height:min(920px,100dvh);
+  background:var(--bg);
+  position:relative;
+  overflow:hidden;
+  display:flex; flex-direction:column;
+  border-radius:38px;
+  box-shadow:var(--sh-3), 0 0 0 10px #0C1A17, 0 0 0 11px #26332F;
+}
+@media (max-width:520px), (max-height:760px){
+  #device{border-radius:0;box-shadow:none;width:100vw;height:100dvh}
+  body{background:var(--bg)}
+}
+#device.wide{width:min(1180px,100vw);height:min(880px,100dvh);border-radius:22px;box-shadow:var(--sh-3)}
+
+.statusbar{
+  height:34px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;font-size:12px;font-weight:600;color:var(--ink);
+  background:var(--surface);
+}
+.statusbar .dots{display:flex;gap:4px;align-items:center;opacity:.75}
+.statusbar .dots i{width:4px;height:4px;border-radius:50%;background:currentColor;display:block}
+
+/* ---------- الهيدر ---------- */
+.appbar{
+  flex:none;background:var(--surface);border-bottom:1px solid var(--line);
+  padding:8px 16px 12px;display:flex;align-items:center;gap:12px;
+}
+.appbar h1{font-size:17px;font-weight:700;letter-spacing:-.2px;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.appbar .sub{font-size:11.5px;color:var(--muted);font-weight:500;display:block;line-height:1.3}
+.iconbtn{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:var(--surface-2);color:var(--ink-2);flex:none;transition:.18s;
+  border:1px solid var(--line);
+}
+.iconbtn:active{transform:scale(.93)}
+.iconbtn.ghost{background:transparent;border-color:transparent}
+.iconbtn .badge{
+  position:absolute;transform:translate(-13px,-13px);
+  min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--danger);
+  color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;
+}
+
+/* ---------- شعار ---------- */
+.logo{display:flex;align-items:center;gap:9px}
+.logo .mark{
+  width:34px;height:34px;border-radius:11px;flex:none;
+  background:linear-gradient(145deg,var(--brand) 0%,var(--brand-2) 100%);
+  display:grid;place-items:center;color:#fff;position:relative;
+  box-shadow:0 4px 12px #0E7C6640;
+}
+.logo .mark svg{width:19px;height:19px}
+.logo .wm{font-size:19px;font-weight:700;letter-spacing:-.3px}
+.logo .wm span{color:var(--brand)}
+
+/* ---------- المحتوى ---------- */
+#view{flex:1;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
+.pad{padding:16px}
+.pad-b{padding-bottom:26px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:10px}
+.row.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.sec-title{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px;margin:2px 0}
+.sec-title .line{flex:1;height:1px;background:var(--line)}
+.sec-title .more{font-size:12px;color:var(--brand);font-weight:600}
+.hint{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* ---------- البطاقات ---------- */
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:14px;box-shadow:var(--sh-1);
+}
+.card.flat{box-shadow:none}
+.card.tap{transition:.18s;cursor:pointer}
+.card.tap:active{transform:scale(.985);box-shadow:var(--sh-2)}
+
+/* ---------- الأزرار ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 18px;border-radius:14px;font-size:14.5px;font-weight:600;
+  background:var(--brand);color:#fff;transition:.18s;white-space:nowrap;
+  box-shadow:0 4px 14px #0E7C6633;
+}
+.btn:active{transform:scale(.97)}
+.btn svg{width:17px;height:17px}
+.btn.block{width:100%}
+.btn.sm{padding:9px 13px;font-size:13px;border-radius:11px;box-shadow:none}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.soft{background:var(--brand-soft);color:var(--brand-2);box-shadow:none}
+.btn.gold{background:linear-gradient(140deg,#D9A340,#B0771F);box-shadow:0 4px 14px #C08A2E40}
+.btn.dark{background:var(--ink);box-shadow:none}
+.btn.danger{background:var(--danger-soft);color:var(--danger);box-shadow:none}
+.btn.wide-gap{gap:10px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+
+/* ---------- الشارات ---------- */
+.chip{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:600;background:var(--surface-2);color:var(--ink-2);
+  border:1px solid var(--line);white-space:nowrap;
+}
+.chip svg{width:13px;height:13px}
+.chip.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.chip.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.chip.danger{background:var(--danger-soft);color:var(--danger);border-color:transparent}
+.chip.info{background:var(--info-soft);color:var(--info);border-color:transparent}
+.chip.gold{background:var(--gold-soft);color:var(--gold);border-color:transparent}
+.chip.brand{background:var(--brand-soft);color:var(--brand-2);border-color:transparent}
+.chip.ai{background:linear-gradient(135deg,#0E7C6618,#C08A2E20);color:var(--brand-2);border-color:#0E7C6633}
+
+/* ---------- الحقول ---------- */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12.5px;font-weight:600;color:var(--ink-2);display:flex;gap:5px;align-items:center}
+.field label .req{color:var(--danger);font-size:13px}
+.control{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:13px;
+  padding:12px 13px;font-size:14px;outline:none;transition:.18s;color:var(--ink);
+  appearance:none;
+}
+.control::placeholder{color:#A7B3B0}
+.control:focus{border-color:var(--brand);box-shadow:0 0 0 3.5px #0E7C6618}
+textarea.control{resize:none;line-height:1.7;min-height:96px}
+select.control{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237B8A87' stroke-width='2.4' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat:no-repeat;background-position:left 12px center;background-size:16px;padding-left:36px;
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+/* اختيار متعدد كأزرار */
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{
+  padding:8px 13px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);
+  font-size:13px;font-weight:600;color:var(--ink-2);transition:.15s;
+}
+.pill.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 10px #0E7C6633}
+.pill:active{transform:scale(.96)}
+
+/* ---------- التبويبات ---------- */
+.tabs{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:14px;border:1px solid var(--line)}
+.tabs button{
+  flex:1;padding:9px 6px;border-radius:11px;font-size:13px;font-weight:600;color:var(--muted);transition:.18s;
+}
+.tabs button.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
+
+/* ---------- شريط التنقل السفلي ---------- */
+.tabbar{
+  flex:none;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);display:flex;padding:7px 6px 10px;
+}
+.tabbar a{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:10.5px;font-weight:600;color:var(--muted);padding:5px 2px;border-radius:12px;transition:.18s;
+}
+.tabbar a svg{width:22px;height:22px;stroke-width:1.9}
+.tabbar a.on{color:var(--brand)}
+.tabbar a.on svg{stroke-width:2.3}
+.tabbar .center{position:relative}
+.tabbar .center .fab{
+  width:46px;height:46px;border-radius:16px;margin-top:-16px;
+  background:linear-gradient(145deg,var(--brand),var(--brand-2));color:#fff;
+  display:grid;place-items:center;box-shadow:0 8px 20px #0E7C6655;
+}
+.tabbar .center .fab svg{width:23px;height:23px;stroke-width:2.4}
+
+/* ---------- بطاقة عقار ---------- */
+.prop{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-1)}
+.prop .ph{
+  height:132px;position:relative;display:grid;place-items:center;color:#ffffff;
+}
+.prop .ph>svg{width:46px;height:46px;opacity:.32}
+.sec-title svg{width:16px;height:16px}
+.note svg{width:15px;height:15px;color:currentColor}
+.thinking svg{width:16px;height:16px}
+.composer .send svg{width:19px;height:19px}
+.av svg{width:18px;height:18px}
+.prop .ph .t{position:absolute;inset:auto 0 0 0;padding:10px 12px;
+  background:linear-gradient(to top,#0C1A17cc,transparent);color:#fff;font-size:12px;font-weight:600;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.prop .ph .tag{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:6px;flex-wrap:wrap}
+.prop .ph .fav{position:absolute;top:10px;inset-inline-end:10px;width:32px;height:32px;border-radius:10px;
+  background:#ffffffe6;display:grid;place-items:center;color:var(--ink-2)}
+.prop .ph .fav.on{color:var(--danger)}
+.prop .bd{padding:12px}
+.prop .price{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.prop .price small{font-size:11.5px;font-weight:500;color:var(--muted)}
+.prop .loc{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-top:2px}
+.prop .specs{display:flex;gap:12px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+  font-size:12px;color:var(--ink-2);font-weight:500}
+.prop .specs span{display:flex;align-items:center;gap:4px}
+.prop .specs svg{width:14px;height:14px;color:var(--muted)}
+
+.ph-1{background:linear-gradient(135deg,#1F5F52,#3E8C79)}
+.ph-2{background:linear-gradient(135deg,#3A506B,#5C7DA3)}
+.ph-3{background:linear-gradient(135deg,#7A5C3E,#B08A5F)}
+.ph-4{background:linear-gradient(135deg,#4A4458,#7A6E92)}
+.ph-5{background:linear-gradient(135deg,#2F6B4F,#5AA37B)}
+.ph-6{background:linear-gradient(135deg,#6B3F3F,#A96B6B)}
+
+/* ---------- الإحصائيات ---------- */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--sh-1)}
+.kpi .n{font-size:21px;font-weight:700;letter-spacing:-.5px;line-height:1.2}
+.kpi .l{font-size:11.5px;color:var(--muted);font-weight:500}
+.kpi .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;margin-bottom:8px}
+.kpi .ic svg{width:16px;height:16px}
+
+/* ---------- شبكة الأدوات ---------- */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tool{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;
+  display:flex;flex-direction:column;gap:8px;text-align:start;box-shadow:var(--sh-1);transition:.18s;
+  position:relative;overflow:hidden;
+}
+.tool:active{transform:scale(.97)}
+.tool .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+.tool .ic svg{width:19px;height:19px}
+.tool .nm{font-size:13.5px;font-weight:700;line-height:1.35}
+.tool .ds{font-size:11px;color:var(--muted);line-height:1.5}
+.tool .cnt{position:absolute;top:12px;inset-inline-end:12px;font-size:11px;font-weight:700;color:var(--muted)}
+
+/* ---------- قائمة صفوف ---------- */
+.list{display:flex;flex-direction:column;gap:9px}
+.item{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;
+  display:flex;gap:11px;align-items:flex-start;box-shadow:var(--sh-1);transition:.16s;
+}
+.item:active{transform:scale(.99)}
+.item .av{
+  width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;
+  font-size:15px;font-weight:700;background:var(--brand-soft);color:var(--brand-2);
+}
+.item .nm{font-size:14px;font-weight:600;line-height:1.4}
+.item .mt{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* ---------- صندوق الذكاء الاصطناعي ---------- */
+.ai-box{
+  border-radius:var(--r-lg);padding:14px;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#0E7C660F,#C08A2E14);
+  border:1px solid #0E7C6626;
+}
+.ai-box .hd{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--brand-2);margin-bottom:8px}
+.ai-box .hd svg{width:16px;height:16px}
+.ai-box p{font-size:13px;line-height:1.85;color:var(--ink-2)}
+.ai-box ul{margin:6px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.9;color:var(--ink-2)}
+
+.thinking{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--brand-2);font-weight:600}
+.thinking .d{display:flex;gap:4px}
+.thinking .d i{width:6px;height:6px;border-radius:50%;background:var(--brand);animation:bl 1.1s infinite}
+.thinking .d i:nth-child(2){animation-delay:.16s}
+.thinking .d i:nth-child(3){animation-delay:.32s}
+@keyframes bl{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+/* ---------- التقييم مطابق / غير مطابق ---------- */
+.fb{display:flex;gap:7px;align-items:center;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.fb .q{font-size:11.5px;color:var(--muted);font-weight:600;margin-inline-end:auto}
+.fb button{
+  display:flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;font-size:12px;font-weight:600;
+  border:1.5px solid var(--line);color:var(--ink-2);background:var(--surface);transition:.15s;
+}
+.fb button svg{width:14px;height:14px}
+.fb button.yes.on{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.fb button.no.on{background:var(--danger-soft);border-color:transparent;color:var(--danger)}
+
+/* ---------- المحادثة ---------- */
+.chat-wrap{display:flex;flex-direction:column;height:100%}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:84%;padding:11px 13px;border-radius:16px;font-size:13.5px;line-height:1.8}
+.msg.bot{background:var(--surface);border:1px solid var(--line);border-start-start-radius:5px;align-self:flex-start;box-shadow:var(--sh-1)}
+.msg.me{background:var(--brand);color:#fff;border-start-end-radius:5px;align-self:flex-end;box-shadow:0 3px 12px #0E7C6633}
+.msg .who{font-size:11px;font-weight:700;color:var(--brand-2);display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.msg .who svg{width:13px;height:13px}
+.msg .cta{margin-top:9px;display:flex;gap:7px;flex-wrap:wrap}
+.composer{flex:none;border-top:1px solid var(--line);background:var(--surface);padding:10px 12px 14px}
+.composer .box{display:flex;gap:8px;align-items:flex-end}
+.composer textarea{
+  flex:1;min-height:44px;max-height:110px;background:var(--surface-2);border:1.5px solid var(--line);
+  border-radius:14px;padding:11px 13px;font-size:14px;outline:none;resize:none;line-height:1.6;
+}
+.composer textarea:focus{border-color:var(--brand)}
+.composer .send{width:44px;height:44px;border-radius:14px;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 12px #0E7C6640}
+.limit{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:8px}
+.limit .bar{width:88px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.limit .bar i{display:block;height:100%;background:var(--brand);border-radius:3px}
+
+/* ---------- شاشة الدخول ---------- */
+.auth{
+  min-height:100%;display:flex;flex-direction:column;padding:26px 20px 24px;
+  background:
+    radial-gradient(700px 380px at 88% -8%, #0E7C6626, transparent 62%),
+    radial-gradient(560px 340px at 4% 100%, #C08A2E22, transparent 60%),
+    var(--surface);
+}
+.auth .brand{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 0 18px}
+.auth .brand .mark{
+  width:66px;height:66px;border-radius:22px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(145deg,var(--brand),var(--brand-2));box-shadow:0 14px 34px #0E7C6647;
+}
+.auth .brand .mark svg{width:34px;height:34px}
+.auth .brand h2{font-size:29px;font-weight:700;letter-spacing:-.6px}
+.auth .brand p{font-size:13px;color:var(--muted);text-align:center;max-width:290px;line-height:1.8}
+.role-card{
+  display:flex;gap:12px;align-items:center;padding:13px;border-radius:var(--r-lg);
+  border:1.5px solid var(--line);background:var(--surface);transition:.18s;text-align:start;box-shadow:var(--sh-1);
+}
+.role-card:active{transform:scale(.98)}
+.role-card.on{border-color:var(--brand);background:#0E7C660A;box-shadow:0 6px 20px #0E7C6622}
+.role-card .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.role-card .ic svg{width:21px;height:21px}
+.role-card .nm{font-size:14.5px;font-weight:700}
+.role-card .ds{font-size:11.5px;color:var(--muted);line-height:1.5}
+.role-card .mk{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;color:transparent}
+.role-card.on .mk{background:var(--brand);border-color:var(--brand);color:#fff}
+.role-card .mk svg{width:13px;height:13px;stroke-width:3}
+
+/* ---------- الطبقات المنبثقة ---------- */
+.sheet-bg{
+  position:absolute;inset:0;background:#0C1A1799;backdrop-filter:blur(2px);
+  display:flex;align-items:flex-end;z-index:60;animation:fade .2s;
+}
+@keyframes fade{from{opacity:0}}
+.sheet{
+  width:100%;max-height:86%;background:var(--surface);border-radius:26px 26px 0 0;
+  display:flex;flex-direction:column;animation:up .26s cubic-bezier(.2,.9,.3,1);overflow:hidden;
+}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet .hd{padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex:none}
+.sheet .hd h3{font-size:15.5px;font-weight:700;flex:1}
+.sheet .bd{padding:16px;overflow-y:auto}
+.sheet .ft{padding:12px 16px 18px;border-top:1px solid var(--line);flex:none;display:flex;gap:9px}
+.grabber{width:38px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 0}
+
+.toast{
+  position:absolute;bottom:92px;inset-inline:16px;background:var(--ink);color:#fff;
+  padding:12px 15px;border-radius:14px;font-size:13px;font-weight:500;z-index:90;
+  box-shadow:var(--sh-3);display:flex;align-items:center;gap:9px;animation:up .22s;
+}
+.toast svg{width:17px;height:17px;flex:none;color:#6EE7B7}
+
+/* ---------- التمهيد ---------- */
+.empty{text-align:center;padding:38px 22px;color:var(--muted)}
+.empty .ic{width:58px;height:58px;border-radius:20px;background:var(--surface-2);display:grid;place-items:center;margin:0 auto 12px;border:1px solid var(--line)}
+.empty .ic svg{width:26px;height:26px;color:var(--muted)}
+.empty h4{font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.empty p{font-size:12.5px;line-height:1.75;max-width:270px;margin:0 auto}
+
+/* ---------- الخطوات ---------- */
+.steps{display:flex;gap:6px;margin-bottom:4px}
+.steps i{height:4px;border-radius:2px;background:var(--line);flex:1;transition:.25s}
+.steps i.on{background:var(--brand)}
+
+/* ---------- لوحة الإدارة ---------- */
+.admin{display:flex;height:100%;background:#0C1A17;color:#E8EFED}
+.admin .side{width:220px;flex:none;background:#0A1614;border-inline-end:1px solid #1E2E2A;padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+.admin .side .lg{display:flex;align-items:center;gap:9px;padding:6px 8px 16px}
+.admin .side .lg .wm{color:#fff;font-size:17px;font-weight:700}
+.admin .side a{padding:10px 12px;border-radius:11px;font-size:13px;font-weight:600;color:#93A5A1;display:flex;gap:9px;align-items:center;transition:.16s}
+.admin .side a svg{width:16px;height:16px}
+.admin .side a.on{background:#12332B;color:#fff}
+.admin .main{flex:1;overflow-y:auto;padding:20px}
+.admin h2{font-size:19px;font-weight:700;color:#fff}
+.admin .card{background:#101F1C;border-color:#1E2E2A;color:#E8EFED;box-shadow:none}
+.admin .kpi{background:#101F1C;border-color:#1E2E2A}
+.admin .kpi .l{color:#8FA29E}
+.admin .kpis{grid-template-columns:repeat(4,1fr)}
+.admin .control{background:#0A1614;border-color:#1E2E2A;color:#E8EFED}
+.admin .hint{color:#8FA29E}
+.admin .sec-title{color:#fff}
+.admin .sec-title .line{background:#1E2E2A}
+.admin .chip{background:#12332B;border-color:transparent;color:#9FE3CE}
+.bar-row{display:flex;align-items:center;gap:10px;font-size:12.5px;margin-bottom:9px}
+.bar-row .lbl{width:104px;flex:none;color:#B8C7C4}
+.bar-row .tr{flex:1;height:9px;background:#0A1614;border-radius:5px;overflow:hidden}
+.bar-row .tr i{display:block;height:100%;background:linear-gradient(90deg,#0E7C66,#3FB795);border-radius:5px}
+.bar-row .v{width:44px;text-align:end;font-weight:700;color:#fff}
+.code{
+  background:#0A1614;border:1px solid #1E2E2A;border-radius:12px;padding:11px 13px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#7FD9BC;
+  direction:ltr;text-align:left;overflow-x:auto;line-height:1.8;white-space:pre;
+}
+.admin .main{padding-bottom:34px}
+@media (max-width:900px){.admin .side{display:none}.admin .kpis{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- متفرقات ---------- */
+.note{
+  border-inline-start:3px solid var(--brand);background:var(--brand-soft);padding:10px 12px;
+  border-radius:0 12px 12px 0;font-size:12.5px;line-height:1.75;color:var(--brand-2);
+}
+.note.gold{border-color:var(--gold);background:var(--gold-soft);color:#8A5F14}
+.note.warn{border-color:var(--warn);background:var(--warn-soft);color:#8A5F14}
+.divider{height:1px;background:var(--line);margin:2px 0}
+.mono-num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<div id="device">
+  <div class="statusbar">
+    <span id="clock" class="mono-num">9:41</span>
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span>زون</span>
+  </div>
+  <div id="chrome"></div>
+  <div id="view"></div>
+  <div id="tabbar"></div>
+  <div id="layer"></div>
+</div>
+
+<script>
+/* ============================================================
+   الأيقونات
+   ============================================================ */
+const I = (n,c="") => {
+  const p = {
+    home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+    grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
+    search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/>',
+    chat:'<path d="M21 12a8 8 0 0 1-8 8H7l-4 3 1-5.2A8 8 0 1 1 21 12Z"/>',
+    user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    box:'<path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>',
+    users:'<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.4 3-5.2 6.5-5.2s6.5 1.8 6.5 5.2"/><path d="M17 7.2a3.2 3.2 0 0 1 0 6"/><path d="M18.6 14.6c2 .7 3.4 2.2 3.4 4.4"/>',
+    key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 2 2-1.5 1.5L21 9.2 18.6 11.6 17 10l-1.6 1.6"/>',
+    inbox:'<path d="M3 12h5l2 3h4l2-3h5"/><path d="M4.6 5.5 3 12v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6l-1.6-6.5A2 2 0 0 0 17.5 4h-11a2 2 0 0 0-1.9 1.5Z"/>',
+    sparkles:'<path d="M12 3.2 13.7 8 18.5 9.7 13.7 11.4 12 16.2 10.3 11.4 5.5 9.7 10.3 8Z"/><path d="M18.6 15.4 19.4 17.6 21.6 18.4 19.4 19.2 18.6 21.4 17.8 19.2 15.6 18.4 17.8 17.6Z"/>',
+    list:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.6" cy="6" r="1.1"/><circle cx="3.6" cy="12" r="1.1"/><circle cx="3.6" cy="18" r="1.1"/>',
+    check:'<path d="m4.5 12.5 5 5L20 7"/>',
+    x:'<path d="M18 6 6 18M6 6l12 12"/>',
+    heart:'<path d="M12 20s-7.5-4.6-7.5-9.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 3C19.5 15.4 12 20 12 20Z"/>',
+    bell:'<path d="M18 9a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16S18 14 18 9Z"/><path d="M10.5 19.5a2 2 0 0 0 3 0"/>',
+    back:'<path d="m9 5 7 7-7 7"/>',
+    chevron:'<path d="m15 5-7 7 7 7"/>',
+    pin:'<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
+    bed:'<path d="M3 18v-9"/><path d="M3 13h18v5"/><path d="M21 18v-4"/><circle cx="7.5" cy="10" r="1.8"/><path d="M11 12V9.6a1 1 0 0 1 1-1h6a3 3 0 0 1 3 3V13"/>',
+    ruler:'<rect x="2.5" y="8" width="19" height="8" rx="2"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/>',
+    building:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M10 21v-3h4v3"/>',
+    phone:'<path d="M6 3h3l2 5-2.2 1.4a12 12 0 0 0 5.8 5.8L16 13l5 2v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4 5.2 2 2 0 0 1 6 3Z"/>',
+    edit:'<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14.5 6.5 3 3"/>',
+    eye:'<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+    eyeoff:'<path d="M4 4l16 16"/><path d="M9.9 5.9A9.7 9.7 0 0 1 12 5.8c6 0 9.5 6.2 9.5 6.2a17 17 0 0 1-3.5 4.2"/><path d="M6.2 7.9A17 17 0 0 0 2.5 12S6 18.2 12 18.2a9.6 9.6 0 0 0 3.4-.6"/>',
+    shield:'<path d="M12 3 5 6v5.5c0 4.6 3 8 7 9.5 4-1.5 7-4.9 7-9.5V6Z"/><path d="m9.2 12 2 2 3.6-3.8"/>',
+    chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    task:'<rect x="4" y="4" width="16" height="17" rx="2.5"/><path d="m8.5 11 2 2 4-4.2"/><path d="M8.5 16.5h7"/><path d="M9 4V2.6h6V4"/>',
+    star:'<path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8Z"/>',
+    filter:'<path d="M3 5h18l-7 8v6l-4 2v-8Z"/>',
+    doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+    money:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/>',
+    send:'<path d="M21 3 3 10.5l7 3 3 7Z"/><path d="m10 13.5 4-4"/>',
+    logout:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h9"/>',
+    pause:'<rect x="7" y="5" width="3.4" height="14" rx="1.2"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.2"/>',
+    play:'<path d="M7 4.5 19 12 7 19.5Z"/>',
+    settings:'<circle cx="12" cy="12" r="3.2"/><path d="M20 13.2v-2.4l-2.1-.5a6.3 6.3 0 0 0-.7-1.7l1.1-1.8-1.7-1.7-1.8 1.1a6.3 6.3 0 0 0-1.7-.7L12.6 3.4h-2.4L9.7 5.5a6.3 6.3 0 0 0-1.7.7L6.2 5.1 4.5 6.8l1.1 1.8a6.3 6.3 0 0 0-.7 1.7L4 10.8v2.4l2.1.5c.2.6.4 1.2.7 1.7l-1.1 1.8 1.7 1.7 1.8-1.1c.5.3 1.1.5 1.7.7l.5 2.1h2.4l.5-2.1c.6-.2 1.2-.4 1.7-.7l1.8 1.1 1.7-1.7-1.1-1.8c.3-.5.5-1.1.7-1.7Z"/>',
+    handshake:'<path d="M5 4.5h9.5L19 9v10.5H5Z"/><path d="M14.5 4.5V9H19"/><path d="m8.5 13.5 2 2 4-4.3"/>',
+    briefcase:'<rect x="2.8" y="7.5" width="18.4" height="12.7" rx="2.6"/><path d="M8.6 7.5V6.2a2 2 0 0 1 2-2h2.8a2 2 0 0 1 2 2v1.3"/><path d="M2.8 12.6h18.4"/><path d="M10.4 12.6h3.2"/>',
+    target:'<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
+    layers:'<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
+    db:'<ellipse cx="12" cy="6" rx="8" ry="3.2"/><path d="M4 6v12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V6"/><path d="M4 12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/>',
+    trash:'<path d="M4.5 7h15"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l1 13h9l1-13"/>',
+    camera:'<path d="M3 8.5h3.5L8 6h8l1.5 2.5H21v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5Z"/><circle cx="12" cy="13.5" r="3.4"/>',
+    lock:'<rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/>',
+    zap:'<path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13Z"/>',
+    globe:'<circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2"/><path d="M12 3.4a14 14 0 0 1 0 17.2 14 14 0 0 1 0-17.2Z"/>',
+    logo:'<path d="M5.5 5.5h13l-13 13h13" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+  }[n] || '';
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="${c}">${p}</svg>`;
+};
+
+/* ============================================================
+   البيانات التجريبية
+   ============================================================ */
+const CITIES = ["الرياض","جدة","الدمام","مكة المكرمة","المدينة المنورة","الخبر","الطائف","أبها"];
+const DISTRICTS = {
+  "الرياض":["العليا","الملقا","النرجس","حطين","الياسمين","القيروان","الصحافة","المونسية","قرطبة","الرمال"],
+  "جدة":["الشاطئ","الروضة","الحمراء","السلامة","أبحر الشمالية","الزهراء"],
+  "الدمام":["الشاطئ","الفيصلية","النزهة","الجامعيين"],
+  "مكة المكرمة":["العزيزية","الشوقية","النسيم"],
+  "المدينة المنورة":["الحرم","العزيزية","الدفاع"],
+  "الخبر":["الحزام الذهبي","العقربية","اليرموك"],
+  "الطائف":["الحوية","شهار","الشفا"],
+  "أبها":["المنسك","الوردتين","السد"]
+};
+const TYPES = ["شقة","فيلا","أرض","دور","عمارة","محل تجاري","مكتب","استراحة","مستودع"];
+
+const P = (o)=>Object.assign({
+  rooms:"-", area:"-", age:"جديد", deed:"صك إلكتروني", bank:true, status:"active", ph:"ph-1", views:0, favs:0
+},o);
+
+const DB = {
+  published:[
+    P({id:1, type:"شقة", city:"الرياض", district:"العليا", price:950000, rooms:3, area:150, age:"3 سنوات", bank:true, ph:"ph-1", views:412, favs:23,
+       raw:"شقه بحي العليا ٣ غرف وصاله ومطبخ راكب مكيفات اسبلت الدور الثالث مصعد موقف خاص السعر قابل للتفاوض البيع كاش او بنك",
+       ai:"شقة سكنية في حي العليا بمدينة الرياض، مكوّنة من 3 غرف نوم وصالة ومطبخ، بمساحة 150 م². تقع في الدور الثالث ضمن عمارة مزوّدة بمصعد وموقف خاص. مؤثثة بمكيفات سبليت ومطبخ راكب. عمر العقار 3 سنوات، الصك إلكتروني، ويقبل التمويل البنكي، والسعر قابل للتفاوض."}),
+    P({id:2, type:"فيلا", city:"الرياض", district:"الملقا", price:2750000, rooms:6, area:400, age:"جديد", bank:true, ph:"ph-2", views:820, favs:64,
+       raw:"فيلا درج داخلي وشقه بالملقا تشطيب سوبر ديلوكس مدخلين واجهه حجر",
+       ai:"فيلا سكنية جديدة في حي الملقا بمدينة الرياض، بمساحة 400 م² وتصميم درج داخلي مع شقة ملحقة. تشطيب سوبر ديلوكس بواجهة حجر ومدخلين مستقلين. تتكوّن من 6 غرف، الصك إلكتروني، وتقبل التمويل البنكي."}),
+    P({id:3, type:"أرض", city:"الرياض", district:"النرجس", price:1450000, area:600, age:"—", bank:false, ph:"ph-3", views:295, favs:11, status:"paused",
+       raw:"ارض بالنرجس ٦٠٠ متر شارع ٢٠ شمالي على المخطط مباشره من المالك",
+       ai:"أرض سكنية في حي النرجس بمدينة الرياض، بمساحة 600 م²، تقع على شارع عرض 20 م باتجاه شمالي. معروضة مباشرة من المالك، والصك إلكتروني، والبيع كاش دون تمويل بنكي."}),
+    P({id:4, type:"دور", city:"جدة", district:"الروضة", price:1180000, rooms:5, area:280, age:"5 سنوات", bank:true, ph:"ph-4", views:187, favs:9,
+       raw:"دور علوي بالروضه جده مدخل مستقل ٥ غرف",
+       ai:"دور علوي في حي الروضة بمدينة جدة، بمساحة 280 م² ويضم 5 غرف مع مدخل مستقل. عمر العقار 5 سنوات، الصك إلكتروني، ويقبل التمويل البنكي."}),
+    P({id:5, type:"شقة", city:"الرياض", district:"الياسمين", price:780000, rooms:3, area:135, age:"سنة", bank:true, ph:"ph-5", views:530, favs:41, status:"sold",
+       raw:"شقه بالياسمين ٣ غرف تمليك جديده",
+       ai:"شقة تمليك جديدة في حي الياسمين بمدينة الرياض، بمساحة 135 م² وتتكوّن من 3 غرف. عمر العقار سنة واحدة، الصك إلكتروني، وتقبل التمويل البنكي."}),
+    P({id:6, type:"عمارة", city:"الدمام", district:"الفيصلية", price:4200000, rooms:12, area:750, age:"8 سنوات", bank:true, ph:"ph-6", views:143, favs:6,
+       raw:"عماره استثماريه بالفيصليه ١٢ شقه دخل سنوي ٢٨٠ الف",
+       ai:"عمارة استثمارية في حي الفيصلية بمدينة الدمام، بمساحة 750 م² وتضم 12 شقة. الدخل السنوي التقديري 280,000 ريال. عمر العقار 8 سنوات، الصك إلكتروني، وتقبل التمويل البنكي."})
+  ],
+  inventory:[
+    {id:101, type:"فيلا", city:"الرياض", district:"حطين", price:3400000, area:450, ph:"ph-2",
+     note:"المالك ما يبي تسويق علني، يبي مشتري جاد كاش فقط. متاح للمعاينة بعد العصر."},
+    {id:102, type:"أرض", city:"الرياض", district:"القيروان", price:2100000, area:750, ph:"ph-3",
+     note:"أرض زاوية على شارعين، المالك مسافر ووكيله يتابع. السعر فيه مجال ١٠٠ ألف."},
+    {id:103, type:"شقة", city:"الرياض", district:"الصحافة", price:690000, area:120, ph:"ph-1",
+     note:"معروضة من مالك آخر بنفس العمارة بسعر أعلى، أنا عندي أرخص."}
+  ],
+  clients:[
+    {id:1, name:"أبو فيصل", phone:"0555000111", type:"شقة", city:"الرياض", district:"العليا", budget:"900 ألف – مليون", tag:"كاش",
+     notes:[
+       {cat:"كاش", txt:"العميل جاهز كاش ولا يحتاج تمويل، يبي إفراغ سريع.", date:"12 أغسطس"},
+       {cat:"معاينة", txt:"عاين شقة العليا وأعجبته لكن يبي الدور الأرضي.", date:"13 أغسطس"},
+       {cat:"رفض", txt:"رفض عرض النرجس — السبب: بعيد عن مدرسة أولاده.", date:"14 أغسطس"}
+     ]},
+    {id:2, name:"م. سارة الحربي", phone:"0533444222", type:"فيلا", city:"الرياض", district:"الملقا", budget:"2.5 – 3 مليون", tag:"بنك",
+     notes:[
+       {cat:"تمويل", txt:"معتمدة من الراجحي بمبلغ 2.7 مليون، الدفعة الأولى جاهزة.", date:"10 أغسطس"},
+       {cat:"متابعة", txt:"تبي فيلا درج داخلي بس، ما تبي درج صالة.", date:"11 أغسطس"}
+     ]},
+    {id:3, name:"خالد العتيبي", phone:"0501234567", type:"أرض", city:"الرياض", district:"النرجس", budget:"1.2 – 1.5 مليون", tag:"متردد",
+     notes:[
+       {cat:"رفض", txt:"رفض أرض القيروان — السبب: السعر أعلى من السوق بتقديره.", date:"9 أغسطس"}
+     ]}
+  ],
+  owners:[
+    {id:1, name:"أبو عبدالعزيز", phone:"0556677889", prop:"فيلا الملقا",
+     notes:[
+       {cat:"تفضيل", txt:"المالك يفضّل عميل كاش، ما يبي ينتظر إجراءات بنك.", date:"8 أغسطس"},
+       {cat:"سعر", txt:"مستعد ينزل 50 ألف إذا الإفراغ خلال أسبوع.", date:"12 أغسطس"}
+     ]},
+    {id:2, name:"شركة ركن التطوير", phone:"0112223344", prop:"عمارة الفيصلية",
+     notes:[
+       {cat:"تفويض", txt:"تفويض تسويق حصري لمدة 3 أشهر موثّق.", date:"1 أغسطس"}
+     ]}
+  ],
+  myRequests:[
+    {id:1, title:"مطلوب شقة 3 غرف — العليا", city:"الرياض", district:"العليا", type:"شقة", budget:"حتى مليون", status:"نشط", offers:7, date:"قبل يومين"},
+    {id:2, title:"مطلوب أرض 600م — شمال الرياض", city:"الرياض", district:"النرجس", type:"أرض", budget:"1.2 – 1.6 مليون", status:"مكتمل", offers:12, date:"قبل أسبوع"}
+  ],
+  areaRequests:[
+    {id:11, who:"باحث — الرياض", type:"شقة", district:"العليا", budget:"800 – 950 ألف", rooms:3, when:"قبل 20 دقيقة",
+     txt:"أبي شقة ٣ غرف بالعليا أو قريب منها، يفضّل دور أرضي وفيها مصعد، ميزانيتي لين ٩٥٠ ألف."},
+    {id:12, who:"باحث — الرياض", type:"فيلا", district:"الملقا", budget:"2.4 – 2.9 مليون", rooms:6, when:"قبل ساعة",
+     txt:"أدور فيلا درج داخلي بالملقا أو حطين، تشطيب ممتاز وجاهزة للسكن."},
+    {id:13, who:"باحث — الرياض", type:"أرض", district:"القيروان", budget:"1.8 – 2.2 مليون", rooms:"-", when:"قبل 3 ساعات",
+     txt:"أبي أرض زاوية بالقيروان للبناء، مساحة من ٦٠٠ لين ٨٠٠ متر."}
+  ],
+  tasks:[
+    {id:1, txt:"متابعة أبو فيصل بخصوص شقة العليا", cat:"متابعة عميل", done:false, due:"اليوم"},
+    {id:2, txt:"تصوير فيلا الملقا وتجهيز الإعلان", cat:"تصوير", done:true, due:"أمس"},
+    {id:3, txt:"إحضار صك أرض النرجس من المالك", cat:"أوراق", done:false, due:"غداً"},
+    {id:4, txt:"الرد على طلبات المستخدمين في المنطقة", cat:"متابعة عميل", done:false, due:"اليوم"},
+    {id:5, txt:"تحديث أسعار المخزون بعد ارتفاع السوق", cat:"تسعير", done:false, due:"الأحد"}
+  ],
+  matchingBrokers:[
+    {id:1, name:"عبدالله القحطاني", phone:"0551122334", office:"مكتب دار الوسام", matches:6, city:"الرياض"},
+    {id:2, name:"نواف الشمري", phone:"0567788990", office:"وسيط فرد", matches:4, city:"الرياض"},
+    {id:3, name:"مؤسسة إتقان العقارية", phone:"0114455667", office:"منشأة", matches:9, city:"الرياض"}
+  ],
+  matchingSeekers:[
+    {id:1, label:"باحث #4821", budget:"850 – 1.05 مليون", type:"شقة", district:"العليا", rooms:3, score:96,
+     txt:"يبي شقة ٣ غرف تسليم فوري، يفضّل قرب المدارس ومع موقف خاص."},
+    {id:2, label:"باحث #5107", budget:"900 ألف – 1.2 مليون", type:"شقة", district:"الصحافة", rooms:3, score:88,
+     txt:"يبحث عن شقة تمليك بمشروع جديد، يقبل على المخطط إذا التسليم خلال سنة."},
+    {id:3, label:"باحث #5390", budget:"1 – 1.3 مليون", type:"دور", district:"النرجس", rooms:4, score:74,
+     txt:"يبي دور علوي مدخل مستقل، عنده تمويل معتمد من البنك."}
+  ],
+  notifications:[
+    {t:"طلب جديد في منطقتك", d:"باحث نزل طلب شقة 3 غرف في العليا — يطابق عرضين عندك", w:"قبل 20 دقيقة", i:"inbox", c:"brand"},
+    {t:"إعلانك على وشك الإيقاف", d:"تجديد أسبوعي مطلوب لإعلان «فيلا الملقا» خلال 18 ساعة", w:"قبل ساعتين", i:"bell", c:"warn"},
+    {t:"مطابقة جديدة", d:"3 وسطاء لديهم عملاء يطابقون مشروعك في النرجس", w:"أمس", i:"target", c:"ok"}
+  ]
+};
+
+/* الأدوار */
+const ROLES = {
+  broker:{name:"وسيط عقاري", short:"وسيط", desc:"فرد أو منشأة — إدارة عملاء وملاك ومخزون وإعلانات", ic:"briefcase", color:"var(--brand)", bg:"var(--brand-soft)"},
+  developer:{name:"مطور عقاري", short:"مطور", desc:"كل أدوات الوسيط + مساعد المطابقة وعقد تسويق حصري", ic:"building", color:"#8A5F14", bg:"var(--gold-soft)"},
+  owner:{name:"مالك فرد", short:"مالك", desc:"انشر عقارك برخصة إعلانية موثّقة من هيئة العقار", ic:"key", color:"var(--info)", bg:"var(--info-soft)"},
+  seeker:{name:"باحث عن عقار", short:"باحث", desc:"مساعد مطابقة يفهم رغبتك ويقترح عليك بدقة", ic:"search", color:"#6B4EA8", bg:"#F0EBFA"}
+};
+
+/* الأدوات لكل دور */
+const TOOLS = [
+  {k:"matching",  n:"مساعد المطابقة", d:"يطابق رغبتك بالعروض والعملاء", ic:"target",    c:"#6B4EA8", bg:"#F0EBFA", roles:["seeker","developer"], badge:"AI"},
+  {k:"semantic",  n:"البحث الدلالي",  d:"اكتب رغبتك بلغتك الطبيعية",     ic:"sparkles",  c:"var(--brand)", bg:"var(--brand-soft)", roles:["broker","developer","owner","seeker"], badge:"AI"},
+  {k:"inventory", n:"المخزون",        d:"عروضك غير المنشورة — خاص بك",   ic:"box",       c:"#8A5F14", bg:"var(--gold-soft)", roles:["broker","developer"]},
+  {k:"clients",   n:"إدارة العملاء",  d:"عملاؤك وملاحظاتهم وتلخيصها",     ic:"users",     c:"var(--info)", bg:"var(--info-soft)", roles:["broker","developer"]},
+  {k:"owners",    n:"إدارة الملاك",   d:"ملاك عقاراتك وتفضيلاتهم",        ic:"key",       c:"#0F766E", bg:"#DFF3F0", roles:["broker","developer"]},
+  {k:"requests",  n:"طلباتي",         d:"طلباتك وطلبات المستخدمين",       ic:"inbox",     c:"#B85C38", bg:"#FBEDE7", roles:["broker","developer","owner","seeker"]},
+  {k:"listings",  n:"العروض المنشورة",d:"إعلاناتك مع إيقاف مؤقت",         ic:"layers",    c:"var(--brand)", bg:"var(--brand-soft)", roles:["broker","developer","owner"]},
+  {k:"favorites", n:"المفضلة",        d:"العروض التي حفظتها",             ic:"heart",     c:"var(--danger)", bg:"var(--danger-soft)", roles:["seeker"]},
+  {k:"tasks",     n:"مهامي",          d:"مهامك اليومية مع تلخيص ذكي",     ic:"task",      c:"#4A5568", bg:"#EDF0F4", roles:["broker","developer","owner","seeker"]}
+];
+
+/* ============================================================
+   الحالة
+   ============================================================ */
+const S = {
+  role:null,
+  tab:"home",
+  stack:[],
+  onboarded:false,
+  prefs:{city:"الرياض", district:"العليا", type:"شقة", budget:"900000", rooms:"3"},
+  favs:new Set([1]),
+  feedback:{},
+  chatCount:3,
+  chat:[
+    {me:false, t:"هلا والله 👋 أنا مساعدك في زون. اسألني عن أي شي بالسوق العقاري — أسعار الأحياء، الصكوك، التمويل، أو إجراءات الإفراغ."},
+    {me:true,  t:"وش الفرق بين الصك الإلكتروني والصك القديم؟"},
+    {me:false, t:"الصك الإلكتروني صادر من منصة كتابة العدل ومربوط بهوية المالك ومساحة موثّقة، والتحقق منه يتم بثوانٍ. الصك القديم (الورقي) يحتاج تحديث وتحويل لإلكتروني قبل الإفراغ، وأحياناً يطلع فيه فرق بالمساحة عن الواقع.\n\nنصيحة من السوق: لا تدفع عربون على عقار صكه ما زال ورقي إلا بعد التحديث — عشان لا تعلق."}
+  ],
+  toast:null
+};
+
+const $ = (s,r=document)=>r.querySelector(s);
+const money = n => Number(n).toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ============================================================
+   التنقل
+   ============================================================ */
+function go(screen, params={}, push=true){
+  if(push && S.stack.length && S.stack[S.stack.length-1].s !== screen) S.stack.push({s:screen,p:params});
+  else if(!S.stack.length) S.stack.push({s:screen,p:params});
+  else S.stack[S.stack.length-1] = {s:screen,p:params};
+  render();
+}
+function open(screen, params={}){ S.stack.push({s:screen,p:params}); render(); $("#view").scrollTop=0; }
+function back(){ if(S.stack.length>1){ S.stack.pop(); render(); } }
+function tab(t){ S.tab=t; S.stack=[{s:t,p:{}}]; render(); $("#view").scrollTop=0; }
+function cur(){ return S.stack[S.stack.length-1] || {s:"home",p:{}}; }
+
+function toast(msg){
+  S.toast = msg; renderLayer();
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>{ S.toast=null; renderLayer(); }, 2400);
+}
+
+/* ============================================================
+   العرض الرئيسي
+   ============================================================ */
+function render(){
+  const c = cur();
+  const dev = $("#device");
+
+  if(c.s === "admin"){ dev.classList.add("wide"); } else { dev.classList.remove("wide"); }
+
+  const isFull = ["auth","onboarding","admin"].includes(c.s);
+  $("#chrome").innerHTML = isFull ? "" : chrome(c);
+  $("#tabbar").innerHTML = isFull ? "" : tabbar();
+  $("#view").innerHTML   = (SCREENS[c.s] || SCREENS.home)(c.p);
+  renderLayer();
+  bind();
+}
+
+function renderLayer(){
+  $("#layer").innerHTML = S.toast
+    ? `<div class="toast">${I("check")}<span>${esc(S.toast)}</span></div>` : "";
+}
+
+const TITLES = {
+  home:"", services:"الخدمات والمساعدون", search:"البحث الدلالي", chat:"الشات العام", account:"حسابي",
+  inventory:"المخزون", clients:"إدارة العملاء", owners:"إدارة الملاك",
+  requests:"طلباتي", listings:"العروض العقارية المنشورة", tasks:"مهامي",
+  matching:"مساعد المطابقة", semantic:"البحث الدلالي", favorites:"المفضلة",
+  publish:"نشر عقار جديد", client:"ملف العميل", owner:"ملف المالك",
+  property:"تفاصيل العقار", packages:"الباقات والاشتراك", notifications:"الإشعارات",
+  settings:"الإعدادات", newRequest:"رفع طلب بحث"
+};
+
+function chrome(c){
+  const root = ["home","services","search","chat","account"].includes(c.s);
+  const r = ROLES[S.role];
+  if(root && c.s==="home"){
+    return `<div class="appbar">
+      <div class="logo grow">
+        <div class="mark">${I("logo")}</div>
+        <div>
+          <div class="wm">زو<span>ن</span></div>
+          <span class="sub">${r.name} · ${S.prefs.city}</span>
+        </div>
+      </div>
+      <button class="iconbtn" data-go="notifications">${I("bell")}<span class="badge">3</span></button>
+      <button class="iconbtn" data-tab="account">${I("user")}</button>
+    </div>`;
+  }
+  const canBack = S.stack.length>1;
+  return `<div class="appbar">
+    ${canBack?`<button class="iconbtn ghost" data-back>${I("back")}</button>`:""}
+    <h1>${esc(TITLES[c.s]||"")}${SUBTITLE[c.s]?`<span class="sub">${SUBTITLE[c.s]}</span>`:""}</h1>
+    ${c.s==="listings"?`<button class="iconbtn" data-go="publish">${I("plus")}</button>`:""}
+  </div>`;
+}
+const SUBTITLE = {
+  services:"كل أدواتك في مكان واحد",
+  search:"صفّ الخانات ثم اكتب رغبتك",
+  chat:"معلومات عقارية بلهجتنا — 10 رسائل يومياً",
+  inventory:"خاص بك — لا يظهر لأي مستخدم",
+  clients:"يغذّي محرك المطابقة الداخلي",
+  matching:"صفر هلوسة — خانات منظمة أولاً",
+  semantic:"صفّ الخانات ثم اكتب رغبتك"
+};
+
+function tabbar(){
+  const t = S.tab;
+  const on = k => t===k ? "on" : "";
+  const showPublish = ["broker","developer","owner"].includes(S.role);
+  return `<div class="tabbar">
+    <a class="${on('home')}" data-tab="home">${I("home")}<span>الرئيسية</span></a>
+    <a class="${on('services')}" data-tab="services">${I("grid")}<span>الخدمات</span></a>
+    ${showPublish
+      ? `<a class="center" data-go="publish"><span class="fab">${I("plus")}</span><span>نشر</span></a>`
+      : `<a class="center" data-go="matching"><span class="fab">${I("target")}</span><span>مطابقة</span></a>`}
+    <a class="${on('search')}" data-tab="search">${I("search")}<span>البحث</span></a>
+    <a class="${on('chat')}" data-tab="chat">${I("chat")}<span>المحادثة</span></a>
+  </div>`;
+}
+
+/* ============================================================
+   مكونات مشتركة
+   ============================================================ */
+function propCard(p, opts={}){
+  const st = {active:["chip ok","منشور"], paused:["chip warn","موقوف مؤقتاً"], sold:["chip danger","تم البيع"]}[p.status] || ["chip","—"];
+  return `<div class="prop" data-open-prop="${p.id}">
+    <div class="ph ${p.ph}">
+      ${I("building","")}
+      <div class="tag">
+        <span class="chip" style="background:#ffffffe8;border-color:transparent">${esc(p.type)}</span>
+        ${opts.status!==false?`<span class="${st[0]}" style="${p.status==='active'?'background:#ffffffe8;color:var(--ok)':''}">${st[1]}</span>`:""}
+      </div>
+      ${opts.fav!==false?`<button class="fav ${S.favs.has(p.id)?'on':''}" data-fav="${p.id}">${I("heart")}</button>`:""}
+      <div class="t"><span>${esc(p.district)} · ${esc(p.city)}</span><span>${p.views} مشاهدة</span></div>
+    </div>
+    <div class="bd">
+      <div class="row between">
+        <div class="price">${money(p.price)} <small>ريال</small></div>
+        ${p.bank?`<span class="chip brand">يقبل البنك</span>`:`<span class="chip">كاش فقط</span>`}
+      </div>
+      <div class="specs">
+        ${p.rooms!=="-"?`<span>${I("bed")}${p.rooms} غرف</span>`:""}
+        <span>${I("ruler")}${p.area} م²</span>
+        <span>${I("doc")}${esc(p.age)}</span>
+      </div>
+      ${opts.actions||""}
+    </div>
+  </div>`;
+}
+
+function feedbackBar(id){
+  const f = S.feedback[id];
+  return `<div class="fb">
+    <span class="q">هل العرض مطابق لطلبك؟</span>
+    <button class="yes ${f==='yes'?'on':''}" data-fb="${id}" data-v="yes">${I("check")}مطابق</button>
+    <button class="no ${f==='no'?'on':''}" data-fb="${id}" data-v="no">${I("x")}غير مطابق</button>
+  </div>
+  ${f==='no'?`<div class="field" style="margin-top:9px">
+      <input class="control" placeholder="وش السبب؟ (يدرّب النموذج على نيتك)" data-reason="${id}">
+    </div>`:""}`;
+}
+
+function aiBox(title, body, tone=""){
+  return `<div class="ai-box ${tone}">
+    <div class="hd">${I("sparkles")}${esc(title)}</div>${body}
+  </div>`;
+}
+
+function emptyState(ic,h,p,btn=""){
+  return `<div class="empty"><div class="ic">${I(ic)}</div><h4>${esc(h)}</h4><p>${esc(p)}</p>${btn?`<div style="margin-top:14px">${btn}</div>`:""}</div>`;
+}
+
+function fieldSel(label,name,opts,val,req=true){
+  return `<div class="field">
+    <label>${esc(label)} ${req?'<span class="req">*</span>':''}</label>
+    <select class="control" name="${name}">
+      ${opts.map(o=>`<option ${o===val?"selected":""}>${esc(o)}</option>`).join("")}
+    </select>
+  </div>`;
+}
+
+/* ============================================================
+   الشاشات
+   ============================================================ */
+const SCREENS = {};
+
+/* ---------- الدخول واختيار الدور ---------- */
+SCREENS.auth = () => `
+<div class="auth">
+  <div class="brand">
+    <div class="mark">${I("logo")}</div>
+    <h2>زون</h2>
+    <p>منصة عقارية سعودية يعمل فيها الذكاء الاصطناعي كوسيط احترافي — لا يتكلم، بل يحلّل ويطابق ويقترح.</p>
+  </div>
+
+  <div class="stack" style="margin-top:6px">
+    <div class="row" style="gap:8px">
+      <span class="chip ai">${I("shield")}صفر هلوسة</span>
+      <span class="chip ai">${I("db")}خانات منظمة</span>
+      <span class="chip ai">${I("target")}مطابقة دقيقة</span>
+    </div>
+
+    <div class="sec-title" style="margin-top:10px">اختر دورك للدخول<span class="line"></span></div>
+
+    ${Object.entries(ROLES).map(([k,r])=>`
+      <button class="role-card ${S.role===k?'on':''}" data-role="${k}">
+        <span class="ic" style="background:${r.bg};color:${r.color}">${I(r.ic)}</span>
+        <span class="grow">
+          <span class="nm" style="display:block">${r.name}</span>
+          <span class="ds" style="display:block">${r.desc}</span>
+        </span>
+        <span class="mk">${I("check")}</span>
+      </button>`).join("")}
+  </div>
+
+  <div style="flex:1"></div>
+  <div class="stack" style="margin-top:18px">
+    <button class="btn block" data-login ${S.role?"":"disabled"}>
+      ${I("logout")} دخول بحساب النفاذ الوطني
+    </button>
+    <button class="btn ghost block" data-go-admin>${I("shield")} دخول لوحة الإدارة (superadmin)</button>
+    <p class="hint" style="text-align:center">بالدخول أنت توافق على الشروط وسياسة الخصوصية · مرخّصة من الهيئة العامة للعقار</p>
+  </div>
+</div>`;
+
+/* ---------- صفحة الباحث الإلزامية ---------- */
+SCREENS.onboarding = () => `
+<div class="pad stack" style="padding-top:22px">
+  <div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+  <div>
+    <h2 style="font-size:22px;font-weight:700;letter-spacing:-.4px">قبل ما تدخل… عرّفنا على رغبتك</h2>
+    <p class="hint" style="margin-top:6px">هذي الخانات إلزامية وتنحفظ في ملفك، وهي الي تخلي مساعد المطابقة يشتغل لك بدقة ويوصّل طلبك للمطورين والوسطاء المناسبين. تقدر تعدّلها في أي وقت من الإعدادات.</p>
+  </div>
+
+  <div class="card stack" style="gap:12px">
+    ${fieldSel("المدينة","city",CITIES,S.prefs.city)}
+    ${fieldSel("الحي","district",DISTRICTS[S.prefs.city],S.prefs.district)}
+    ${fieldSel("نوع العقار","type",TYPES,S.prefs.type)}
+    <div class="grid2">
+      <div class="field">
+        <label>الميزانية (ريال) <span class="req">*</span></label>
+        <input class="control" name="budget" inputmode="numeric" value="${S.prefs.budget}" placeholder="مثال: 950000">
+      </div>
+      <div class="field">
+        <label>عدد الغرف <span class="req">*</span></label>
+        <select class="control" name="rooms">
+          ${["1","2","3","4","5","6+"].map(o=>`<option ${o===S.prefs.rooms?"selected":""}>${o}</option>`).join("")}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">${I("shield")} تُحفظ في <b>buyer_preferences</b> حتى بدون اشتراك مدفوع — لأن هدفها تغذية محرك المطابقة، مو بيع الاشتراك.</div>
+
+  <button class="btn block" data-finish-onboarding>${I("check")} حفظ ودخول المنصة</button>
+</div>`;
+
+/* ---------- الرئيسية ---------- */
+SCREENS.home = () => {
+  const r = S.role;
+  const kpis = {
+    broker:[["12","إعلان نشط","box","var(--brand)","var(--brand-soft)"],["38","عميل مسجّل","users","var(--info)","var(--info-soft)"],["7","طلب في منطقتك","inbox","#B85C38","#FBEDE7"],["4","مهام اليوم","task","#4A5568","#EDF0F4"]],
+    developer:[["3","مشاريع نشطة","building","#8A5F14","var(--gold-soft)"],["24","باحث مطابق","target","#6B4EA8","#F0EBFA"],["19","عميل عند الوسطاء","users","var(--info)","var(--info-soft)"],["2.5%","عمولة العقد","money","var(--brand)","var(--brand-soft)"]],
+    owner:[["2","إعلان نشط","layers","var(--brand)","var(--brand-soft)"],["413","مشاهدة","eye","var(--info)","var(--info-soft)"],["9","إضافة للمفضلة","heart","var(--danger)","var(--danger-soft)"],["1","طلب مطابق","inbox","#B85C38","#FBEDE7"]],
+    seeker:[["18","عرض مطابق","target","#6B4EA8","#F0EBFA"],["5","في المفضلة","heart","var(--danger)","var(--danger-soft)"],["1","طلب بحث نشط","inbox","#B85C38","#FBEDE7"],["3","مهام","task","#4A5568","#EDF0F4"]]
+  }[r];
+
+  const quick = TOOLS.filter(t=>t.roles.includes(r)).slice(0,4);
+  const feed = DB.published.filter(p=>p.status!=="sold").slice(0,3);
+
+  return `<div class="pad stack pad-b">
+
+  ${r==="seeker" ? `<div class="card" style="background:linear-gradient(140deg,#6B4EA810,#0E7C6610);border-color:#6B4EA833">
+      <div class="row">
+        <div class="ic" style="width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#F0EBFA;color:#6B4EA8">${I("target")}</div>
+        <div class="grow">
+          <div style="font-size:14px;font-weight:700">رغبتك محفوظة ومفعّلة</div>
+          <div class="hint">${esc(S.prefs.type)} · ${esc(S.prefs.district)} · حتى ${money(S.prefs.budget)} ريال</div>
+        </div>
+        <button class="btn sm soft" data-go="settings">تعديل</button>
+      </div>
+    </div>` : ""}
+
+  ${r==="developer" ? `<div class="card" style="background:linear-gradient(140deg,#C08A2E14,#0E7C6610);border-color:#C08A2E44">
+      <div class="row between" style="margin-bottom:8px">
+        <div class="row" style="gap:8px"><span class="chip gold">${I("handshake")}عقد تسويق حصري</span></div>
+        <span class="chip">2.5% بعد البيع فقط</span>
+      </div>
+      <p class="hint">ما ناخذ شيء قبل إتمام البيع — سواء بعت عبر زون أو خارجها. خدماتك مفتوحة بدون اشتراك.</p>
+    </div>` : ""}
+
+  <div class="kpis">
+    ${kpis.map(k=>`<div class="kpi">
+      <div class="ic" style="background:${k[4]};color:${k[3]}">${I(k[2])}</div>
+      <div class="n">${k[0]}</div><div class="l">${k[1]}</div>
+    </div>`).join("")}
+  </div>
+
+  ${r!=="seeker" ? `<div class="card" style="border-color:#0E7C6633;background:linear-gradient(140deg,#0E7C660D,transparent)">
+      <div class="row" style="align-items:flex-start;gap:11px">
+        <span style="width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);flex:none">${I("inbox")}</span>
+        <div class="grow">
+          <div style="font-size:13.5px;font-weight:700">طلب جديد في منطقتك — قبل 20 دقيقة</div>
+          <p class="hint" style="margin-top:3px">باحث يبي شقة 3 غرف في العليا بميزانية حتى 950 ألف. عندك عرضان يطابقونه.</p>
+          <div class="row" style="margin-top:10px;gap:7px">
+            <button class="btn sm" data-add-client>${I("plus")} أضف لإدارة العملاء</button>
+            <button class="btn sm ghost" data-go="requests">عرض الطلب</button>
+          </div>
+        </div>
+      </div>
+    </div>` : ""}
+
+  <div class="sec-title">وصول سريع<span class="line"></span><a class="more" data-tab="services">الكل</a></div>
+  <div class="tools">
+    ${quick.map(t=>`<button class="tool" data-go="${t.k}">
+      ${t.badge?`<span class="cnt"><span class="chip ai" style="padding:3px 7px">${t.badge}</span></span>`:""}
+      <span class="ic" style="background:${t.bg};color:${t.c}">${I(t.ic)}</span>
+      <span class="nm">${t.n}</span><span class="ds">${t.d}</span>
+    </button>`).join("")}
+  </div>
+
+  <div class="sec-title">${r==="seeker"?"عروض تطابق رغبتك":"أحدث العروض في السوق"}<span class="line"></span><a class="more" data-tab="search">الكل</a></div>
+  <div class="stack">${feed.map(p=>propCard(p,{status:false})).join("")}</div>
+
+  <div class="card flat" style="background:var(--surface-2)">
+    <div class="row" style="align-items:flex-start;gap:10px">
+      <span style="color:var(--brand);flex:none">${I("shield")}</span>
+      <p class="hint">كل عقار في زون يمر على خانات إجبارية ثم يعيد الذكاء صياغة الوصف بلغة موحدة — عشان المقارنة تصير خانة بخانة، لا تخمين.</p>
+    </div>
+  </div>
+</div>`;
+};
+
+/* ---------- الخدمات ---------- */
+SCREENS.services = () => {
+  const list = TOOLS.filter(t=>t.roles.includes(S.role));
+  const r = ROLES[S.role];
+  return `<div class="pad stack pad-b">
+    <div class="card" style="background:${r.bg};border-color:transparent">
+      <div class="row">
+        <span style="width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#ffffffcc;color:${r.color};flex:none">${I(r.ic)}</span>
+        <div class="grow">
+          <div style="font-size:14.5px;font-weight:700">${r.name}</div>
+          <div class="hint">${list.length} أدوات مفعّلة في حسابك</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tools">
+      ${list.map(t=>`<button class="tool" data-go="${t.k}">
+        ${t.badge?`<span class="cnt"><span class="chip ai" style="padding:3px 7px">${t.badge}</span></span>`:""}
+        <span class="ic" style="background:${t.bg};color:${t.c}">${I(t.ic)}</span>
+        <span class="nm">${t.n}</span><span class="ds">${t.d}</span>
+      </button>`).join("")}
+    </div>
+
+    ${S.role==="developer"?`<div class="note gold">${I("handshake")} خدماتك مفتوحة بدون اشتراك — هدفنا واحد: بيع المشروع وأخذ النسبة بعد البيع.</div>`:""}
+    ${S.role==="broker"?`<div class="note">${I("zap")} ميزة البحث في <b>طلبات المستخدمين</b> متاحة للوسيط فقط — لأنه صاحب الدور في ربط الطرفين.</div>`:""}
+
+    <div class="sec-title">حسابك<span class="line"></span></div>
+    <div class="list">
+      <button class="item" data-go="packages"><span class="av" style="background:var(--gold-soft);color:var(--gold)">${I("star")}</span>
+        <span class="grow"><span class="nm" style="display:block">الباقات والاشتراك</span><span class="mt">${S.role==="developer"?"غير مطلوب — لديك عقد تسويق":"باقتك الحالية: المجانية"}</span></span>${I("chevron")}</button>
+      <button class="item" data-go="settings"><span class="av" style="background:#EDF0F4;color:#4A5568">${I("settings")}</span>
+        <span class="grow"><span class="nm" style="display:block">الإعدادات</span><span class="mt">تعديل الرغبة والبيانات والإشعارات</span></span>${I("chevron")}</button>
+    </div>
+  </div>`;
+};
+
+/* ---------- البحث الدلالي ---------- */
+SCREENS.search = (p={}) => SCREENS.semantic(p);
+SCREENS.semantic = (p={}) => {
+  const mode = p.mode || "offers";
+  const showRequests = S.role==="broker" || S.role==="developer";
+  const results = p.results;
+  return `<div class="pad stack pad-b">
+    <div class="note">${I("shield")} نصفّي الخانات أولاً عبر SQL، بعدها يقرأ الذكاء الوصف الحر — نتائج دقيقة بلا هلوسة.</div>
+
+    ${showRequests?`<div class="tabs">
+      <button class="${mode==='offers'?'on':''}" data-smode="offers">عروض عقارية</button>
+      <button class="${mode==='requests'?'on':''}" data-smode="requests">طلبات المستخدمين</button>
+    </div>
+    ${mode==='requests'?`<div class="note">${I("lock")} هذي الميزة مخصصة للوسيط والمطور — تشوف فيها طلبات الباحثين وتحوّلها لعملاء.</div>`:""}`:""}
+
+    <div class="card stack" style="gap:11px">
+      <div class="row" style="gap:6px"><span class="chip brand">${I("filter")}الخانات الإخبارية</span><span class="hint" style="font-size:11px">3 خانات إجبارية</span></div>
+      <div class="grid3" style="gap:8px">
+        ${fieldSel("المدينة","s_city",CITIES,S.prefs.city)}
+        ${fieldSel("الحي","s_district",["الكل",...DISTRICTS[S.prefs.city]],"الكل")}
+        ${fieldSel("النوع","s_type",["الكل",...TYPES],mode==='requests'?"الكل":S.prefs.type)}
+      </div>
+      <div class="field">
+        <label>${mode==='requests'?"اكتب مواصفات العميل الي تدور له":"اكتب رغبتك بلغتك الطبيعية"}</label>
+        <textarea class="control" id="semq" placeholder="${mode==='requests'?'مثال: عملاء يدورون شقق ٣ غرف بالعليا وميزانيتهم قريبة من مليون':'مثال: شقة ثلاث غرف في حي العليا بالرياض بأقل من مليون، يفضّل دور أرضي ويقبل البنك'}">${esc(p.q||"")}</textarea>
+      </div>
+      <button class="btn block" data-sem-run="${mode}">${I("sparkles")} ابحث</button>
+    </div>
+
+    ${p.loading?`<div class="card"><div class="thinking">${I("sparkles")} <span>يصفّي الخانات… ثم يقرأ الأوصاف الحرة</span><span class="d"><i></i><i></i><i></i></span></div></div>`:""}
+
+    ${results ? (mode==='requests' ? requestResults() : offerResults(p.q)) : (p.loading?"":emptyState("search","ابدأ بحثك","حدد المدينة والحي والنوع، ثم اكتب رغبتك بلغة طبيعية — والباقي على زون."))}
+  </div>`;
+};
+
+function offerResults(q){
+  const list = DB.published.filter(p=>p.status==="active").slice(0,3);
+  return `<div class="stack">
+    ${aiBox("فهمت طلبك كذا",`<p>نوع العقار: <b>شقة</b> · المدينة: <b>الرياض</b> · الحي: <b>العليا</b> · السقف السعري: <b>1,000,000 ريال</b> · تفضيل إضافي مستخرج من نصك: <b>دور أرضي</b> و<b>يقبل التمويل البنكي</b>.</p>`)}
+    <div class="sec-title">نتائج مطابقة (${list.length})<span class="line"></span></div>
+    ${list.map(p=>`<div class="stack" style="gap:0">
+      ${propCard(p,{status:false})}
+      <div class="card flat" style="border-top:none;border-radius:0 0 var(--r-lg) var(--r-lg);margin-top:-14px;padding-top:4px">
+        ${feedbackBar("s"+p.id)}
+      </div>
+    </div>`).join("")}
+    <div class="note">${I("zap")} ما لقيت الي تبيه؟ ارفع <b>طلب بحث</b> ويوصل مباشرة لوسطاء منطقتك.</div>
+    <button class="btn ghost block" data-go="newRequest">${I("inbox")} رفع طلب بحث</button>
+  </div>`;
+}
+
+function requestResults(){
+  return `<div class="stack">
+    ${aiBox("ملخص الطلبات المطابقة",`<p>لقيت <b>3 طلبات</b> نشطة في الرياض تتقاطع مع مواصفاتك، أعلاها تطابقاً طلبات حي العليا بميزانية قريبة من مليون.</p>`)}
+    ${DB.areaRequests.map(r=>`<div class="card stack" style="gap:9px">
+      <div class="row between">
+        <div class="row" style="gap:7px"><span class="chip brand">${esc(r.type)}</span><span class="chip">${esc(r.district)}</span></div>
+        <span class="hint" style="font-size:11px">${esc(r.when)}</span>
+      </div>
+      <p style="font-size:13.5px;line-height:1.8">${esc(r.txt)}</p>
+      <div class="row" style="gap:7px;flex-wrap:wrap">
+        <span class="chip gold">${I("money")}${esc(r.budget)}</span>
+        ${r.rooms!=="-"?`<span class="chip">${I("bed")}${r.rooms} غرف</span>`:""}
+      </div>
+      <div class="row" style="gap:7px">
+        <button class="btn sm grow" data-add-client>${I("plus")} إضافة إلى إدارة العملاء</button>
+        <button class="btn sm ghost" data-noop>${I("phone")} تواصل</button>
+      </div>
+    </div>`).join("")}
+  </div>`;
+}
+
+/* ---------- مساعد المطابقة ---------- */
+SCREENS.matching = (p={}) => {
+  if(S.role==="developer") return matchingDeveloper(p);
+  return matchingSeeker(p);
+};
+
+function matchingSeeker(p, inner=false){
+  return `<div class="${inner?'stack':'pad stack pad-b'}">
+    ${aiBox("كيف يشتغل مساعد المطابقة", `<p>أولاً نقلّص البحث بالخانات (مدينة · حي · نوع) عبر SQL، بعدها يقرأ الذكاء وصفك الحر ويقارنه بالأوصاف المعاد صياغتها. النتيجة نوعان: <b>عروض مطابقة</b> و<b>عروض لتوسيع الإدراك</b>.</p>`)}
+
+    <div class="card stack" style="gap:11px">
+      <div class="grid3" style="gap:8px">
+        ${fieldSel("المدينة","m_city",CITIES,S.prefs.city)}
+        ${fieldSel("الحي","m_district",DISTRICTS[S.prefs.city],S.prefs.district)}
+        ${fieldSel("النوع","m_type",TYPES,S.prefs.type)}
+      </div>
+      <div class="field">
+        <label>اكتب رغبتك بالتفصيل <span class="req">*</span></label>
+        <textarea class="control" id="mq" placeholder="مثال: أبي شقة ٣ غرف تسليم فوري، يفضّل دور أرضي ومع موقف خاص، وقريبة من مدارس أولادي. ميزانيتي ٩٥٠ ألف وممكن أزيد شوي لو العقار يستاهل.">${esc(p.q||"")}</textarea>
+        <span class="hint">حدّثها يومياً — كل ما وضّحت أكثر، فهمنا نيتك أدق.</span>
+      </div>
+      <button class="btn block" data-match-run>${I("target")} شغّل المطابقة</button>
+    </div>
+
+    ${p.loading?`<div class="card"><div class="thinking">${I("target")}<span>يقارن خاناتك بخانات العروض…</span><span class="d"><i></i><i></i><i></i></span></div></div>`:""}
+
+    ${p.done?`
+      <div class="sec-title">عروض مطابقة<span class="line"></span><span class="chip ok">تطابق عالٍ</span></div>
+      ${[DB.published[0],DB.published[4]].map((x,i)=>`<div class="stack" style="gap:0">
+        ${propCard(Object.assign({},x,{status:"active"}),{status:false})}
+        <div class="card flat" style="border-radius:0 0 var(--r-lg) var(--r-lg);margin-top:-14px;padding-top:4px">
+          <div class="row" style="gap:6px;margin-bottom:2px"><span class="chip ai">${I("sparkles")}${96-i*7}% تطابق</span><span class="hint" style="font-size:11px">${i?"السعر أقل من سقفك بـ 170 ألف":"يطابق: 3 غرف · العليا · يقبل البنك"}</span></div>
+          ${feedbackBar("m"+x.id)}
+        </div>
+      </div>`).join("")}
+
+      <div class="sec-title">عروض لتوسيع إدراكك<span class="line"></span></div>
+      <p class="hint">قريبة من رغبتك لكن تختلف بخانة أو خانتين — أحياناً الي تبيه فعلاً موجود هنا.</p>
+      ${[DB.published[3]].map(x=>`<div class="stack" style="gap:0">
+        ${propCard(x,{status:false})}
+        <div class="card flat" style="border-radius:0 0 var(--r-lg) var(--r-lg);margin-top:-14px;padding-top:4px">
+          <div class="row" style="gap:6px"><span class="chip warn">مختلف: المدينة</span><span class="chip warn">مساحة أكبر</span></div>
+          ${feedbackBar("mx"+x.id)}
+        </div>
+      </div>`).join("")}
+
+      <div class="note">${I("shield")} كل «غير مطابق» مع سببه يدرّب النموذج على <b>نيتك</b> لا على طلبك الحرفي — عشان الاقتراح الجاي يكون أذكى.</div>
+      <button class="btn ghost block" data-go="newRequest">${I("inbox")} ما لقيت؟ ارفع طلب بحث</button>
+    `:""}
+  </div>`;
+}
+
+function matchingDeveloper(p){
+  const t = p.t || "seekers";
+  return `<div class="pad stack pad-b">
+    <div class="tabs">
+      <button class="${t==='seekers'?'on':''}" data-mtab="seekers">باحثون مطابقون</button>
+      <button class="${t==='brokers'?'on':''}" data-mtab="brokers">وسطاء لديهم عملاء</button>
+      <button class="${t==='self'?'on':''}" data-mtab="self">ابحث لنفسك</button>
+    </div>
+
+    ${t==='seekers'?`
+      ${aiBox("مطابقة مشروعك بالباحثين",`<p>قارنّا خانات مشروعك <b>(شقق · العليا · الرياض · 850 ألف – 1.2 مليون)</b> بخانات <b>buyer_preferences</b> للباحثين، ثم قرأ الذكاء أوصافهم الحرة. النتيجة: 3 باحثين بنسبة تطابق عالية.</p>`)}
+      ${DB.matchingSeekers.map(s=>`<div class="card stack" style="gap:9px">
+        <div class="row between">
+          <div class="row" style="gap:8px">
+            <span class="av" style="width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#F0EBFA;color:#6B4EA8;font-weight:700">${I("user")}</span>
+            <div><div style="font-size:14px;font-weight:700">${esc(s.label)}</div><div class="hint">${esc(s.type)} · ${esc(s.district)} · ${s.rooms} غرف</div></div>
+          </div>
+          <span class="chip ok">${s.score}%</span>
+        </div>
+        <p style="font-size:13px;line-height:1.8;color:var(--ink-2)">${esc(s.txt)}</p>
+        <span class="chip gold" style="align-self:flex-start">${I("money")}${esc(s.budget)}</span>
+        <div class="row" style="gap:7px"><button class="btn sm grow" data-noop>${I("send")} أرسل عرض المشروع</button><button class="btn sm ghost" data-noop>${I("eye")} التفاصيل</button></div>
+      </div>`).join("")}
+    `:""}
+
+    ${t==='brokers'?`
+      ${aiBox("وسطاء لديهم عملاء مطابقون",`<p>هؤلاء الوسطاء عندهم عملاء مسجّلون في <b>إدارة العملاء</b> تطابق خاناتهم مشروعك. تواصل مع الوسيط، والوسيط يتواصل مع عميله، وتُغلق الصفقة بالطرق الشرعية.</p>`)}
+      ${DB.matchingBrokers.map(b=>`<div class="item">
+        <span class="av">${esc(b.name[0])}</span>
+        <span class="grow">
+          <span class="nm" style="display:block">${esc(b.name)}</span>
+          <span class="mt">${esc(b.office)} · ${esc(b.city)}</span>
+          <span class="row" style="gap:6px;margin-top:8px">
+            <span class="chip ok">${b.matches} عملاء مطابقون</span>
+            <span class="chip">${I("phone")}<span class="mono-num" dir="ltr">${b.phone}</span></span>
+          </span>
+          <span class="row" style="gap:7px;margin-top:9px">
+            <button class="btn sm" data-noop>${I("phone")} اتصال</button>
+            <button class="btn sm ghost" data-noop>واتساب</button>
+          </span>
+        </span>
+      </div>`).join("")}
+      <div class="note">${I("handshake")} زون ما تتدخل في العمولة بين الوسيط وعميله — دورنا الربط فقط.</div>
+    `:""}
+
+    ${t==='self'?`
+      <div class="note gold">${I("target")} نفس تجربة الباحث — لأن المطور أيضاً يبحث عن أراضٍ وبيوت قديمة لمشاريعه القادمة.</div>
+      ${matchingSeeker(p, true)}
+    `:""}
+  </div>`;
+}
+
+/* ---------- المخزون ---------- */
+SCREENS.inventory = (p={}) => `<div class="pad stack pad-b">
+  <div class="note warn">${I("lock")} المخزون خاص فيك تماماً — ما يظهر لأي مستخدم في المنصة. هدفه ترتيب عروضك الداخلية وتغذية مساعد التقييم.</div>
+
+  <div class="row between">
+    <div class="sec-title" style="margin:0">عروضي غير المنشورة<span class="chip">${DB.inventory.length}</span></div>
+    <button class="btn sm" data-sheet="inv-add">${I("plus")} إضافة</button>
+  </div>
+
+  ${DB.inventory.map(x=>`<div class="card stack" style="gap:10px">
+    <div class="row">
+      <span style="width:52px;height:52px;border-radius:14px;flex:none;display:grid;place-items:center;color:#fff" class="${x.ph}">${I("building")}</span>
+      <div class="grow">
+        <div class="row between"><div style="font-size:14.5px;font-weight:700">${esc(x.type)} — ${esc(x.district)}</div><span class="chip warn">${I("lock")}خاص</span></div>
+        <div class="hint">${esc(x.city)} · ${x.area} م² · <b style="color:var(--ink)">${money(x.price)}</b> ريال</div>
+      </div>
+    </div>
+    <p style="font-size:12.5px;line-height:1.75;color:var(--ink-2);background:var(--surface-2);padding:9px 11px;border-radius:11px">${esc(x.note)}</p>
+    <div class="row" style="gap:7px">
+      <button class="btn sm soft grow" data-publish-inv>${I("send")} انشره كإعلان</button>
+      <button class="btn sm ghost" data-noop>${I("edit")}</button>
+    </div>
+  </div>`).join("")}
+
+  <div class="note">${I("sparkles")} بيانات المخزون تغذّي <b>مساعد التقييم</b> — كل ما زاد مخزونك، صار تقدير الأسعار في حيّك أدق.</div>
+</div>`;
+
+/* ---------- إدارة العملاء ---------- */
+SCREENS.clients = (p={}) => `<div class="pad stack pad-b">
+  <div class="card flat" style="background:var(--surface-2)">
+    <p class="hint">${I("db")} خانات العملاء تغذّي محرك المطابقة الداخلي — وهي المصدر الي يشوفه <b>مساعد المطابقة عند المطور</b> ليعرف كم عميل مطابق عندك (بدون كشف بياناتهم).</p>
+  </div>
+
+  <div class="row between">
+    <div class="sec-title" style="margin:0">عملائي<span class="chip">${DB.clients.length}</span></div>
+    <button class="btn sm" data-sheet="client-add">${I("plus")} عميل جديد</button>
+  </div>
+
+  ${DB.clients.map(c=>`<button class="item" data-open-client="${c.id}">
+    <span class="av">${esc(c.name[0])}</span>
+    <span class="grow">
+      <span class="row between"><span class="nm">${esc(c.name)}</span><span class="chip ${c.tag==='كاش'?'ok':c.tag==='بنك'?'info':'warn'}">${esc(c.tag)}</span></span>
+      <span class="mt" style="display:block">${esc(c.type)} · ${esc(c.district)} · ${esc(c.budget)}</span>
+      <span class="row" style="gap:6px;margin-top:7px">
+        <span class="chip">${I("list")}${c.notes.length} ملاحظات</span>
+        <span class="chip">${I("phone")}<span dir="ltr" class="mono-num">${c.phone}</span></span>
+      </span>
+    </span>
+  </button>`).join("")}
+</div>`;
+
+SCREENS.client = (p={}) => {
+  const c = DB.clients.find(x=>x.id===p.id) || DB.clients[0];
+  return `<div class="pad stack pad-b">
+    <div class="card">
+      <div class="row">
+        <span class="av" style="width:52px;height:52px;border-radius:16px;font-size:19px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-2);font-weight:700">${esc(c.name[0])}</span>
+        <div class="grow">
+          <div style="font-size:16px;font-weight:700">${esc(c.name)}</div>
+          <div class="hint" dir="ltr" style="text-align:right">${c.phone}</div>
+        </div>
+        <button class="iconbtn" data-noop>${I("phone")}</button>
+      </div>
+      <div class="grid2" style="margin-top:12px;gap:8px">
+        <div class="card flat" style="background:var(--surface-2);padding:9px 11px"><div class="hint">نوع العقار</div><div style="font-weight:700;font-size:13.5px">${esc(c.type)}</div></div>
+        <div class="card flat" style="background:var(--surface-2);padding:9px 11px"><div class="hint">المنطقة</div><div style="font-weight:700;font-size:13.5px">${esc(c.district)}</div></div>
+        <div class="card flat" style="background:var(--surface-2);padding:9px 11px"><div class="hint">الميزانية</div><div style="font-weight:700;font-size:13.5px">${esc(c.budget)}</div></div>
+        <div class="card flat" style="background:var(--surface-2);padding:9px 11px"><div class="hint">التصنيف</div><div style="font-weight:700;font-size:13.5px">${esc(c.tag)}</div></div>
+      </div>
+    </div>
+
+    ${p.summary ? aiBox("ملخص ذكي لملاحظات العميل", `
+      <ul>
+        <li>العميل <b>كاش</b> ويبي إفراغ سريع — أولوية عالية للإغلاق.</li>
+        <li>سبب الرفض المتكرر: <b>البعد عن المدارس</b>، لا السعر.</li>
+        <li>يفضّل <b>الدور الأرضي</b> — استبعد الأدوار العلوية من العروض القادمة.</li>
+      </ul>
+      <p style="margin-top:8px"><b>التوصية:</b> اعرض عليه شقق أرضية في العليا أو الصحافة قرب مدارس، بميزانية 900 ألف – مليون.</p>`)
+      : `<button class="btn soft block" data-sum-client>${I("sparkles")} لخّص ملاحظات العميل بالذكاء الاصطناعي</button>`}
+    ${p.loading?`<div class="card"><div class="thinking">${I("sparkles")}<span>يقرأ ${c.notes.length} ملاحظات…</span><span class="d"><i></i><i></i><i></i></span></div></div>`:""}
+
+    <div class="row between">
+      <div class="sec-title" style="margin:0">الملاحظات<span class="chip">${c.notes.length}</span></div>
+      <button class="btn sm ghost" data-sheet="note-add">${I("plus")} ملاحظة</button>
+    </div>
+
+    ${c.notes.map(n=>`<div class="card" style="padding:12px">
+      <div class="row between" style="margin-bottom:6px">
+        <span class="chip ${n.cat==='رفض'?'danger':n.cat==='كاش'?'ok':n.cat==='تمويل'?'info':'brand'}">${esc(n.cat)}</span>
+        <span class="hint" style="font-size:11px">${esc(n.date)}</span>
+      </div>
+      <p style="font-size:13.5px;line-height:1.8">${esc(n.txt)}</p>
+    </div>`).join("")}
+
+    <div class="note">${I("db")} الملاحظات المصنّفة تبني قاعدة معرفية تدرّب النموذج على سلوك السوق الحقيقي.</div>
+  </div>`;
+};
+
+/* ---------- إدارة الملاك ---------- */
+SCREENS.owners = (p={}) => `<div class="pad stack pad-b">
+  <div class="note">${I("key")} تُضاف بيانات المالك تلقائياً من خانة «أضف معلومات المالك» عند نشر أي عقار.</div>
+  <div class="row between">
+    <div class="sec-title" style="margin:0">الملاك<span class="chip">${DB.owners.length}</span></div>
+    <button class="btn sm" data-sheet="owner-add">${I("plus")} مالك</button>
+  </div>
+  ${DB.owners.map(o=>`<div class="card stack" style="gap:10px">
+    <div class="row">
+      <span class="av" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#DFF3F0;color:#0F766E;font-weight:700">${esc(o.name[0])}</span>
+      <div class="grow">
+        <div style="font-size:14.5px;font-weight:700">${esc(o.name)}</div>
+        <div class="hint">${esc(o.prop)} · <span dir="ltr">${o.phone}</span></div>
+      </div>
+      <button class="iconbtn" data-noop>${I("phone")}</button>
+    </div>
+    ${o.notes.map(n=>`<div style="background:var(--surface-2);border-radius:11px;padding:9px 11px">
+      <div class="row between" style="margin-bottom:3px"><span class="chip brand" style="padding:3px 8px">${esc(n.cat)}</span><span class="hint" style="font-size:10.5px">${esc(n.date)}</span></div>
+      <p style="font-size:12.5px;line-height:1.7;color:var(--ink-2)">${esc(n.txt)}</p>
+    </div>`).join("")}
+    <div class="row" style="gap:7px">
+      <button class="btn sm soft grow" data-sum-owner="${o.id}">${I("sparkles")} تلخيص الملاحظات</button>
+      <button class="btn sm ghost" data-sheet="note-add">${I("plus")}</button>
+    </div>
+    ${p.sum===o.id?aiBox("ملخص المالك",`<p>المالك يميل للعملاء <b>الكاش</b> ويقبل تخفيض حتى <b>50 ألف</b> مقابل سرعة الإفراغ. تجنّب عرض عملاء بتمويل بنكي طويل الإجراءات.</p>`):""}
+  </div>`).join("")}
+</div>`;
+
+/* ---------- طلباتي ---------- */
+SCREENS.requests = (p={}) => {
+  const t = p.t || (S.role==="seeker"||S.role==="owner" ? "mine" : "area");
+  const isPro = S.role==="broker"||S.role==="developer";
+  return `<div class="pad stack pad-b">
+    ${isPro?`<div class="tabs">
+      <button class="${t==='area'?'on':''}" data-rtab="area">طلبات المستخدمين</button>
+      <button class="${t==='mine'?'on':''}" data-rtab="mine">طلباتي المنشورة</button>
+    </div>`:""}
+
+    ${t==='area'?`
+      <div class="note">${I("pin")} كل طلب بحث ينزل في <b>${esc(S.prefs.city)}</b> يوصلك هنا مباشرة — أول من يتحرك يكسب العميل.</div>
+      ${DB.areaRequests.map(r=>`<div class="card stack" style="gap:9px">
+        <div class="row between">
+          <div class="row" style="gap:6px"><span class="chip brand">${esc(r.type)}</span><span class="chip">${esc(r.district)}</span></div>
+          <span class="hint" style="font-size:11px">${esc(r.when)}</span>
+        </div>
+        <p style="font-size:13.5px;line-height:1.8">${esc(r.txt)}</p>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <span class="chip gold">${I("money")}${esc(r.budget)}</span>
+          ${r.rooms!=="-"?`<span class="chip">${I("bed")}${r.rooms} غرف</span>`:""}
+        </div>
+        <button class="btn sm block" data-add-client>${I("plus")} إضافة إلى إدارة العملاء</button>
+      </div>`).join("")}
+    `:`
+      <div class="row between">
+        <div class="sec-title" style="margin:0">طلباتي<span class="chip">${DB.myRequests.length}</span></div>
+        <button class="btn sm" data-go="newRequest">${I("plus")} طلب جديد</button>
+      </div>
+      ${DB.myRequests.map(r=>`<div class="card stack" style="gap:9px">
+        <div class="row between">
+          <div style="font-size:14px;font-weight:700">${esc(r.title)}</div>
+          <span class="chip ${r.status==='نشط'?'ok':''}">${esc(r.status)}</span>
+        </div>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <span class="chip">${I("pin")}${esc(r.city)}</span>
+          <span class="chip gold">${I("money")}${esc(r.budget)}</span>
+          <span class="chip info">${r.offers} عروض واردة</span>
+        </div>
+        <div class="row between"><span class="hint">${esc(r.date)}</span>
+          <button class="btn sm ghost" data-noop>عرض النتائج ${I("back")}</button></div>
+      </div>`).join("")}
+      ${S.role!=="broker"?`<div class="note gold">${I("money")} الباقة المجانية: رسوم جدية <b>100 ريال</b> لكل طلب. مع الاشتراك: <b>3 طلبات</b> مجاناً.</div>`:""}
+    `}
+  </div>`;
+};
+
+SCREENS.newRequest = () => `<div class="pad stack pad-b">
+  <div class="note">${I("zap")} طلب البحث ينزل مباشرة لوسطاء ومطوّري المنطقة، ويرجع لك عروض مخصصة لطلبك.</div>
+  <div class="card stack" style="gap:11px">
+    ${fieldSel("المدينة","r_city",CITIES,S.prefs.city)}
+    ${fieldSel("الحي","r_district",DISTRICTS[S.prefs.city],S.prefs.district)}
+    ${fieldSel("نوع العقار","r_type",TYPES,S.prefs.type)}
+    <div class="grid2">
+      <div class="field"><label>من (ريال) <span class="req">*</span></label><input class="control" inputmode="numeric" placeholder="800000"></div>
+      <div class="field"><label>إلى (ريال) <span class="req">*</span></label><input class="control" inputmode="numeric" placeholder="1000000"></div>
+    </div>
+    <div class="field">
+      <label>تفاصيل إضافية</label>
+      <textarea class="control" placeholder="اكتب التفاصيل الي تهمك: الدور، الاتجاه، قرب الخدمات، جاهزية التسليم…"></textarea>
+    </div>
+  </div>
+  <div class="card" style="border-color:#C08A2E44;background:var(--gold-soft)">
+    <div class="row between"><span style="font-weight:700;font-size:14px">رسوم الجدية</span><span style="font-weight:700;font-size:16px">100 ريال</span></div>
+    <p class="hint" style="margin-top:4px;color:#8A5F14">تُدفع عبر بوابة الدفع، وتصدر لك فاتورة ضريبية تلقائياً. مع الاشتراك المدفوع تحصل على 3 طلبات مجاناً.</p>
+  </div>
+  <button class="btn block" data-submit-request>${I("send")} ادفع وارفع الطلب</button>
+</div>`;
+
+/* ---------- العروض المنشورة ---------- */
+SCREENS.listings = (p={}) => {
+  const f = p.f || "all";
+  const list = DB.published.filter(x=> f==="all" ? true : x.status===f);
+  return `<div class="pad stack pad-b">
+    <div class="tabs">
+      <button class="${f==='all'?'on':''}" data-ltab="all">الكل</button>
+      <button class="${f==='active'?'on':''}" data-ltab="active">نشط</button>
+      <button class="${f==='paused'?'on':''}" data-ltab="paused">موقوف</button>
+      <button class="${f==='sold'?'on':''}" data-ltab="sold">مباع</button>
+    </div>
+
+    <div class="note">${I("bell")} التجديد الأسبوعي إلزامي — عشان ما يبقى في زون إلا العروض النشطة فعلاً.</div>
+
+    ${S.role==="owner"?`<div class="card" style="border-color:#2B6CB044;background:var(--info-soft)">
+      <div class="row"><span style="color:var(--info);flex:none">${I("shield")}</span>
+      <p class="hint" style="color:#1E4E7A">رقم الترخيص الإعلاني يصدر تلقائياً عبر ربط زون بـ<b>هيئة العقار</b> عند نشر أي إعلان.</p></div>
+    </div>`:""}
+
+    ${list.length? list.map(x=>`<div class="stack" style="gap:0">
+      ${propCard(x,{fav:false})}
+      <div class="card flat" style="border-radius:0 0 var(--r-lg) var(--r-lg);margin-top:-14px;padding-top:6px">
+        ${S.role==="owner"?`<div class="hint" style="margin-bottom:8px">رقم الترخيص: <b class="mono-num" dir="ltr">7200${1000+x.id}</b> · هيئة العقار</div>`:""}
+        <div class="row" style="gap:7px">
+          ${x.status==="sold"
+            ? `<span class="chip danger grow" style="justify-content:center;padding:9px">${I("check")} تم البيع — محفوظ في قاعدة البيانات للإحصاء</span>`
+            : `<button class="btn sm ${x.status==='paused'?'soft':'ghost'} grow" data-toggle-pub="${x.id}">
+                 ${x.status==='paused'?I("play")+" إعادة التفعيل":I("pause")+" إيقاف مؤقت"}
+               </button>
+               <button class="btn sm ghost" data-sheet="edit-listing">${I("edit")} تعديل</button>`}
+        </div>
+        ${x.status==="paused"?`<p class="hint" style="margin-top:8px">موقوف مؤقتاً — ما يشوفه أحد ولا يوصله منافس. فعّله بضغطة وقت ما تبي.</p>`:""}
+      </div>
+    </div>`).join("") : emptyState("layers","ما فيه عروض هنا","جرّب تبويب ثاني أو انشر عرض جديد.",`<button class="btn sm" data-go="publish">${I("plus")} نشر عقار</button>`)}
+  </div>`;
+};
+
+/* ---------- نشر عقار ---------- */
+SCREENS.publish = (p={}) => {
+  const step = p.step || 1;
+  return `<div class="pad stack pad-b">
+    <div class="steps"><i class="${step>=1?'on':''}"></i><i class="${step>=2?'on':''}"></i><i class="${step>=3?'on':''}"></i></div>
+    <div class="hint">الخطوة ${step} من 3 — ${["الخانات الإجبارية","الوصف والذكاء الاصطناعي","المالك والنشر"][step-1]}</div>
+
+    ${step===1?`
+      <div class="note">${I("shield")} هذي الخانات إجبارية، وهي سر دقة زون: كل بحث يقارن <b>خانات منظمة بخانات منظمة</b>.</div>
+      <div class="card stack" style="gap:11px">
+        ${fieldSel("المدينة","p_city",CITIES,"الرياض")}
+        ${fieldSel("الحي","p_district",DISTRICTS["الرياض"],"العليا")}
+        ${fieldSel("نوع العقار","p_type",TYPES,"شقة")}
+        <div class="grid2">
+          <div class="field"><label>السعر (ريال) <span class="req">*</span></label><input class="control" inputmode="numeric" placeholder="950000"></div>
+          <div class="field"><label>عمر العقار <span class="req">*</span></label>
+            <select class="control">${["جديد","سنة","3 سنوات","5 سنوات","10 سنوات","أكثر من 10"].map(o=>`<option>${o}</option>`).join("")}</select></div>
+          <div class="field"><label>مساحة الأرض (م²) <span class="req">*</span></label><input class="control" inputmode="numeric" placeholder="600"></div>
+          <div class="field"><label>مساحة البناء (م²)</label><input class="control" inputmode="numeric" placeholder="450"></div>
+          <div class="field"><label>عدد الغرف <span class="req">*</span></label>
+            <select class="control">${["1","2","3","4","5","6+"].map(o=>`<option>${o}</option>`).join("")}</select></div>
+          <div class="field"><label>نوع الصك <span class="req">*</span></label>
+            <select class="control">${["صك إلكتروني","صك ورقي","على المخطط"].map(o=>`<option>${o}</option>`).join("")}</select></div>
+        </div>
+        <div class="field">
+          <label>هل يقبل التمويل البنكي؟ <span class="req">*</span></label>
+          <div class="pills" data-pillgroup>
+            <button class="pill on">يقبل البنك</button><button class="pill">كاش فقط</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>صور العقار <span class="req">*</span></label>
+          <div class="grid3">
+            ${[1,2,3].map(i=>`<div style="aspect-ratio:1;border-radius:13px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--muted);background:var(--surface-2)">${I("camera")}</div>`).join("")}
+          </div>
+        </div>
+      </div>
+      <button class="btn block" data-pub-step="2">التالي ${I("chevron")}</button>
+    `:""}
+
+    ${step===2?`
+      <div class="card stack" style="gap:11px">
+        <div class="field">
+          <label>اكتب وصفك بحرية</label>
+          <textarea class="control" id="rawdesc" style="min-height:120px">${esc(DB.published[0].raw)}</textarea>
+          <span class="hint">اكتب على راحتك — الذكاء يعيد الصياغة بلغة موحدة محسّنة للبحث الدلالي، بدون ما يضيف معلومة ما ذكرتها.</span>
+        </div>
+        ${p.rewriting?`<div class="thinking">${I("sparkles")}<span>يعيد الصياغة…</span><span class="d"><i></i><i></i><i></i></span></div>`
+          :`<button class="btn soft block" data-rewrite>${I("sparkles")} أعد صياغة الوصف بالذكاء الاصطناعي</button>`}
+      </div>
+
+      ${p.rewritten?`
+        ${aiBox("الوصف بعد التحسين",`<p>${esc(DB.published[0].ai)}</p>`)}
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <span class="chip ok">${I("check")}بدون معلومات مضافة</span>
+          <span class="chip ok">${I("check")}مصطلحات موحّدة</span>
+          <span class="chip ok">${I("check")}جاهز للبحث الدلالي</span>
+        </div>`:""}
+
+      <button class="btn block" data-pub-step="3">التالي ${I("chevron")}</button>
+    `:""}
+
+    ${step===3?`
+      <div class="card stack" style="gap:11px">
+        <div class="sec-title" style="margin:0">${I("key")} أضف معلومات المالك<span class="line"></span></div>
+        <p class="hint">تُحفظ تلقائياً في أداة <b>إدارة الملاك</b>.</p>
+        <div class="field"><label>اسم المالك <span class="req">*</span></label><input class="control" placeholder="أبو عبدالعزيز"></div>
+        <div class="field"><label>رقم الجوال <span class="req">*</span></label><input class="control" dir="ltr" inputmode="tel" placeholder="05xxxxxxxx"></div>
+        <div class="field"><label>ملاحظات على المالك</label><textarea class="control" placeholder="مثال: يفضّل عميل كاش، ومستعد ينزل السعر مقابل سرعة الإفراغ."></textarea></div>
+      </div>
+      <div class="card" style="border-color:#2B6CB044;background:var(--info-soft)">
+        <div class="row" style="align-items:flex-start;gap:9px"><span style="color:var(--info);flex:none">${I("shield")}</span>
+        <p class="hint" style="color:#1E4E7A">عند النشر يصدر <b>رقم ترخيص إعلاني</b> تلقائياً عبر التكامل مع هيئة العقار.</p></div>
+      </div>
+      <button class="btn block" data-do-publish>${I("send")} نشر الإعلان</button>
+      <button class="btn ghost block" data-save-inv>${I("box")} حفظ في المخزون بدل النشر</button>
+    `:""}
+  </div>`;
+};
+
+/* ---------- المفضلة ---------- */
+SCREENS.favorites = () => {
+  const list = DB.published.filter(p=>S.favs.has(p.id));
+  return `<div class="pad stack pad-b">
+    ${list.length? list.map(p=>propCard(p,{status:false})).join("")
+      : emptyState("heart","ما عندك مفضلة","اضغط على القلب في أي عرض يعجبك ويحفظ لك هنا.")}
+  </div>`;
+};
+
+/* ---------- المهام ---------- */
+SCREENS.tasks = (p={}) => `<div class="pad stack pad-b">
+  <div class="row between">
+    <div class="sec-title" style="margin:0">مهامي<span class="chip">${DB.tasks.filter(t=>!t.done).length} متبقية</span></div>
+    <button class="btn sm" data-sheet="task-add">${I("plus")} مهمة</button>
+  </div>
+
+  ${p.summary? aiBox("ملخص مهامك",`
+    <ul>
+      <li><b>3 مهام</b> متبقية اليوم، أعلاها أولوية: متابعة أبو فيصل (عميل كاش جاهز).</li>
+      <li>مهمتان مرتبطة بالأوراق والتسعير — أنجزها قبل نهاية الأسبوع.</li>
+      <li>أنجزت مهمة واحدة أمس (تصوير فيلا الملقا).</li>
+    </ul>
+    <p style="margin-top:8px"><b>الاقتراح:</b> ابدأ بالمتابعات — الصفقة الأقرب للإغلاق هي شقة العليا.</p>`)
+    : `<button class="btn soft block" data-sum-tasks>${I("sparkles")} لخّص كل المهام بالذكاء الاصطناعي</button>`}
+  ${p.loading?`<div class="card"><div class="thinking">${I("sparkles")}<span>يقرأ ${DB.tasks.length} مهام…</span><span class="d"><i></i><i></i><i></i></span></div></div>`:""}
+
+  ${DB.tasks.map(t=>`<div class="item" data-task="${t.id}">
+    <span style="width:24px;height:24px;border-radius:8px;flex:none;display:grid;place-items:center;margin-top:2px;
+      background:${t.done?'var(--brand)':'var(--surface-2)'};color:${t.done?'#fff':'transparent'};border:1.5px solid ${t.done?'var(--brand)':'var(--line)'}">${I("check")}</span>
+    <span class="grow">
+      <span class="nm" style="display:block;${t.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(t.txt)}</span>
+      <span class="row" style="gap:6px;margin-top:6px">
+        <span class="chip brand">${esc(t.cat)}</span>
+        <span class="chip">${I("calendar")}${esc(t.due)}</span>
+      </span>
+    </span>
+  </div>`).join("")}
+</div>`;
+
+/* ---------- الشات العام ---------- */
+SCREENS.chat = () => `
+<div class="chat-wrap">
+  <div class="msgs" id="msgs">
+    <div class="card flat" style="background:var(--surface-2);text-align:center">
+      <p class="hint">الشات العام — معلومات عقارية بلهجة سعودية. للأدوات المتخصصة استخدم <b>الخدمات والمساعدون</b>.</p>
+    </div>
+    ${S.chat.map(m=>`<div class="msg ${m.me?'me':'bot'}">
+      ${m.me?"":`<div class="who">${I("logo")} مساعد زون</div>`}
+      <div>${esc(m.t).replace(/\n/g,"<br>")}</div>
+      ${m.cta?`<div class="cta">${m.cta.map(c=>`<button class="btn sm soft" data-go="${c[1]}">${esc(c[0])}</button>`).join("")}</div>`:""}
+    </div>`).join("")}
+    ${S.chatTyping?`<div class="msg bot"><div class="thinking"><span class="d"><i></i><i></i><i></i></span></div></div>`:""}
+  </div>
+  <div class="composer">
+    <div class="limit">
+      <span>الحد اليومي: ${S.chatCount} من 10 رسائل</span>
+      <span class="bar"><i style="width:${S.chatCount*10}%"></i></span>
+    </div>
+    <div class="box">
+      <textarea id="chatin" rows="1" placeholder="اكتب سؤالك… مثال: كم متوسط سعر المتر في الملقا؟"></textarea>
+      <button class="send" data-send>${I("send")}</button>
+    </div>
+  </div>
+</div>`;
+
+/* ---------- الحساب ---------- */
+SCREENS.account = () => {
+  const r = ROLES[S.role];
+  return `<div class="pad stack pad-b">
+    <div class="card">
+      <div class="row">
+        <span style="width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:${r.bg};color:${r.color};flex:none">${I(r.ic)}</span>
+        <div class="grow">
+          <div style="font-size:16.5px;font-weight:700">محمد العتيبي</div>
+          <div class="hint">${r.name} · <span dir="ltr">0555 123 456</span></div>
+          <div class="row" style="gap:6px;margin-top:7px">
+            <span class="chip ok">${I("shield")}موثّق بالنفاذ</span>
+            ${S.role==="broker"?`<span class="chip gold">${I("doc")}فال 1200345</span>`:""}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="list">
+      ${[
+        ["الباقات والاشتراك","star","packages",S.role==="developer"?"عقد تسويق حصري":"الباقة المجانية"],
+        ["الإشعارات","bell","notifications","3 إشعارات جديدة"],
+        ["الإعدادات","settings","settings","الرغبة والبيانات والخصوصية"]
+      ].map(x=>`<button class="item" data-go="${x[2]}">
+        <span class="av" style="background:var(--surface-2);color:var(--ink-2)">${I(x[1])}</span>
+        <span class="grow"><span class="nm" style="display:block">${x[0]}</span><span class="mt">${x[3]}</span></span>${I("chevron")}</button>`).join("")}
+    </div>
+
+    <div class="sec-title">تجربة الأدوار<span class="line"></span></div>
+    <p class="hint">هذا نموذج تصميمي — بدّل الدور لتشوف كيف تتغير الأدوات والخدمات.</p>
+    <div class="stack">
+      ${Object.entries(ROLES).map(([k,x])=>`<button class="role-card ${S.role===k?'on':''}" data-switch="${k}">
+        <span class="ic" style="background:${x.bg};color:${x.color}">${I(x.ic)}</span>
+        <span class="grow"><span class="nm" style="display:block">${x.name}</span><span class="ds" style="display:block">${x.desc}</span></span>
+        <span class="mk">${I("check")}</span>
+      </button>`).join("")}
+    </div>
+
+    <button class="btn ghost block" data-go-admin>${I("shield")} لوحة الإدارة — SuperAgent</button>
+    <button class="btn danger block" data-logout>${I("logout")} تسجيل الخروج</button>
+  </div>`;
+};
+
+SCREENS.packages = () => {
+  const dev = S.role==="developer";
+  return `<div class="pad stack pad-b">
+    ${dev?`<div class="card" style="border-color:#C08A2E55;background:var(--gold-soft)">
+      <div class="row" style="gap:9px"><span style="color:var(--gold);flex:none">${I("handshake")}</span>
+      <div><div style="font-weight:700;font-size:14.5px">عقد تسويق حصري</div>
+      <p class="hint" style="color:#8A5F14;margin-top:3px">لا تحتاج اشتراك. النسبة <b>2.5%</b> تُستحق بعد إتمام البيع فقط — سواء تم داخل زون أو خارجها.</p></div></div>
+    </div>`:""}
+
+    ${[
+      ["المجانية","0","ريال / شهرياً",["نشر إعلانات غير محدود","البحث الدلالي الأساسي","طلب بحث برسوم 100 ريال","5 عملاء في إدارة العملاء"],false],
+      ["الاحترافية","249","ريال / شهرياً",["كل مزايا المجانية","3 طلبات بحث مجاناً","عملاء وملاك بلا حدود","تلخيص ذكي غير محدود","أولوية في طلبات المنطقة"],true],
+      ["المنشآت","599","ريال / شهرياً",["كل مزايا الاحترافية","حسابات فريق متعددة","تقارير أداء المكتب","مساعد التقييم المتقدم"],false]
+    ].map(([n,p,u,f,best])=>`<div class="card" style="${best?'border-color:var(--brand);box-shadow:0 8px 26px #0E7C6622':''}">
+      <div class="row between">
+        <div><div style="font-size:15.5px;font-weight:700">${n}</div>
+        <div><span style="font-size:24px;font-weight:700">${p}</span> <span class="hint">${u}</span></div></div>
+        ${best?`<span class="chip brand">${I("star")}الأكثر اختياراً</span>`:""}
+      </div>
+      <div class="divider" style="margin:11px 0"></div>
+      <div class="stack" style="gap:7px">
+        ${f.map(x=>`<div class="row" style="gap:8px;font-size:13px"><span style="color:var(--brand);flex:none;width:15px">${I("check")}</span><span>${x}</span></div>`).join("")}
+      </div>
+      <button class="btn ${best?'':'ghost'} block" style="margin-top:12px" data-noop>${best?'اشترك الآن':'اختيار'}</button>
+    </div>`).join("")}
+
+    <div class="card flat" style="background:var(--surface-2)">
+      <div class="row" style="gap:8px;margin-bottom:6px"><span class="chip">${I("money")}الدفع الآمن</span><span class="chip">${I("doc")}فاتورة ضريبية</span></div>
+      <p class="hint">الدفع عبر بوابة دفع سعودية معتمدة، وتصدر الفواتير الضريبية آلياً بعد كل عملية.</p>
+    </div>
+    <div class="note">${I("zap")} نشر الإعلانات <b>غير محدود لكل المعلنين</b> في جميع الباقات — لأن هدفنا تغذية المنصة بسرعة.</div>
+  </div>`;
+};
+
+SCREENS.notifications = () => `<div class="pad stack pad-b">
+  ${DB.notifications.map(n=>`<div class="item">
+    <span class="av" style="background:${n.c==='warn'?'var(--warn-soft)':n.c==='ok'?'var(--ok-soft)':'var(--brand-soft)'};color:${n.c==='warn'?'var(--warn)':n.c==='ok'?'var(--ok)':'var(--brand)'}">${I(n.i)}</span>
+    <span class="grow"><span class="nm" style="display:block">${esc(n.t)}</span><span class="mt">${esc(n.d)}</span>
+    <span class="hint" style="display:block;margin-top:5px;font-size:11px">${esc(n.w)}</span></span>
+  </div>`).join("")}
+</div>`;
+
+SCREENS.settings = () => `<div class="pad stack pad-b">
+  ${S.role==="seeker"?`
+    <div class="sec-title">رغبتي العقارية<span class="line"></span></div>
+    <div class="card stack" style="gap:11px">
+      ${fieldSel("المدينة","st_city",CITIES,S.prefs.city)}
+      ${fieldSel("الحي","st_district",DISTRICTS[S.prefs.city],S.prefs.district)}
+      ${fieldSel("نوع العقار","st_type",TYPES,S.prefs.type)}
+      <div class="grid2">
+        <div class="field"><label>الميزانية</label><input class="control" value="${S.prefs.budget}"></div>
+        <div class="field"><label>عدد الغرف</label><input class="control" value="${S.prefs.rooms}"></div>
+      </div>
+      <button class="btn block" data-save-prefs>${I("check")} حفظ التعديلات</button>
+    </div>
+    <div class="note">${I("zap")} أصحاب الباقات يحدّثون رغبتهم متى شاؤوا — وبدون باقة تعدلها من هنا.</div>
+  `:""}
+
+  <div class="sec-title">الحساب<span class="line"></span></div>
+  <div class="list">
+    ${[["البيانات الشخصية","user"],["الخصوصية والبيانات","lock"],["الإشعارات","bell"],["اللغة","globe"],["المساعدة والدعم","chat"]]
+      .map(x=>`<button class="item" data-noop><span class="av" style="background:var(--surface-2);color:var(--ink-2)">${I(x[1])}</span>
+      <span class="grow"><span class="nm">${x[0]}</span></span>${I("chevron")}</button>`).join("")}
+  </div>
+</div>`;
+
+SCREENS.property = (p={}) => {
+  const x = DB.published.find(y=>y.id===p.id) || DB.published[0];
+  return `<div class="stack" style="gap:0">
+    <div class="ph ${x.ph}" style="height:210px;display:grid;place-items:center;color:#ffffffaa;position:relative">
+      ${I("building")}
+      <div style="position:absolute;bottom:12px;inset-inline-start:14px;display:flex;gap:6px">
+        <span class="chip" style="background:#ffffffe8;border-color:transparent">${esc(x.type)}</span>
+        <span class="chip" style="background:#ffffffe8;border-color:transparent">${esc(x.district)}</span>
+      </div>
+      <button class="fav ${S.favs.has(x.id)?'on':''}" data-fav="${x.id}" style="position:absolute;top:12px;inset-inline-end:14px;width:36px;height:36px;border-radius:12px;background:#ffffffe8;display:grid;place-items:center;color:${S.favs.has(x.id)?'var(--danger)':'var(--ink-2)'}">${I("heart")}</button>
+    </div>
+    <div class="pad stack pad-b">
+      <div class="row between">
+        <div><div style="font-size:23px;font-weight:700;letter-spacing:-.5px">${money(x.price)} <span style="font-size:13px;font-weight:500;color:var(--muted)">ريال</span></div>
+        <div class="hint">${I("pin")} ${esc(x.district)} · ${esc(x.city)}</div></div>
+        ${x.bank?`<span class="chip brand">يقبل البنك</span>`:`<span class="chip">كاش فقط</span>`}
+      </div>
+
+      <div class="grid2" style="gap:8px">
+        ${[["النوع",x.type],["المساحة",x.area+" م²"],["الغرف",x.rooms],["عمر العقار",x.age],["الصك",x.deed],["الحالة",{active:"منشور",paused:"موقوف",sold:"تم البيع"}[x.status]]]
+          .map(k=>`<div class="card flat" style="background:var(--surface-2);padding:9px 11px"><div class="hint">${k[0]}</div><div style="font-weight:700;font-size:13.5px">${esc(k[1])}</div></div>`).join("")}
+      </div>
+
+      <div class="sec-title">الوصف<span class="line"></span><span class="chip ai">${I("sparkles")}محسّن</span></div>
+      <div class="card"><p style="font-size:13.5px;line-height:1.95">${esc(x.ai)}</p></div>
+
+      <details class="card flat" style="background:var(--surface-2)">
+        <summary style="font-size:12.5px;font-weight:600;cursor:pointer;color:var(--muted)">الوصف الأصلي كما كتبه المُعلن</summary>
+        <p class="hint" style="margin-top:8px">${esc(x.raw)}</p>
+      </details>
+
+      ${S.role==="seeker"?feedbackBar("p"+x.id):""}
+
+      <div class="row" style="gap:8px;margin-top:6px">
+        <button class="btn grow" data-noop>${I("phone")} تواصل مع المُعلن</button>
+        <button class="btn ghost" data-fav="${x.id}">${I("heart")}</button>
+      </div>
+      <p class="hint" style="text-align:center">رقم الترخيص الإعلاني: <span class="mono-num" dir="ltr">7200${1000+x.id}</span> · هيئة العقار</p>
+    </div>
+  </div>`;
+};
+
+/* ---------- لوحة الإدارة — SuperAgent ---------- */
+SCREENS.admin = (p={}) => {
+  const q = p.q;
+  return `<div class="admin">
+    <div class="side">
+      <div class="lg"><div class="mark" style="width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,#0E7C66,#0B5F4E);display:grid;place-items:center;color:#fff">${I("logo")}</div><span class="wm">زون · الإدارة</span></div>
+      <a class="on">${I("sparkles")} SuperAgent</a>
+      <a>${I("chart")} التحليلات</a>
+      <a>${I("users")} المستخدمون</a>
+      <a>${I("layers")} الإعلانات</a>
+      <a>${I("money")} الاشتراكات والعمولات</a>
+      <a>${I("db")} قوالب التقارير</a>
+      <div style="flex:1"></div>
+      <a data-exit-admin>${I("logout")} خروج للتطبيق</a>
+    </div>
+
+    <div class="main">
+      <div class="row between" style="margin-bottom:16px">
+        <div>
+          <h2>وكيل الإدارة العليا — SuperAgent</h2>
+          <p class="hint">قراءة فقط · مستخدم superadmin · لا يظهر في تطبيق الجوال إطلاقاً</p>
+        </div>
+        <div class="row" style="gap:7px">
+          <span class="chip">${I("lock")} ai_reader</span>
+          <span class="chip">${I("shield")} قوالب معتمدة فقط</span>
+        </div>
+      </div>
+
+      <div class="kpis" style="margin-bottom:16px">
+        ${[["12,480","مستخدم مسجّل","users"],["3,912","إعلان نشط","layers"],["1,204","طلب بحث","inbox"],["287","صفقة مغلقة","handshake"]]
+          .map(k=>`<div class="kpi"><div class="ic" style="background:#12332B;color:#3FB795">${I(k[2])}</div><div class="n" style="color:#fff">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("")}
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <div class="sec-title" style="margin-bottom:10px">اسأل الوكيل<span class="line"></span></div>
+        <div class="row" style="gap:8px">
+          <input class="control grow" id="adminq" placeholder="مثال: وش أكثر نوع عقار يبحث عنه المستخدمون في الرياض هذا الشهر؟" value="${esc(p.qtext||"")}">
+          <button class="btn" data-admin-ask>${I("sparkles")} اسأل</button>
+        </div>
+        <div class="row" style="gap:7px;margin-top:10px;flex-wrap:wrap">
+          ${["وش أكثر نوع عقار يبحث عنه المستخدمون في الرياض هذا الشهر؟","كم وسيط سجّل هذا الأسبوع؟","وش المناطق الأكثر طلباً عند الباحثين؟"]
+            .map(s=>`<button class="chip" data-admin-suggest="${esc(s)}">${esc(s)}</button>`).join("")}
+        </div>
+      </div>
+
+      ${p.loading?`<div class="card"><div class="thinking" style="color:#3FB795">${I("sparkles")}<span>يختار القالب المعتمد ويمرّر المعاملات…</span><span class="d"><i></i><i></i><i></i></span></div></div>`:""}
+
+      ${q?`
+        <div class="card" style="margin-bottom:16px">
+          <div class="row between" style="margin-bottom:11px">
+            <div class="sec-title" style="margin:0">أكثر أنواع العقارات طلباً — الرياض · أغسطس<span class="line"></span></div>
+            <span class="chip">${I("check")} قالب: top_property_types_by_city</span>
+          </div>
+          ${[["شقة",68],["فيلا",42],["أرض",31],["دور",22],["عمارة",9]].map(b=>`
+            <div class="bar-row"><span class="lbl">${b[0]}</span><span class="tr"><i style="width:${b[1]}%"></i></span><span class="v">${b[1]}%</span></div>`).join("")}
+          <p class="hint" style="margin-top:10px">الشقق تتصدر الطلب في الرياض بفارق واضح، ويتركّز الطلب في نطاق 800 ألف – 1.2 مليون ريال، مع ارتفاع ملحوظ في طلبات حي العليا والصحافة خلال آخر 14 يوماً.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="sec-title" style="margin-bottom:10px">كيف نُفِّذ الطلب — بلا حقن استعلامات<span class="line"></span></div>
+          <div class="stack" style="gap:9px">
+            <p class="hint">النموذج <b>لا يكتب SQL</b>. يختار قالباً معتمداً ويمرّر معاملات، وLaravel يتحقق من اسم القالب ومدى المعاملات قبل التنفيذ عبر مستخدم <b>ai_reader</b> (قراءة فقط، وعلى مشاهد مُعرَّفة لا على الجداول الأصلية).</p>
+            <div class="code">template: top_property_types_by_city
+params: { city: "الرياض", from: "2026-08-01", to: "2026-08-31", limit: 5 }
+validated: ✓ template whitelisted  ✓ params in range
+executed_as: ai_reader (READ ONLY)  ·  source: v_search_intent_monthly</div>
+            <div class="row" style="gap:7px;flex-wrap:wrap">
+              <span class="chip">${I("shield")} صفر هلوسة أعمدة</span>
+              <span class="chip">${I("lock")} لا كتابة ولا تعديل</span>
+              <span class="chip">${I("db")} مشاهد مُعرَّفة فقط</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-title" style="margin-bottom:10px">التقرير الاستراتيجي — تلخيص على دفعات<span class="line"></span></div>
+          <p class="hint" style="margin-bottom:11px">عند تحليل آلاف الملاحظات والردود، تُقسَّم البيانات دفعات، يلخّص الذكاء كل دفعة، ثم تُدمج الملخصات في تقرير نهائي.</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px">
+            ${["دفعة 1 · 500 ملاحظة","دفعة 2 · 500","دفعة 3 · 500","دفعة 4 · 412"].map(x=>`<span class="chip">${I("check")} ${x}</span>`).join("")}
+            <span class="chip" style="background:#3FB79522;color:#7FD9BC">${I("sparkles")} التقرير النهائي</span>
+          </div>
+          <div style="background:#0A1614;border:1px solid #1E2E2A;border-radius:14px;padding:13px">
+            <p style="font-size:13px;line-height:1.95;color:#C9D8D5">
+              <b style="color:#fff">أبرز ما يقوله السوق:</b><br>
+              • أكثر سبب رفض مكتوب عند العملاء هو <b style="color:#7FD9BC">البُعد عن المدارس والخدمات</b>، وليس السعر — بنسبة 38% من ملاحظات الرفض.<br>
+              • <b style="color:#7FD9BC">الدور الأرضي</b> طلب متكرر في الشقق بالرياض ولا تغطيه خانات البحث الحالية — توصية بإضافته كخانة مستقلة.<br>
+              • الملاك في الأحياء الشمالية يفضّلون <b style="color:#7FD9BC">العميل الكاش</b> ويقبلون تخفيضاً مقابل سرعة الإفراغ.<br>
+              • طلبات البحث غير المُلبّاة تتركّز في نطاق <b style="color:#7FD9BC">1.5 – 2 مليون</b> بحي القيروان — فرصة تسويق للمطورين.
+            </p>
+          </div>
+        </div>
+      `:`<div class="card"><p class="hint">اكتب سؤالك أو اختر أحد الاقتراحات أعلاه لتشغيل قالب تقرير معتمد.</p></div>`}
+    </div>
+  </div>`;
+};
+
+/* ============================================================
+   الطبقات المنبثقة
+   ============================================================ */
+const SHEETS = {
+  "client-add":{t:"إضافة عميل جديد", b:()=>`
+    <div class="stack">
+      <div class="field"><label>اسم العميل <span class="req">*</span></label><input class="control" placeholder="أبو فيصل"></div>
+      <div class="field"><label>رقم الجوال <span class="req">*</span></label><input class="control" dir="ltr" placeholder="05xxxxxxxx"></div>
+      ${fieldSel("نوع العقار المطلوب","c_type",TYPES,"شقة")}
+      ${fieldSel("المدينة","c_city",CITIES,"الرياض")}
+      ${fieldSel("المنطقة / الحي","c_district",DISTRICTS["الرياض"],"العليا")}
+      <div class="field"><label>الميزانية <span class="req">*</span></label><input class="control" placeholder="900 ألف – مليون"></div>
+      <div class="note">${I("db")} هذي الخانات هي الي يقرأها محرك المطابقة — كل ما دقّت، زادت فرص وصول المطورين لك.</div>
+    </div>`, a:"حفظ العميل"},
+
+  "note-add":{t:"إضافة ملاحظة", b:()=>`
+    <div class="stack">
+      <div class="field">
+        <label>تصنيف الملاحظة <span class="req">*</span></label>
+        <div class="pills" data-pillgroup>
+          ${["رفض","اهتمام","كاش","تمويل","معاينة","تفاوض","متابعة"].map((x,i)=>`<button class="pill ${i===0?'on':''}">${x}</button>`).join("")}
+        </div>
+      </div>
+      <div class="field"><label>نص الملاحظة <span class="req">*</span></label>
+        <textarea class="control" placeholder="مثال: رفض عرض النرجس — السبب: بعيد عن مدرسة أولاده."></textarea>
+        <span class="hint">اكتب السبب دائماً — السبب هو الي يدرّب النموذج، لا الرفض نفسه.</span>
+      </div>
+    </div>`, a:"حفظ الملاحظة"},
+
+  "owner-add":{t:"إضافة مالك", b:()=>`
+    <div class="stack">
+      <div class="field"><label>اسم المالك <span class="req">*</span></label><input class="control" placeholder="أبو عبدالعزيز"></div>
+      <div class="field"><label>رقم الجوال <span class="req">*</span></label><input class="control" dir="ltr" placeholder="05xxxxxxxx"></div>
+      <div class="field"><label>العقار المرتبط</label><input class="control" placeholder="فيلا الملقا"></div>
+      <div class="field"><label>ملاحظات</label><textarea class="control" placeholder="مثال: يفضّل عميل كاش."></textarea></div>
+    </div>`, a:"حفظ المالك"},
+
+  "inv-add":{t:"إضافة عرض للمخزون", b:()=>`
+    <div class="stack">
+      ${fieldSel("المدينة","i_city",CITIES,"الرياض")}
+      ${fieldSel("الحي","i_district",DISTRICTS["الرياض"],"حطين")}
+      ${fieldSel("نوع العقار","i_type",TYPES,"فيلا")}
+      <div class="field"><label>السعر (ريال) <span class="req">*</span></label><input class="control" inputmode="numeric" placeholder="3400000"></div>
+      <div class="field"><label>وصف للاستفادة منه في مساعد التقييم <span class="req">*</span></label>
+        <textarea class="control" placeholder="اكتب تفاصيل العرض وملاحظاتك الداخلية عنه…"></textarea></div>
+      <div class="field"><label>الصور</label>
+        <div class="grid3">${[1,2,3].map(()=>`<div style="aspect-ratio:1;border-radius:13px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--muted);background:var(--surface-2)">${I("camera")}</div>`).join("")}</div></div>
+      <div class="note warn">${I("lock")} لن يظهر هذا العرض لأي مستخدم — المخزون خاص بك.</div>
+    </div>`, a:"حفظ في المخزون"},
+
+  "task-add":{t:"مهمة جديدة", b:()=>`
+    <div class="stack">
+      <div class="field"><label>المهمة <span class="req">*</span></label><input class="control" placeholder="متابعة أبو فيصل بخصوص شقة العليا"></div>
+      <div class="field"><label>التصنيف</label>
+        <div class="pills" data-pillgroup>${["متابعة عميل","تصوير","أوراق","تسعير","معاينة"].map((x,i)=>`<button class="pill ${i===0?'on':''}">${x}</button>`).join("")}</div>
+      </div>
+      ${fieldSel("الموعد","t_due",["اليوم","غداً","هذا الأسبوع","الأحد"],"اليوم",false)}
+    </div>`, a:"إضافة المهمة"},
+
+  "edit-listing":{t:"تعديل الإعلان", b:()=>`
+    <div class="stack">
+      <div class="field"><label>السعر (ريال)</label><input class="control" value="950000"></div>
+      <div class="field">
+        <label>حالة العقار</label>
+        <div class="pills" data-pillgroup>
+          <button class="pill on">نشط</button><button class="pill">موقوف مؤقتاً</button><button class="pill">تم البيع</button>
+        </div>
+        <span class="hint">عند اختيار «تم البيع» يختفي الإعلان من المنصة ويبقى محفوظاً في قاعدة البيانات لحساب عدد الصفقات المغلقة عبر زون.</span>
+      </div>
+    </div>`, a:"حفظ التعديلات"}
+};
+
+let openSheet = null;
+function showSheet(k){
+  openSheet = k; const s = SHEETS[k]; if(!s) return;
+  $("#layer").innerHTML = `<div class="sheet-bg" data-sheet-close>
+    <div class="sheet" data-stop>
+      <div class="grabber"></div>
+      <div class="hd"><h3>${esc(s.t)}</h3><button class="iconbtn ghost" data-sheet-close>${I("x")}</button></div>
+      <div class="bd">${s.b()}</div>
+      <div class="ft">
+        <button class="btn ghost" data-sheet-close>إلغاء</button>
+        <button class="btn grow" data-sheet-save>${I("check")} ${esc(s.a)}</button>
+      </div>
+    </div></div>`;
+  bind();
+}
+function closeSheet(){ openSheet=null; renderLayer(); }
+
+/* ============================================================
+   الأحداث
+   ============================================================ */
+function bind(){
+  const on = (sel, ev, fn) => document.querySelectorAll(sel).forEach(e=>e.addEventListener(ev,fn));
+
+  on("[data-tab]","click",e=>tab(e.currentTarget.dataset.tab));
+  on("[data-go]","click",e=>open(e.currentTarget.dataset.go));
+  on("[data-back]","click",back);
+  on("[data-noop]","click",()=>toast("نموذج تصميمي — الوظيفة غير مفعّلة"));
+
+  on("[data-role]","click",e=>{ S.role=e.currentTarget.dataset.role; render(); });
+  on("[data-login]","click",()=>{
+    if(!S.role) return;
+    if(S.role==="seeker" && !S.onboarded){ S.stack=[{s:"onboarding",p:{}}]; render(); return; }
+    tab("home");
+  });
+  on("[data-finish-onboarding]","click",()=>{
+    const g=n=>document.querySelector(`[name="${n}"]`)?.value;
+    S.prefs={city:g("city"),district:g("district"),type:g("type"),budget:g("budget")||"950000",rooms:g("rooms")};
+    S.onboarded=true; tab("home"); toast("انحفظت رغبتك — مساعد المطابقة شغّال الحين");
+  });
+  on("[data-switch]","click",e=>{
+    S.role=e.currentTarget.dataset.switch;
+    if(S.role==="seeker" && !S.onboarded){ S.stack=[{s:"onboarding",p:{}}]; render(); return; }
+    tab("home"); toast("بدّلنا الدور إلى "+ROLES[S.role].name);
+  });
+  on("[data-logout]","click",()=>{ S.stack=[{s:"auth",p:{}}]; S.role=null; render(); });
+  on("[data-go-admin]","click",()=>{ S.stack=[{s:"admin",p:{}}]; render(); });
+  on("[data-exit-admin]","click",()=>{ if(!S.role) S.role="broker"; tab("home"); });
+
+  /* المفضلة */
+  on("[data-fav]","click",e=>{
+    e.stopPropagation();
+    const id=+e.currentTarget.dataset.fav;
+    S.favs.has(id)?S.favs.delete(id):S.favs.add(id);
+    toast(S.favs.has(id)?"أُضيف للمفضلة":"أُزيل من المفضلة");
+    render();
+  });
+  on("[data-open-prop]","click",e=>open("property",{id:+e.currentTarget.dataset.openProp}));
+  on("[data-open-client]","click",e=>open("client",{id:+e.currentTarget.dataset.openClient}));
+
+  /* التبويبات الداخلية */
+  on("[data-mtab]","click",e=>go("matching",{t:e.currentTarget.dataset.mtab},false));
+  on("[data-rtab]","click",e=>go("requests",{t:e.currentTarget.dataset.rtab},false));
+  on("[data-ltab]","click",e=>go("listings",{f:e.currentTarget.dataset.ltab},false));
+  on("[data-smode]","click",e=>go(cur().s,{mode:e.currentTarget.dataset.smode},false));
+
+  /* البحث الدلالي */
+  on("[data-sem-run]","click",e=>{
+    const mode=e.currentTarget.dataset.semRun;
+    const q=$("#semq")?.value||"";
+    go(cur().s,{mode,q,loading:true},false);
+    setTimeout(()=>go(cur().s,{mode,q,results:true},false),1100);
+  });
+
+  /* المطابقة */
+  on("[data-match-run]","click",()=>{
+    const q=$("#mq")?.value||"";
+    const t=cur().p.t;
+    go("matching",{q,loading:true,t},false);
+    setTimeout(()=>go("matching",{q,done:true,t},false),1200);
+  });
+
+  /* التقييم */
+  on("[data-fb]","click",e=>{
+    const b=e.currentTarget; const id=b.dataset.fb;
+    S.feedback[id]= S.feedback[id]===b.dataset.v ? null : b.dataset.v;
+    render();
+    if(S.feedback[id]==="yes") toast("شكراً — سجّلنا التطابق");
+  });
+
+  /* التلخيص الذكي */
+  const aiRun = (screen, params) => {
+    const p=Object.assign({},cur().p,{loading:true});
+    go(screen,p,false);
+    setTimeout(()=>go(screen,Object.assign({},cur().p,{loading:false},params),false),1200);
+  };
+  on("[data-sum-client]","click",()=>aiRun("client",{summary:true}));
+  on("[data-sum-tasks]","click",()=>aiRun("tasks",{summary:true}));
+  on("[data-sum-owner]","click",e=>go("owners",{sum:+e.currentTarget.dataset.sumOwner},false));
+
+  /* النشر */
+  on("[data-pub-step]","click",e=>go("publish",{step:+e.currentTarget.dataset.pubStep},false));
+  on("[data-rewrite]","click",()=>{
+    go("publish",{step:2,rewriting:true},false);
+    setTimeout(()=>go("publish",{step:2,rewritten:true},false),1300);
+  });
+  on("[data-do-publish]","click",()=>{ tab("home"); toast("نُشر الإعلان — رقم الترخيص 72001007"); });
+  on("[data-save-inv]","click",()=>{ open("inventory"); toast("انحفظ في المخزون — ما يشوفه أحد"); });
+  on("[data-publish-inv]","click",()=>{ open("publish"); });
+  on("[data-submit-request]","click",()=>{ go("requests",{t:"mine"},false); toast("ارتفع طلبك — راح يوصل لوسطاء منطقتك"); });
+  on("[data-save-prefs]","click",()=>toast("انحفظت رغبتك"));
+  on("[data-add-client]","click",()=>{ showSheet("client-add"); });
+
+  /* المهام */
+  on("[data-task]","click",e=>{
+    const t=DB.tasks.find(x=>x.id===+e.currentTarget.dataset.task);
+    if(t){ t.done=!t.done; render(); }
+  });
+
+  /* الطبقات */
+  on("[data-sheet]","click",e=>showSheet(e.currentTarget.dataset.sheet));
+  on("[data-sheet-close]","click",e=>{
+    const isBackdrop = e.currentTarget.classList.contains("sheet-bg");
+    if(!isBackdrop || e.target===e.currentTarget) closeSheet();
+  });
+  on("[data-stop]","click",e=>e.stopPropagation());
+  on("[data-sheet-save]","click",()=>{ const k=openSheet; closeSheet(); toast(k==="note-add"?"انحفظت الملاحظة — تدرّب النموذج":"انحفظ بنجاح"); });
+
+  /* مجموعات الأزرار */
+  on("[data-pillgroup] .pill","click",e=>{
+    const g=e.currentTarget.closest("[data-pillgroup]");
+    g.querySelectorAll(".pill").forEach(x=>x.classList.remove("on"));
+    e.currentTarget.classList.add("on");
+  });
+
+  /* المدينة تغيّر الأحياء */
+  document.querySelectorAll('select[name$="city"]').forEach(sel=>{
+    sel.addEventListener("change",()=>{
+      const d=sel.closest(".card,.stack")?.querySelector('select[name$="district"]');
+      if(d && DISTRICTS[sel.value]) d.innerHTML=DISTRICTS[sel.value].map(x=>`<option>${x}</option>`).join("");
+    });
+  });
+
+  /* الشات */
+  on("[data-send]","click",sendMsg);
+  const ci=$("#chatin");
+  if(ci){
+    ci.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); sendMsg(); }});
+    ci.addEventListener("input",()=>{ ci.style.height="auto"; ci.style.height=Math.min(ci.scrollHeight,110)+"px"; });
+  }
+  const m=$("#msgs"); if(m) m.scrollTop=m.scrollHeight;
+
+  /* الإدارة */
+  on("[data-admin-ask]","click",()=>{
+    const q=$("#adminq")?.value||"وش أكثر نوع عقار يبحث عنه المستخدمون في الرياض هذا الشهر؟";
+    go("admin",{loading:true,qtext:q},false);
+    setTimeout(()=>go("admin",{q:true,qtext:q},false),1200);
+  });
+  on("[data-admin-suggest]","click",e=>{
+    const q=e.currentTarget.dataset.adminSuggest;
+    go("admin",{loading:true,qtext:q},false);
+    setTimeout(()=>go("admin",{q:true,qtext:q},false),1200);
+  });
+}
+
+/* ردود الشات */
+const REPLIES = [
+  {k:["سعر","تقييم","كم يسوى","متوسط"], t:"متوسط سعر المتر في الملقا حالياً بين 4,800 و 6,200 ريال حسب الموقع من الشارع التجاري وعرض الشارع.\n\nبس خلني أكون صريح معك: الرقم العام ما يكفي للتفاوض. إذا تبي سعر دقيق لعقار محدد، ما عليك إلا مساعد التقييم — يقارن عقارك بخانات عقارات مشابهة في نفس الحي.", cta:[["افتح البحث الدلالي","semantic"]]},
+  {k:["بنك","تمويل","قرض","راجحي"], t:"التمويل العقاري اليوم غالباً بدعم من صندوق التنمية العقارية، والبنك يطلب: صك إلكتروني، وتقييم معتمد، وألا يتجاوز الاستقطاع 65% من الدخل.\n\nملاحظة ميدانية: العقارات «على المخطط» أصعب في التمويل من العقارات الجاهزة.", cta:[]},
+  {k:["صك","إفراغ","ملكية"], t:"الإفراغ يتم إلكترونياً عبر ناجز، ويحتاج حضور الطرفين أو وكالة سارية. تأكد أن الصك إلكتروني ومطابق للمساحة الفعلية قبل ما تدفع أي عربون.", cta:[]},
+  {k:["عقار","شقة","فيلا","أرض","أبي","أدور","ابحث"], t:"عشان أعطيك نتائج دقيقة مو كلام عام، الأفضل تستخدم الأداة المخصصة: حدد المدينة والحي والنوع، واكتب رغبتك بلغتك — والذكاء يطابقها بخانات العروض.", cta:[["افتح مساعد المطابقة","matching"],["البحث الدلالي","semantic"]]}
+];
+
+function sendMsg(){
+  const i=$("#chatin"); const t=(i?.value||"").trim();
+  if(!t) return;
+  if(S.chatCount>=10){ toast("وصلت الحد اليومي — 10 رسائل"); return; }
+  S.chat.push({me:true,t});
+  S.chatCount++;
+  S.chatTyping=true;
+  render();
+  setTimeout(()=>{
+    const hit = REPLIES.find(r=>r.k.some(k=>t.includes(k)));
+    S.chatTyping=false;
+    S.chat.push(hit
+      ? {me:false,t:hit.t,cta:hit.cta}
+      : {me:false,t:"سؤالك واضح، بس خلني أوجهك صح: الشات العام يعطيك معلومات عقارية عامة. للأرقام والمطابقة الدقيقة استخدم الأدوات المتخصصة — هي الي تشتغل على خانات منظمة وتضمن لك دقة بلا تخمين.",cta:[["الخدمات والمساعدون","services"]]});
+    render();
+  },1100);
+}
+
+/* الساعة */
+setInterval(()=>{
+  const d=new Date(), c=$("#clock");
+  if(c) c.textContent = d.getHours()+":"+String(d.getMinutes()).padStart(2,"0");
+},1000);
+
+/* البداية */
+S.stack=[{s:"auth",p:{}}];
+render();
+</script>
+</body>
+</html>
