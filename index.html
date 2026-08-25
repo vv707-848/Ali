@@ -1,0 +1,2014 @@
+<title>زون — الشبكة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* ============================================================
+   زون — نظام «الشبكة»
+   الهوية: العمارة النجدية كمبدأ بنيوي لا كزخرفة سطحية
+   اللون: طبقات الخدمة من وثيقة القواعد (صفر ذكاء · ذكاء · مدفوع)
+   ============================================================ */
+
+*,*::before,*::after{box-sizing:border-box}
+
+/* ---------- الرموز — داكن أولاً (الهوية ملتزمة بالعمق) ---------- */
+:root{
+  --void:#070C14; --deep:#0A111C; --stratum:#0F1928; --stratum-2:#152234;
+  --well:#0B121D;
+  --line:#1E2C40; --line-soft:#16212F;
+  --bone:#F2F6FB; --sand:#D2DBE7; --dune:#7186A0; --dune-dim:#4A5B71;
+  --gold:#D9A441; --gold-hot:#F2CE7E; --gold-ink:#33240A; --gold-veil:#D9A4411F;
+  --plasma:#33E0CD; --plasma-deep:#0C6F68; --plasma-ink:#04231F; --plasma-veil:#33E0CD1A;
+  --verify:#3FD183; --halt:#F2555A; --halt-veil:#F2555A1A;
+  --shadow-1:0 1px 2px #0006;
+  --shadow-2:0 8px 24px -8px #000A, 0 2px 6px #0006;
+  --shadow-3:0 24px 60px -18px #000C, 0 6px 18px #0007;
+  --glass:#101B2ACC; --glass-line:#FFFFFF14;
+  --grid-line:#FFFFFF08;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --void:#EAEEF4; --deep:#E1E7EF; --stratum:#FFFFFF; --stratum-2:#F4F7FB;
+    --well:#E8EDF4;
+    --line:#D0DAE6; --line-soft:#E2E9F1;
+    --bone:#050A11; --sand:#16222F; --dune:#57697F; --dune-dim:#8A99AC;
+    --gold:#8F6510; --gold-hot:#6B4A08; --gold-ink:#FFF7E7; --gold-veil:#8F651014;
+    --plasma:#0A635D; --plasma-deep:#33E0CD; --plasma-ink:#E4FAF7; --plasma-veil:#0A635D12;
+    --verify:#0C7A43; --halt:#AF1F24; --halt-veil:#AF1F2414;
+    --shadow-1:0 1px 2px #0A203A14;
+    --shadow-2:0 8px 24px -10px #0A203A2E, 0 2px 6px #0A203A14;
+    --shadow-3:0 24px 60px -20px #0A203A38, 0 6px 18px #0A203A1A;
+    --glass:#FFFFFFD9; --glass-line:#0A203A14;
+    --grid-line:#0A203A0A;
+  }
+}
+:root[data-theme="light"]{
+  --void:#EAEEF4; --deep:#E1E7EF; --stratum:#FFFFFF; --stratum-2:#F4F7FB;
+  --well:#E8EDF4;
+  --line:#D0DAE6; --line-soft:#E2E9F1;
+  --bone:#050A11; --sand:#16222F; --dune:#57697F; --dune-dim:#8A99AC;
+  --gold:#8F6510; --gold-hot:#6B4A08; --gold-ink:#FFF7E7; --gold-veil:#8F651014;
+  --plasma:#0A635D; --plasma-deep:#33E0CD; --plasma-ink:#E4FAF7; --plasma-veil:#0A635D12;
+  --verify:#0C7A43; --halt:#AF1F24; --halt-veil:#AF1F2414;
+  --shadow-1:0 1px 2px #0A203A14;
+  --shadow-2:0 8px 24px -10px #0A203A2E, 0 2px 6px #0A203A14;
+  --shadow-3:0 24px 60px -20px #0A203A38, 0 6px 18px #0A203A1A;
+  --glass:#FFFFFFD9; --glass-line:#0A203A14;
+  --grid-line:#0A203A0A;
+}
+
+/* ---------- الأساس ---------- */
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--void); color:var(--sand);
+  font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  font-size:15px; line-height:1.75; direction:rtl; text-align:right;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif; margin:0; text-wrap:balance; font-weight:500; letter-spacing:-.01em}
+p{margin:0}
+.num{font-family:'JetBrains Mono',monospace; direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums; display:inline-block}
+.wrap{max-width:1180px; margin-inline:auto; padding-inline:24px}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--dune-dim); direction:ltr; text-align:right;
+}
+:focus-visible{outline:2px solid var(--plasma); outline-offset:3px; border-radius:4px}
+
+/* الفتحة النجدية — قطع زاويتين متقابلتين */
+.aperture{clip-path:polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px))}
+.aperture-sm{clip-path:polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px))}
+
+/* ============================================================
+   ١ — الواجهة
+   ============================================================ */
+.hero{position:relative; min-height:100svh; display:grid; align-items:center; overflow:hidden; border-bottom:1px solid var(--line)}
+.hero-grid{
+  position:absolute; inset:0; pointer-events:none;
+  background-image:linear-gradient(var(--grid-line) 1px, transparent 1px),
+                   linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(120% 90% at 82% 18%, #000 0%, #000 42%, transparent 82%);
+  mask-image:radial-gradient(120% 90% at 82% 18%, #000 0%, #000 42%, transparent 82%);
+}
+.hero-rake{
+  position:absolute; inset:-20% -10%; pointer-events:none;
+  background:radial-gradient(58% 48% at 84% 8%, var(--plasma-veil), transparent 68%),
+             radial-gradient(46% 40% at 12% 92%, var(--gold-veil), transparent 70%);
+}
+.hero-in{position:relative; z-index:2; padding:120px 0 88px}
+.brandline{display:flex; align-items:center; gap:14px; margin-bottom:38px}
+.mark{width:46px; height:46px; flex:0 0 auto}
+.brandname{font-family:'Readex Pro',sans-serif; font-size:19px; font-weight:600; color:var(--bone); letter-spacing:-.02em}
+.brandname small{display:block; font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.3em; color:var(--dune-dim); font-weight:400; direction:ltr; text-align:right}
+h1.hero-h{font-size:clamp(42px,7.6vw,88px); line-height:1.06; font-weight:300; color:var(--bone); letter-spacing:-.035em; max-width:15ch}
+h1.hero-h b{font-weight:600; color:var(--gold-hot)}
+.hero-sub{margin-top:26px; max-width:52ch; font-size:16.5px; color:var(--dune); line-height:1.9}
+.hero-sub strong{color:var(--sand); font-weight:500}
+
+.doctrine{margin-top:56px; display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); max-width:860px}
+@media(max-width:760px){.doctrine{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.doctrine{grid-template-columns:1fr}}
+.doc{background:var(--stratum); padding:16px 17px 18px}
+.doc .n{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--gold); letter-spacing:.14em; direction:ltr; text-align:right; display:block; margin-bottom:9px}
+.doc .t{font-size:13.4px; color:var(--sand); font-weight:600; line-height:1.6; font-family:'Readex Pro',sans-serif}
+.doc .d{font-size:11.8px; color:var(--dune-dim); line-height:1.65; margin-top:5px}
+
+.scroller{margin-top:52px; display:inline-flex; align-items:center; gap:11px; color:var(--dune); font-size:12.5px; text-decoration:none; border:1px solid var(--line); padding:11px 19px; background:var(--stratum); transition:.25s}
+.scroller:hover{color:var(--bone); border-color:var(--gold); transform:translateY(-2px)}
+.scroller svg{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* ============================================================
+   ٢ — الأقسام العامة
+   ============================================================ */
+section{padding:96px 0; position:relative}
+.sec-head{display:flex; align-items:flex-start; gap:22px; margin-bottom:52px; flex-wrap:wrap}
+.sec-idx{
+  font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--gold);
+  border:1px solid var(--gold); padding:5px 10px; direction:ltr; flex:0 0 auto; margin-top:8px;
+  letter-spacing:.1em;
+}
+.sec-title{font-size:clamp(27px,4vw,40px); font-weight:400; color:var(--bone); letter-spacing:-.03em; line-height:1.2}
+.sec-lede{margin-top:12px; max-width:64ch; color:var(--dune); font-size:15px; line-height:1.9}
+.sec-lede b{color:var(--sand); font-weight:600}
+.rule{height:1px; background:var(--line); border:0; margin:0}
+
+/* بطاقة عامة */
+.panel{background:var(--stratum); border:1px solid var(--line); box-shadow:var(--shadow-1)}
+.panel-h{padding:14px 18px; border-bottom:1px solid var(--line-soft); display:flex; align-items:center; justify-content:space-between; gap:12px}
+.panel-t{font-size:13.5px; font-weight:600; color:var(--sand); font-family:'Readex Pro',sans-serif}
+.panel-b{padding:18px}
+
+/* الشارات */
+.chip{display:inline-flex; align-items:center; gap:6px; font-size:10.5px; font-weight:600; padding:3px 9px; border-radius:20px; letter-spacing:.01em; white-space:nowrap}
+.chip-ai{background:var(--plasma-veil); color:var(--plasma); border:1px solid #33E0CD3D}
+.chip-paid{background:var(--gold-veil); color:var(--gold); border:1px solid #D9A4413D}
+.chip-zero{background:#7186A014; color:var(--dune); border:1px solid var(--line)}
+.chip-halt{background:var(--halt-veil); color:var(--halt); border:1px solid #F2555A3D}
+.chip-ok{background:#3FD1831A; color:var(--verify); border:1px solid #3FD1833D}
+
+/* ---------- شريط الألوان ---------- */
+.tiers{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px}
+.tier{border:1px solid var(--line); background:var(--stratum); overflow:hidden; position:relative}
+.tier-cap{height:96px; position:relative; display:flex; align-items:flex-end; padding:14px}
+.tier-cap .hex{font-family:'JetBrains Mono',monospace; font-size:11px; direction:ltr; letter-spacing:.08em}
+.tier-b{padding:16px 17px 19px; border-top:1px solid var(--line)}
+.tier-b h4{font-size:15px; color:var(--bone); font-weight:600; margin-bottom:6px}
+.tier-b p{font-size:12.8px; color:var(--dune); line-height:1.75}
+.tier-b .use{margin-top:12px; font-size:11.5px; color:var(--dune-dim); border-top:1px dashed var(--line); padding-top:10px}
+
+.neutrals{display:grid; grid-template-columns:repeat(8,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:18px}
+@media(max-width:900px){.neutrals{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:470px){.neutrals{grid-template-columns:repeat(2,1fr)}}
+.neu{background:var(--stratum); padding:12px 13px}
+.neu .sw{height:34px; border:1px solid var(--line-soft); margin-bottom:9px}
+.neu .nm{font-size:11.5px; color:var(--sand); font-weight:600}
+.neu .hx{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--dune-dim); direction:ltr; text-align:right; margin-top:2px}
+
+/* ---------- الخطوط ---------- */
+.type-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px}
+.spec{border:1px solid var(--line); background:var(--stratum); padding:22px 22px 24px; position:relative; overflow:hidden}
+.spec .role{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; color:var(--gold); direction:ltr; text-align:right; text-transform:uppercase}
+.spec .face{font-size:12.5px; color:var(--dune-dim); margin-top:5px; direction:ltr; text-align:right; font-family:'JetBrains Mono',monospace}
+.spec .samp{margin:20px 0 16px; color:var(--bone); line-height:1.25}
+.s-display{font-family:'Readex Pro',sans-serif; font-size:38px; font-weight:300; letter-spacing:-.035em}
+.s-ui{font-family:'IBM Plex Sans Arabic',sans-serif; font-size:25px; font-weight:500}
+.s-mono{font-family:'JetBrains Mono',monospace; font-size:29px; font-weight:500; direction:ltr; text-align:right; letter-spacing:-.02em}
+.spec .why{font-size:12.6px; color:var(--dune); line-height:1.8; border-top:1px solid var(--line-soft); padding-top:14px}
+.spec .why b{color:var(--sand); font-weight:600}
+.scale{margin-top:14px; display:flex; flex-wrap:wrap; gap:6px}
+.scale span{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--dune-dim); border:1px solid var(--line); padding:2px 7px; direction:ltr}
+
+/* ---------- الأيقونات ---------- */
+.icon-board{display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--line); border:1px solid var(--line)}
+@media(max-width:820px){.icon-board{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:470px){.icon-board{grid-template-columns:repeat(2,1fr)}}
+.ic{background:var(--stratum); padding:18px 8px 13px; display:flex; flex-direction:column; align-items:center; gap:9px; transition:background .2s}
+.ic:hover{background:var(--stratum-2)}
+.ic svg{width:26px; height:26px; color:var(--sand); transition:color .2s}
+.ic:hover svg{color:var(--gold-hot)}
+.ic span{font-size:10.5px; color:var(--dune-dim)}
+.icon-rules{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-top:18px}
+.irule{border:1px solid var(--line); background:var(--stratum); padding:13px 15px}
+.irule .k{font-family:'JetBrains Mono',monospace; font-size:14px; color:var(--gold-hot); direction:ltr; text-align:right}
+.irule .v{font-size:12px; color:var(--dune); margin-top:4px; line-height:1.65}
+
+/* ---------- العمق ---------- */
+.depth{display:grid; grid-template-columns:1.1fr 1fr; gap:26px; align-items:center}
+@media(max-width:820px){.depth{grid-template-columns:1fr}}
+.stackview{position:relative; height:290px; background:var(--well); border:1px solid var(--line); overflow:hidden; display:grid; place-items:center}
+.layer{position:absolute; width:56%; height:52px; border:1px solid var(--line); background:var(--stratum); display:flex; align-items:center; padding:0 16px; font-size:11.8px; color:var(--dune); transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.layer .lz{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--gold); margin-inline-start:auto; direction:ltr}
+.stackview:hover .layer{transform:translate(var(--tx),var(--ty)) scale(var(--sc))}
+.depth-list{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line)}
+.dl{background:var(--stratum); padding:13px 16px; display:flex; gap:14px; align-items:baseline}
+.dl .z{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--gold); flex:0 0 34px; direction:ltr}
+.dl .nm{font-size:13px; color:var(--sand); font-weight:600; flex:0 0 auto}
+.dl .ds{font-size:11.8px; color:var(--dune-dim); line-height:1.6}
+
+/* ---------- قواعد RTL ---------- */
+.rtl-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line)}
+@media(max-width:900px){.rtl-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:470px){.rtl-grid{grid-template-columns:1fr}}
+.rtlc{background:var(--stratum); padding:17px 18px 19px}
+.rtlc .h{font-size:13px; color:var(--bone); font-weight:600; margin-bottom:7px; display:flex; align-items:center; gap:8px; font-family:'Readex Pro',sans-serif}
+.rtlc .h svg{width:17px; height:17px; color:var(--plasma); flex:0 0 auto}
+.rtlc .p{font-size:12.4px; color:var(--dune); line-height:1.8}
+</style>
+<style>
+/* ============================================================
+   ٣ — الجهاز والشاشات
+   ============================================================ */
+.stage{display:grid; grid-template-columns:440px 1fr; gap:52px; align-items:start}
+@media(max-width:1000px){.stage{grid-template-columns:1fr; gap:36px}}
+
+.device-col{display:flex; flex-direction:column; align-items:center; gap:18px; position:sticky; top:32px}
+@media(max-width:1000px){.device-col{position:static}}
+
+.phone{
+  --p-bg:#080E17; --p-surf:#101B29; --p-surf2:#162434; --p-surf3:#1C2C40;
+  --p-line:#1E2C3F; --p-line-soft:#182535;
+  --p-txt:#E8EFF7; --p-txt2:#8296AE; --p-dim:#59697F;
+  --p-gold:#E0AE4E; --p-gold-hot:#F5D590; --p-gold-veil:#E0AE4E1F;
+  --p-plasma:#3AE6D2; --p-plasma-veil:#3AE6D21A; --p-plasma-ink:#052A26;
+  --p-ok:#45D98A; --p-bad:#F2555A;
+  --p-nav:#0C1621E6;
+  width:392px; height:840px; flex:0 0 auto; position:relative;
+  border-radius:52px; padding:11px;
+  background:linear-gradient(160deg,#2B394C,#0B1119 38%,#0B1119 62%,#3A4A60);
+  box-shadow:var(--shadow-3), 0 0 0 1px #FFFFFF12 inset;
+}
+.phone[data-mode="light"]{
+  --p-bg:#F1F4F9; --p-surf:#FFFFFF; --p-surf2:#F6F9FC; --p-surf3:#EDF2F8;
+  --p-line:#DBE3ED; --p-line-soft:#E8EEF5;
+  --p-txt:#0A1420; --p-txt2:#516274; --p-dim:#8494A6;
+  --p-gold:#8A6210; --p-gold-hot:#6A4A07; --p-gold-veil:#8A621014;
+  --p-plasma:#08615B; --p-plasma-veil:#08615B12; --p-plasma-ink:#E2FAF6;
+  --p-ok:#0C7A43; --p-bad:#B32227;
+  --p-nav:#FFFFFFE8;
+}
+.screen{
+  position:absolute; inset:11px; border-radius:42px; overflow:hidden;
+  background:var(--p-bg); color:var(--p-txt);
+  font-size:13px; line-height:1.7; display:flex; flex-direction:column;
+}
+/* النتوء */
+.notch{position:absolute; top:12px; left:50%; transform:translateX(-50%); width:104px; height:27px; background:#05090F; border-radius:16px; z-index:60}
+.statusbar{
+  flex:0 0 auto; height:48px; display:flex; align-items:flex-end; justify-content:space-between;
+  padding:0 26px 5px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--p-txt); z-index:55;
+  background:var(--p-bg);
+}
+.statusbar .sb-r{display:flex; gap:5px; align-items:center}
+.statusbar svg{width:14px; height:14px}
+
+.view{flex:1 1 auto; overflow-y:auto; overflow-x:hidden; scrollbar-width:none; position:relative}
+.view::-webkit-scrollbar{display:none}
+.pane{display:none; padding-bottom:104px}
+.pane.on{display:block; animation:paneIn .34s cubic-bezier(.2,.85,.25,1)}
+@keyframes paneIn{from{opacity:0; transform:translateY(9px)}to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){.pane.on{animation:none} .scroller svg{animation:none}}
+
+/* رأس الشاشة */
+.shead{padding:6px 18px 12px; display:flex; align-items:center; gap:12px}
+.shead h2{font-size:20px; font-weight:600; color:var(--p-txt); letter-spacing:-.02em; font-family:'Readex Pro',sans-serif}
+.shead .sh-sub{font-size:11.5px; color:var(--p-dim); margin-top:1px}
+.shead .grow{margin-inline-start:auto; display:flex; gap:8px}
+.iconbtn{width:34px; height:34px; display:grid; place-items:center; border-radius:11px; background:var(--p-surf); border:1px solid var(--p-line); color:var(--p-txt2); cursor:pointer; flex:0 0 auto; transition:.2s}
+.iconbtn:hover{color:var(--p-txt); border-color:var(--p-gold)}
+.iconbtn svg{width:17px; height:17px}
+.backbtn{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--p-surf);border:1px solid var(--p-line);color:var(--p-txt);cursor:pointer;flex:0 0 auto}
+.backbtn svg{width:17px;height:17px}
+
+/* شريط الفلاتر */
+.filterbar{display:flex; gap:7px; padding:2px 18px 12px; overflow-x:auto; scrollbar-width:none}
+.filterbar::-webkit-scrollbar{display:none}
+.fpill{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; font-size:11.8px; font-weight:500;
+  padding:7px 12px; border-radius:11px; background:var(--p-surf); border:1px solid var(--p-line);
+  color:var(--p-txt2); cursor:pointer; white-space:nowrap; transition:.18s;
+}
+.fpill:hover{border-color:var(--p-gold)}
+.fpill.act{background:var(--p-txt); color:var(--p-bg); border-color:var(--p-txt); font-weight:600}
+.fpill svg{width:13px; height:13px}
+.fpill .cnt{font-family:'JetBrains Mono',monospace; font-size:10px; opacity:.7; direction:ltr}
+
+/* سطر الترويج — قاعدة الوثيقة: سطر واحد لا نافذة */
+.promo{
+  margin:2px 18px 14px; padding:11px 13px; display:flex; align-items:center; gap:10px;
+  background:linear-gradient(90deg, var(--p-gold-veil), transparent 88%);
+  border:1px solid #E0AE4E33; border-radius:13px; cursor:pointer;
+}
+.promo .pi{width:26px;height:26px;flex:0 0 auto;display:grid;place-items:center;border-radius:8px;background:var(--p-gold);color:#241802}
+.promo .pi svg{width:15px;height:15px}
+.promo .pt{font-size:11.8px; color:var(--p-txt); line-height:1.55; flex:1}
+.promo .pt b{color:var(--p-gold-hot); font-weight:700}
+.promo .pa{font-size:11px; font-weight:700; color:var(--p-gold); white-space:nowrap}
+
+/* ---------- بطاقة العرض ---------- */
+.cards{display:flex; flex-direction:column; gap:13px; padding:0 18px}
+.card{background:var(--p-surf); border:1px solid var(--p-line); border-radius:17px; overflow:hidden; cursor:pointer; transition:.22s}
+.card:hover{border-color:var(--p-gold); transform:translateY(-2px)}
+.photo{position:relative; height:152px; overflow:hidden; background:#0A1420}
+.photo .sky{position:absolute; inset:0}
+.photo .mass{position:absolute; bottom:0}
+.photo .glow{position:absolute; inset:0; background:radial-gradient(48% 62% at 78% 14%, #FFD08A38, transparent 66%)}
+.photo .crest{position:absolute; left:0; right:0; height:9px;
+  background:repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 14px);}
+.badges{position:absolute; top:10px; right:10px; display:flex; gap:6px; z-index:3}
+.badges .b{font-size:10px; font-weight:700; padding:4px 9px; border-radius:20px; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+.b-feat{background:linear-gradient(135deg,#F5D590,#D99A2B); color:#2A1C03; box-shadow:0 3px 10px #00000040}
+.b-src{background:#0A121CB8; color:#CFDCEB; border:1px solid #FFFFFF20}
+.fav{position:absolute; top:10px; left:10px; z-index:3; width:31px; height:31px; border-radius:11px; display:grid; place-items:center; background:#0A121CA8; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid #FFFFFF1F; color:#DCE6F2; cursor:pointer}
+.fav svg{width:15px;height:15px}
+.fav.on{color:#F2555A}
+.cbody{padding:12px 13px 13px}
+.ctitle{font-size:14px; font-weight:600; color:var(--p-txt); line-height:1.45; font-family:'Readex Pro',sans-serif; letter-spacing:-.01em}
+.cloc{display:flex; align-items:center; gap:5px; font-size:11.5px; color:var(--p-dim); margin-top:5px}
+.cloc svg{width:12px;height:12px; flex:0 0 auto}
+.cprice{display:flex; align-items:baseline; gap:6px; margin-top:10px}
+.cprice .v{font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:700; color:var(--p-gold-hot); direction:ltr; letter-spacing:-.03em}
+.phone[data-mode="light"] .cprice .v{color:var(--p-gold)}
+.cprice .u{font-size:11px; color:var(--p-dim)}
+.cprice .neg{margin-inline-start:auto; font-size:10px; color:var(--p-ok); background:#45D98A14; padding:2px 7px; border-radius:20px; border:1px solid #45D98A2E}
+.cmeta{display:flex; gap:0; margin-top:11px; border-top:1px solid var(--p-line-soft); padding-top:10px}
+.cmeta div{flex:1; display:flex; align-items:center; gap:5px; font-size:11px; color:var(--p-txt2)}
+.cmeta svg{width:13px;height:13px; color:var(--p-dim); flex:0 0 auto}
+.cmeta .n{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--p-txt); direction:ltr}
+
+/* بطاقة المشروع — تمييز بصري صريح */
+.card.proj{border-color:#3AE6D22E}
+.card.proj .cprice .v{color:var(--p-plasma)}
+.proj-strip{display:flex; align-items:center; gap:8px; padding:8px 13px; background:var(--p-plasma-veil); border-top:1px solid #3AE6D226; font-size:11px; color:var(--p-plasma)}
+.proj-strip .bar{flex:1; height:4px; border-radius:4px; background:#3AE6D226; overflow:hidden}
+.proj-strip .bar i{display:block; height:100%; background:var(--p-plasma); border-radius:4px}
+.proj-strip .n{font-family:'JetBrains Mono',monospace; font-size:10.5px; direction:ltr}
+
+/* ---------- التنقل السفلي ---------- */
+.nav{
+  position:absolute; bottom:0; left:0; right:0; height:82px; z-index:50;
+  background:var(--p-nav); backdrop-filter:blur(22px) saturate(160%); -webkit-backdrop-filter:blur(22px) saturate(160%);
+  border-top:1px solid var(--p-line);
+  display:grid; grid-template-columns:repeat(5,1fr); align-items:start; padding-top:9px;
+}
+.nb{display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; background:none; border:0; color:var(--p-dim); font-family:inherit; padding:0; transition:color .2s}
+.nb span{font-size:9.6px; font-weight:500}
+.nb svg{width:23px; height:23px}
+.nb .fill{display:none}
+.nb.act{color:var(--p-txt)}
+.nb.act .fill{display:block}
+.nb.act .out{display:none}
+.nb.act span{font-weight:700}
+.nb:hover{color:var(--p-txt2)}
+.nb.act:hover{color:var(--p-txt)}
+/* الإضافة — مرتفعة في الوسط */
+.nb.raise{position:relative}
+.nb.raise .cap{
+  width:52px; height:52px; border-radius:18px; display:grid; place-items:center;
+  background:linear-gradient(150deg,#F5D590,#D99A2B); color:#2A1C03;
+  box-shadow:0 8px 22px -6px #D99A2B85, 0 0 0 4px var(--p-nav);
+  margin-top:-19px; transition:transform .2s;
+}
+.nb.raise:hover .cap{transform:translateY(-3px)}
+.nb.raise .cap svg{width:25px;height:25px}
+.nb.raise span{margin-top:1px; color:var(--p-gold)}
+
+/* ---------- التبويبات ---------- */
+.tabs{display:flex; gap:6px; padding:0 18px 13px; overflow-x:auto; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto; font-size:11.8px; font-weight:600; padding:7px 13px; border-radius:20px; background:var(--p-surf); border:1px solid var(--p-line); color:var(--p-txt2); cursor:pointer; transition:.18s; white-space:nowrap}
+.tab.act{background:var(--p-gold); border-color:var(--p-gold); color:#241802}
+.phone[data-mode="light"] .tab.act{color:#FFF8E9}
+
+/* ---------- صفحة العرض ---------- */
+.hero-photo{position:relative; height:238px; overflow:hidden; background:#0A121C}
+.hero-photo .backfab{position:absolute; top:14px; right:14px; z-index:5; width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#0A121CB8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #FFFFFF1F;color:#E6EEF8;cursor:pointer}
+.hero-photo .acts{position:absolute; top:14px; left:14px; z-index:5; display:flex; gap:7px}
+.hero-photo .acts .a{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#0A121CB8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #FFFFFF1F;color:#E6EEF8;cursor:pointer}
+.hero-photo .acts svg,.hero-photo .backbtn svg{width:17px;height:17px}
+.dots{position:absolute; bottom:32px; left:0; right:0; display:flex; justify-content:center; gap:5px; z-index:5}
+.dots i{width:5px;height:5px;border-radius:9px;background:#FFFFFF55}
+.dots i.on{width:17px; background:#fff}
+
+.sheet{margin-top:-22px; position:relative; z-index:6; background:var(--p-bg); border-radius:22px 22px 0 0; padding:20px 18px 0}
+.dtitle{font-size:20px; font-weight:600; color:var(--p-txt); line-height:1.4; letter-spacing:-.02em; font-family:'Readex Pro',sans-serif}
+.dprice{font-family:'JetBrains Mono',monospace; font-size:27px; font-weight:700; color:var(--p-gold-hot); direction:ltr; letter-spacing:-.035em; margin-top:9px; display:block}
+.phone[data-mode="light"] .dprice{color:var(--p-gold)}
+
+/* جدول الخانات — الرقم من قاعدة البيانات */
+.fields{margin-top:17px; border:1px solid var(--p-line); border-radius:15px; overflow:hidden}
+.fld{display:flex; align-items:center; gap:12px; padding:10px 13px; border-bottom:1px solid var(--p-line-soft)}
+.fld:last-child{border-bottom:0}
+.fld:nth-child(odd){background:var(--p-surf2)}
+.fld .k{font-size:12px; color:var(--p-txt2); flex:0 0 108px; display:flex; align-items:center; gap:7px}
+.fld .k svg{width:14px;height:14px; color:var(--p-dim); flex:0 0 auto}
+.fld .v{font-size:12.5px; color:var(--p-txt); font-weight:600; margin-inline-start:auto; text-align:left}
+.fld .v.num{font-family:'JetBrains Mono',monospace; font-size:13px; direction:ltr}
+.fld.cond{background:var(--p-plasma-veil) !important; border-inline-start:2px solid var(--p-plasma)}
+
+.blk-h{font-size:13px; font-weight:700; color:var(--p-txt); margin:20px 0 9px; display:flex; align-items:center; gap:8px; font-family:'Readex Pro',sans-serif}
+.blk-h::after{content:''; flex:1; height:1px; background:var(--p-line)}
+.desc{font-size:12.8px; color:var(--p-txt2); line-height:1.95}
+
+/* الترخيص — QR فقط لا نص */
+.license{margin-top:14px; display:flex; gap:14px; align-items:center; padding:14px; border:1px solid var(--p-line); border-radius:15px; background:var(--p-surf)}
+.license .qr{width:66px;height:66px;flex:0 0 auto;border-radius:10px;padding:5px;background:#fff}
+.license .lt{font-size:12px; font-weight:700; color:var(--p-txt); display:flex; align-items:center; gap:6px}
+.license .lt svg{width:14px;height:14px;color:var(--p-ok)}
+.license .ld{font-size:11.2px; color:var(--p-dim); line-height:1.7; margin-top:4px}
+
+/* المُعلن */
+.advertiser{margin-top:14px; padding:13px; border:1px solid var(--p-line); border-radius:15px; background:var(--p-surf); display:flex; align-items:center; gap:11px}
+.av{width:42px;height:42px;border-radius:13px;flex:0 0 auto;display:grid;place-items:center;font-family:'Readex Pro',sans-serif;font-weight:600;font-size:16px;background:linear-gradient(145deg,#243247,#141F2E);color:#DCE7F4;border:1px solid var(--p-line)}
+.phone[data-mode="light"] .av{background:linear-gradient(145deg,#E9EFF7,#D9E3EF); color:#1B2838}
+.adv-n{font-size:13px;font-weight:600;color:var(--p-txt);display:flex;align-items:center;gap:5px}
+.adv-n svg{width:14px;height:14px;color:#3B9BF0}
+.adv-r{font-size:11px;color:var(--p-dim);margin-top:2px;display:flex;align-items:center;gap:6px}
+.stars{color:var(--p-gold); letter-spacing:1px; font-size:10px}
+.adv-btns{margin-inline-start:auto; display:flex; gap:7px}
+.cbtn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;cursor:pointer;border:1px solid var(--p-line);background:var(--p-surf2);color:var(--p-txt)}
+.cbtn svg{width:17px;height:17px}
+.cbtn.pri{background:var(--p-ok);border-color:var(--p-ok);color:#04180D}
+.phone[data-mode="light"] .cbtn.pri{color:#EAFBF2}
+
+.report{margin:18px 0 6px; width:100%; padding:11px; border-radius:13px; background:transparent; border:1px dashed var(--p-line); color:var(--p-dim); font-size:11.8px; font-family:inherit; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px}
+.report:hover{color:var(--p-bad); border-color:#F2555A55}
+.report svg{width:14px;height:14px}
+
+.disclose{margin-top:12px; font-size:10.8px; color:var(--p-dim); line-height:1.7; padding:9px 11px; border-radius:11px; background:var(--p-surf2); border:1px solid var(--p-line-soft); display:flex; gap:8px}
+.disclose svg{width:14px;height:14px;flex:0 0 auto;color:var(--p-plasma);margin-top:2px}
+</style>
+<style>
+/* ---------- الطلبات ---------- */
+.req{background:var(--p-surf); border:1px solid var(--p-line); border-radius:16px; padding:13px; margin-bottom:12px}
+.req-top{display:flex; align-items:center; gap:9px; margin-bottom:10px}
+.req-kind{font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:20px}
+.k-buy{background:#45D98A1A;color:var(--p-ok);border:1px solid #45D98A38}
+.k-rent{background:#3AE6D21A;color:var(--p-plasma);border:1px solid #3AE6D238}
+.req-when{margin-inline-start:auto; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--p-dim); direction:ltr}
+.req-line{display:flex; gap:8px; font-size:12px; color:var(--p-txt2); padding:4px 0; align-items:flex-start}
+.req-line svg{width:14px;height:14px;color:var(--p-dim);flex:0 0 auto;margin-top:3px}
+.req-line b{color:var(--p-txt); font-weight:600}
+.req-budget{font-family:'JetBrains Mono',monospace; direction:ltr; color:var(--p-gold-hot); font-weight:600}
+.phone[data-mode="light"] .req-budget{color:var(--p-gold)}
+.req-note{font-size:11.8px; color:var(--p-txt2); line-height:1.8; margin-top:8px; padding:9px 11px; background:var(--p-surf2); border-radius:11px; border:1px solid var(--p-line-soft)}
+.req-foot{display:flex; align-items:center; gap:8px; margin-top:11px; padding-top:11px; border-top:1px solid var(--p-line-soft)}
+.who{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--p-txt)}
+.who .rl{font-size:9.5px; padding:2px 7px; border-radius:20px; background:var(--p-surf3); color:var(--p-txt2); border:1px solid var(--p-line)}
+.req-foot .sp{margin-inline-start:auto; display:flex; gap:6px}
+.mini{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--p-line);background:var(--p-surf2);color:var(--p-txt2);cursor:pointer}
+.mini:hover{color:var(--p-txt);border-color:var(--p-gold)}
+.mini svg{width:15px;height:15px}
+.mini.crm{width:auto; padding:0 11px; gap:6px; font-size:11px; font-weight:600; color:var(--p-gold); border-color:#E0AE4E3D; background:var(--p-gold-veil)}
+
+/* ---------- المحادثات ---------- */
+.aichat{
+  margin:0 18px 15px; padding:14px; border-radius:17px; cursor:pointer; position:relative; overflow:hidden;
+  background:linear-gradient(135deg, var(--p-plasma-veil), transparent 70%), var(--p-surf);
+  border:1px solid #3AE6D23D;
+}
+.aichat .row{display:flex; align-items:center; gap:11px}
+.aichat .orb{width:42px;height:42px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,#3AE6D2,#0B6A63);color:#04231F;box-shadow:0 6px 18px -6px #3AE6D26B}
+.aichat .orb svg{width:22px;height:22px}
+.aichat h4{font-size:13.5px;font-weight:700;color:var(--p-txt);font-family:'Readex Pro',sans-serif}
+.aichat p{font-size:11.3px;color:var(--p-txt2);margin-top:2px;line-height:1.6}
+.quota{margin-inline-start:auto; text-align:center; flex:0 0 auto}
+.quota .q{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:var(--p-plasma);direction:ltr;line-height:1}
+.quota .l{font-size:9px;color:var(--p-dim);margin-top:3px}
+.aichat .pinned{position:absolute; top:0; left:0; font-size:8.5px; font-weight:700; letter-spacing:.08em; background:var(--p-plasma); color:#04231F; padding:3px 9px; border-bottom-right-radius:9px}
+
+.thread{display:flex; gap:11px; padding:12px 18px; cursor:pointer; border-bottom:1px solid var(--p-line-soft); align-items:flex-start}
+.thread:hover{background:var(--p-surf2)}
+.thread .av{width:44px;height:44px;border-radius:14px}
+.th-b{flex:1; min-width:0}
+.th-top{display:flex; align-items:center; gap:6px}
+.th-n{font-size:13px;font-weight:600;color:var(--p-txt)}
+.th-top svg{width:13px;height:13px;color:#3B9BF0;flex:0 0 auto}
+.th-t{margin-inline-start:auto; font-family:'JetBrains Mono',monospace; font-size:9.5px; color:var(--p-dim); direction:ltr}
+.th-ctx{display:inline-flex; align-items:center; gap:5px; font-size:10px; color:var(--p-gold); background:var(--p-gold-veil); border:1px solid #E0AE4E2E; padding:2px 7px; border-radius:7px; margin-top:5px}
+.th-ctx svg{width:11px;height:11px}
+.th-m{font-size:11.8px;color:var(--p-txt2);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.unread{width:19px;height:19px;border-radius:20px;background:var(--p-gold);color:#241802;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;display:grid;place-items:center;flex:0 0 auto;margin-top:3px}
+
+/* ---------- حسابي ---------- */
+.usercard{
+  margin:2px 18px 0; padding:20px 18px; border-radius:20px; position:relative; overflow:hidden;
+  background:linear-gradient(145deg,#16243A,#0B1420 60%); border:1px solid #E0AE4E38;
+  box-shadow:0 14px 34px -16px #000A;
+}
+.phone[data-mode="light"] .usercard{background:linear-gradient(145deg,#182739,#0D1826 62%); border-color:#E0AE4E4D}
+.usercard .lattice{position:absolute; inset:0; opacity:.5;
+  background-image:linear-gradient(#E0AE4E14 1px,transparent 1px),linear-gradient(90deg,#E0AE4E14 1px,transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(80% 100% at 12% 0%, #000, transparent 70%);
+  mask-image:radial-gradient(80% 100% at 12% 0%, #000, transparent 70%);}
+.uc-top{position:relative; display:flex; align-items:center; gap:13px}
+.uc-av{width:56px;height:56px;border-radius:17px;flex:0 0 auto;display:grid;place-items:center;font-family:'Readex Pro',sans-serif;font-size:21px;font-weight:600;background:linear-gradient(150deg,#F5D590,#C98D22);color:#2A1C03;box-shadow:0 8px 20px -8px #D99A2B7A}
+.uc-n{font-size:17px;font-weight:600;color:#F1F6FC;display:flex;align-items:center;gap:6px;font-family:'Readex Pro',sans-serif}
+.uc-n svg{width:16px;height:16px;color:#3B9BF0}
+.uc-role{font-size:11px;color:#93A8C1;margin-top:3px;display:flex;align-items:center;gap:7px}
+.uc-role .lic{font-family:'JetBrains Mono',monospace;font-size:9.5px;direction:ltr;background:#FFFFFF0F;padding:1px 6px;border-radius:5px;border:1px solid #FFFFFF17}
+.uc-stars{margin-top:6px;color:#F5D590;font-size:11px;letter-spacing:2px}
+.uc-stars small{color:#93A8C1;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0;margin-inline-start:5px;direction:ltr;display:inline-block}
+.counters{position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:17px; background:#FFFFFF12; border:1px solid #FFFFFF12; border-radius:14px; overflow:hidden}
+.ctr{background:#0C1725; padding:11px 8px; text-align:center; cursor:pointer; transition:background .2s}
+.ctr:hover{background:#122135}
+.ctr .v{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#F1F6FC;direction:ltr;line-height:1.2}
+.ctr .l{font-size:10px;color:#8DA2BB;margin-top:2px}
+
+.svc-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 18px}
+.svc{
+  background:var(--p-surf); border:1px solid var(--p-line); border-radius:15px; padding:13px;
+  cursor:pointer; position:relative; transition:.2s; display:flex; flex-direction:column; gap:8px;
+}
+.svc:hover{transform:translateY(-2px); border-color:var(--p-txt2)}
+.svc .si{width:34px;height:34px;border-radius:11px;display:grid;place-items:center}
+.svc .si svg{width:18px;height:18px}
+.svc .sn{font-size:12.5px;font-weight:600;color:var(--p-txt);line-height:1.4}
+.svc .sd{font-size:10.5px;color:var(--p-dim);line-height:1.55}
+.svc .tag{position:absolute; top:11px; left:11px; font-size:9px; font-weight:700; padding:2px 7px; border-radius:20px}
+.svc.ai .si{background:var(--p-plasma-veil); color:var(--p-plasma); border:1px solid #3AE6D233}
+.svc.ai .tag{background:var(--p-plasma-veil); color:var(--p-plasma); border:1px solid #3AE6D233}
+.svc.ai:hover{border-color:#3AE6D255}
+.svc.zero .si{background:var(--p-surf3); color:var(--p-txt2); border:1px solid var(--p-line)}
+.svc.zero .tag{background:var(--p-surf3); color:var(--p-dim); border:1px solid var(--p-line)}
+.svc.locked{opacity:.82; padding-bottom:38px}
+.svc.locked .lock{position:absolute; inset:0; border-radius:15px; background:linear-gradient(180deg, transparent 22%, var(--p-surf) 92%); display:flex; align-items:flex-end; justify-content:center; padding-bottom:11px}
+.svc.locked .lock b{font-size:10.5px; font-weight:700; color:var(--p-gold); display:flex; align-items:center; gap:5px; background:var(--p-gold-veil); border:1px solid #E0AE4E3D; padding:4px 10px; border-radius:20px}
+.svc.locked .lock svg{width:12px;height:12px}
+
+.setrow{display:flex; align-items:center; gap:11px; padding:12px 18px; border-bottom:1px solid var(--p-line-soft); cursor:pointer}
+.setrow:hover{background:var(--p-surf2)}
+.setrow .si2{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--p-surf2);border:1px solid var(--p-line);color:var(--p-txt2);flex:0 0 auto}
+.setrow .si2 svg{width:16px;height:16px}
+.setrow .t{font-size:12.8px;color:var(--p-txt);font-weight:500}
+.setrow .arw{margin-inline-start:auto;color:var(--p-dim)}
+.setrow .arw svg{width:15px;height:15px}
+.setrow .val{margin-inline-start:auto;font-size:11.5px;color:var(--p-dim)}
+
+/* ---------- البحث الدلالي — الخانات قبل النص ---------- */
+.gate{margin:0 18px; display:flex; flex-direction:column; gap:11px}
+.gstep{display:flex; align-items:center; gap:10px; padding:13px; border-radius:14px; border:1px solid var(--p-line); background:var(--p-surf); cursor:pointer; transition:.2s}
+.gstep.done{border-color:#45D98A4D; background:linear-gradient(90deg,#45D98A0F,transparent 70%)}
+.gstep .gn{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;background:var(--p-surf3);color:var(--p-dim);border:1px solid var(--p-line);flex:0 0 auto}
+.gstep.done .gn{background:var(--p-ok);color:#04180D;border-color:var(--p-ok)}
+.gstep .gl{font-size:10.5px;color:var(--p-dim)}
+.gstep .gv{font-size:13px;color:var(--p-txt);font-weight:600;margin-top:1px}
+.gstep.done .gv{color:var(--p-txt)}
+.gstep .gc{margin-inline-start:auto;color:var(--p-dim)}
+.gstep .gc svg{width:15px;height:15px}
+.gstep .req{font-size:9px;font-weight:700;color:var(--p-bad);background:#F2555A17;border:1px solid #F2555A33;padding:2px 7px;border-radius:5px;margin-inline-start:auto}
+
+.freetext{margin:13px 18px 0; border-radius:14px; border:1px solid var(--p-line); background:var(--p-surf); padding:13px; transition:.3s}
+.freetext.off{opacity:.42; filter:saturate(.3)}
+.freetext .ft-h{display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--p-txt2); margin-bottom:9px}
+.freetext .ft-h svg{width:14px;height:14px;color:var(--p-plasma)}
+.freetext .ft-h .st{margin-inline-start:auto; font-size:9.5px; font-weight:700; padding:2px 8px; border-radius:20px}
+.freetext.off .ft-h .st{background:var(--p-surf3); color:var(--p-dim); border:1px solid var(--p-line)}
+.freetext.on .ft-h .st{background:var(--p-plasma-veil); color:var(--p-plasma); border:1px solid #3AE6D23D}
+.ft-area{min-height:66px; font-size:12.5px; color:var(--p-txt2); line-height:1.85; border-radius:10px; background:var(--p-surf2); border:1px solid var(--p-line-soft); padding:10px 11px}
+.freetext.off .ft-area{color:var(--p-dim)}
+.gobtn{margin:13px 18px 0; width:calc(100% - 36px); padding:14px; border-radius:15px; border:0; font-family:'Readex Pro',sans-serif; font-size:14px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:9px; transition:.25s}
+.gobtn svg{width:18px;height:18px}
+.gobtn.off{background:var(--p-surf3); color:var(--p-dim); cursor:not-allowed; border:1px solid var(--p-line)}
+.gobtn.on{background:linear-gradient(135deg,#3AE6D2,#12857C); color:#04231F; box-shadow:0 10px 26px -10px #3AE6D28A}
+.gatenote{margin:11px 18px 0; font-size:10.8px; color:var(--p-dim); line-height:1.75; display:flex; gap:8px}
+.gatenote svg{width:14px;height:14px;flex:0 0 auto;margin-top:2px;color:var(--p-dim)}
+
+/* ---------- مساعد المطابقة ---------- */
+.grouphead{display:flex; align-items:center; gap:9px; padding:16px 18px 9px}
+.grouphead .gh{font-size:13.5px;font-weight:700;color:var(--p-txt);font-family:'Readex Pro',sans-serif}
+.grouphead .gcount{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--p-dim);direction:ltr;background:var(--p-surf2);padding:2px 8px;border-radius:20px;border:1px solid var(--p-line)}
+.grouphead .line{flex:1;height:1px;background:var(--p-line)}
+.wtag{display:inline-flex;align-items:center;gap:4px;font-size:9.8px;font-weight:600;padding:3px 8px;border-radius:7px;background:var(--p-surf3);color:var(--p-txt2);border:1px solid var(--p-line)}
+.wtag.up{color:var(--p-gold);background:var(--p-gold-veil);border-color:#E0AE4E33}
+.wtag.near{color:var(--p-plasma);background:var(--p-plasma-veil);border-color:#3AE6D233}
+.wtags{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.verdict{display:flex; gap:8px; padding:10px 13px; border-top:1px solid var(--p-line-soft); background:var(--p-surf2)}
+.vbtn{flex:1; padding:8px; border-radius:11px; font-family:inherit; font-size:11.5px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; border:1px solid var(--p-line); background:var(--p-surf); color:var(--p-txt2); transition:.18s}
+.vbtn svg{width:14px;height:14px}
+.vbtn.yes:hover,.vbtn.yes.sel{background:#45D98A1A;border-color:#45D98A5C;color:var(--p-ok)}
+.vbtn.no:hover,.vbtn.no.sel{background:var(--halt-veil);border-color:#F2555A5C;color:var(--p-bad)}
+.prevnote{margin:9px 13px 0; font-size:10.8px; color:var(--p-dim); display:flex; gap:7px; align-items:flex-start; padding:8px 10px; border-radius:10px; background:var(--p-surf2); border:1px dashed var(--p-line)}
+.prevnote svg{width:13px;height:13px;flex:0 0 auto;margin-top:2px}
+
+/* ---------- إدارة العملاء ---------- */
+.client{display:flex; gap:11px; align-items:center; padding:12px 13px; border:1px solid var(--p-line); border-radius:15px; background:var(--p-surf); margin-bottom:10px; cursor:pointer}
+.client:hover{border-color:var(--p-gold)}
+.cl-n{font-size:13px;font-weight:600;color:var(--p-txt)}
+.cl-m{font-size:11px;color:var(--p-dim);margin-top:3px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.cl-m .num{font-size:10.5px}
+.state{font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:20px;margin-inline-start:auto;flex:0 0 auto}
+.st-act{background:#45D98A1A;color:var(--p-ok);border:1px solid #45D98A38}
+.st-hold{background:var(--p-gold-veil);color:var(--p-gold);border:1px solid #E0AE4E38}
+.st-shut{background:var(--p-surf3);color:var(--p-dim);border:1px solid var(--p-line)}
+.note-item{border-inline-start:2px solid var(--p-line); padding:2px 12px 12px; margin-inline-start:6px; position:relative}
+.note-item::before{content:'';position:absolute;inset-inline-start:-5px;top:6px;width:8px;height:8px;border-radius:9px;background:var(--p-surf3);border:2px solid var(--p-bg)}
+.note-item.cash::before{background:var(--p-ok)}
+.note-item.rej::before{background:var(--p-bad)}
+.note-item.obj::before{background:var(--p-gold)}
+.ni-top{display:flex;align-items:center;gap:8px}
+.ni-cat{font-size:9.8px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--p-surf3);color:var(--p-txt2);border:1px solid var(--p-line)}
+.ni-cat.cash{background:#45D98A1A;color:var(--p-ok);border-color:#45D98A38}
+.ni-cat.rej{background:var(--halt-veil);color:var(--p-bad);border-color:#F2555A38}
+.ni-cat.obj{background:var(--p-gold-veil);color:var(--p-gold);border-color:#E0AE4E38}
+.ni-d{margin-inline-start:auto;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--p-dim);direction:ltr}
+.ni-t{font-size:12.2px;color:var(--p-txt2);line-height:1.75;margin-top:5px}
+.sumbtn{margin:6px 0 0; width:100%; padding:12px; border-radius:14px; border:1px solid #3AE6D24D; background:var(--p-plasma-veil); color:var(--p-plasma); font-family:'Readex Pro',sans-serif; font-size:13px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px}
+.sumbtn svg{width:17px;height:17px}
+.sumbtn .cost{font-family:'JetBrains Mono',monospace;font-size:10px;opacity:.75;direction:ltr}
+
+/* ---------- ورقة الإضافة ---------- */
+.scrim{position:absolute; inset:0; background:#03070Cad; backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); z-index:70; display:none; align-items:flex-end; border-radius:42px}
+.scrim.on{display:flex; animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.bsheet{width:100%; background:var(--p-bg); border-radius:26px 26px 0 0; padding:10px 18px 26px; border-top:1px solid var(--p-line); animation:rise .32s cubic-bezier(.2,.85,.25,1)}
+@keyframes rise{from{transform:translateY(100%)}to{transform:none}}
+.grip{width:38px;height:4px;border-radius:4px;background:var(--p-line);margin:0 auto 16px}
+.bsheet h3{font-size:16.5px;font-weight:600;color:var(--p-txt);font-family:'Readex Pro',sans-serif}
+.bsheet .bs-d{font-size:11.8px;color:var(--p-dim);margin-top:4px;line-height:1.7}
+.opt{display:flex; align-items:center; gap:12px; padding:15px 14px; border-radius:16px; border:1px solid var(--p-line); background:var(--p-surf); margin-top:12px; cursor:pointer; transition:.2s}
+.opt:hover{border-color:var(--p-gold); transform:translateX(-3px)}
+.opt .oi{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto}
+.opt .oi svg{width:21px;height:21px}
+.opt.offer .oi{background:linear-gradient(150deg,#F5D590,#C98D22);color:#2A1C03}
+.opt.request .oi{background:linear-gradient(150deg,#3AE6D2,#0B6A63);color:#04231F}
+.opt .on{font-size:14px;font-weight:600;color:var(--p-txt);font-family:'Readex Pro',sans-serif}
+.opt .od{font-size:11.2px;color:var(--p-dim);margin-top:3px;line-height:1.6}
+.opt .oa{margin-inline-start:auto;color:var(--p-dim)}
+.opt .oa svg{width:16px;height:16px}
+.roleline{margin-top:15px; font-size:10.8px; color:var(--p-dim); text-align:center; line-height:1.7; padding-top:13px; border-top:1px dashed var(--p-line)}
+.roleline b{color:var(--p-txt2)}
+</style>
+<style>
+/* ---------- رفّ الشروح بجانب الجهاز ---------- */
+.rail{display:flex; flex-direction:column; gap:14px}
+.rail-sticky{position:sticky; top:32px}
+@media(max-width:1000px){.rail-sticky{position:static}}
+.ann{border:1px solid var(--line); background:var(--stratum); padding:18px 19px 20px; display:none}
+.ann.on{display:block; animation:annIn .35s ease}
+@keyframes annIn{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+.ann .a-eye{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; color:var(--gold); direction:ltr; text-align:right; text-transform:uppercase}
+.ann h3{font-size:21px; font-weight:500; color:var(--bone); margin-top:8px; letter-spacing:-.025em}
+.ann > p{font-size:13.4px; color:var(--dune); line-height:1.9; margin-top:11px}
+.ann ul{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:11px}
+.ann li{display:flex; gap:11px; font-size:12.6px; color:var(--dune); line-height:1.75}
+.ann li .bul{flex:0 0 auto; width:17px; height:17px; margin-top:3px; border:1px solid var(--gold); color:var(--gold); display:grid; place-items:center; font-family:'JetBrains Mono',monospace; font-size:9px}
+.ann li b{color:var(--sand); font-weight:600}
+.ann .rulebox{margin-top:16px; padding:12px 14px; border-inline-start:2px solid var(--plasma); background:var(--plasma-veil); font-size:12.2px; color:var(--sand); line-height:1.8}
+.ann .rulebox em{font-style:normal; color:var(--plasma); font-weight:600}
+.switchrow{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center}
+.tog{display:inline-flex; align-items:center; gap:7px; font-size:11.8px; color:var(--dune); border:1px solid var(--line); background:var(--stratum); padding:8px 14px; cursor:pointer; font-family:inherit; transition:.2s}
+.tog:hover{color:var(--bone); border-color:var(--gold)}
+.tog svg{width:15px;height:15px}
+.tog.act{background:var(--gold); border-color:var(--gold); color:var(--gold-ink); font-weight:600}
+.hint{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--dune-dim); letter-spacing:.12em; text-align:center; direction:ltr}
+
+/* ---------- معرض الشاشات ---------- */
+.gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:26px}
+.gcard{display:flex; flex-direction:column; gap:13px}
+.mini-phone{
+  --p-bg:#080E17; --p-surf:#101B29; --p-surf2:#162434; --p-surf3:#1C2C40;
+  --p-line:#1E2C3F; --p-line-soft:#182535;
+  --p-txt:#E8EFF7; --p-txt2:#8296AE; --p-dim:#59697F;
+  --p-gold:#E0AE4E; --p-gold-hot:#F5D590; --p-gold-veil:#E0AE4E1F;
+  --p-plasma:#3AE6D2; --p-plasma-veil:#3AE6D21A;
+  --p-ok:#45D98A; --p-bad:#F2555A;
+  aspect-ratio:9/17; border-radius:26px; overflow:hidden; position:relative;
+  background:var(--p-bg); color:var(--p-txt); border:1px solid var(--line);
+  box-shadow:var(--shadow-2); padding:16px 14px; font-size:12px;
+}
+.gcap .gt{font-size:14px; font-weight:600; color:var(--bone); font-family:'Readex Pro',sans-serif}
+.gcap .gd{font-size:12.2px; color:var(--dune); line-height:1.75; margin-top:5px}
+
+/* ---------- حالات لا تُنسى ---------- */
+.states{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line)}
+@media(max-width:1040px){.states{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:780px){.states{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:470px){.states{grid-template-columns:1fr}}
+.state-tile{background:var(--stratum); padding:18px 17px 20px; display:flex; flex-direction:column; gap:11px}
+.state-tile .si3{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line);background:var(--stratum-2);color:var(--dune)}
+.state-tile .si3 svg{width:19px;height:19px}
+.state-tile.warn .si3{color:var(--gold); border-color:#D9A4414D; background:var(--gold-veil)}
+.state-tile.bad .si3{color:var(--halt); border-color:#F2555A4D; background:var(--halt-veil)}
+.state-tile.ai .si3{color:var(--plasma); border-color:#33E0CD4D; background:var(--plasma-veil)}
+.state-tile h4{font-size:13.4px; color:var(--bone); font-weight:600}
+.state-tile p{font-size:12.2px; color:var(--dune); line-height:1.8}
+.state-tile .fix{margin-top:auto; padding-top:11px; border-top:1px dashed var(--line); font-size:11.4px; color:var(--dune-dim); display:flex; gap:7px; align-items:flex-start}
+.state-tile .fix svg{width:13px;height:13px;flex:0 0 auto;margin-top:3px;color:var(--verify)}
+
+/* ---------- الذيل ---------- */
+footer{border-top:1px solid var(--line); padding:56px 0 72px; background:var(--deep)}
+.foot-grid{display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; align-items:flex-start}
+.foot-b{max-width:44ch}
+.foot-b p{font-size:12.8px; color:var(--dune); line-height:1.9; margin-top:13px}
+.foot-meta{display:flex; flex-direction:column; gap:7px; font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--dune-dim); direction:ltr; text-align:left}
+.foot-meta b{color:var(--dune); font-weight:500}
+.srclist{margin-top:26px; padding-top:22px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:9px}
+.srclist a{font-size:11px; color:var(--dune-dim); text-decoration:none; border:1px solid var(--line); padding:4px 10px; transition:.2s}
+.srclist a:hover{color:var(--gold); border-color:var(--gold)}
+
+@media(max-width:560px){
+  .wrap{padding-inline:17px}
+  section{padding:64px 0}
+  .phone{width:min(392px,100%); height:auto; aspect-ratio:392/840}
+  .hero-in{padding:92px 0 64px}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<g id="sw" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></g>
+</defs>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3.5l9 7"/><path d="M5.5 9.6V20h13V9.6"/><path d="M9.6 20v-5.6h4.8V20"/></symbol>
+<symbol id="i-home-f" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.6 10.8 12 3.4l9.4 7.4"/><path d="M5.2 9.4h13.6V20a.8.8 0 0 1-.8.8h-3.6v-6.2H9.6v6.2H6a.8.8 0 0 1-.8-.8Z"/></symbol>
+<symbol id="i-req" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4" width="15" height="16.5" rx="2.5"/><path d="M9 3h6v2.6H9z"/><path d="M8.5 11h3.5M8.5 15h6.5"/><circle cx="15.6" cy="11" r="1.1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-req-f" viewBox="0 0 24 24" fill="currentColor"><path d="M8.4 2.2h7.2a1 1 0 0 1 1 1V4H19a2.5 2.5 0 0 1 2.5 2.5v13A2.5 2.5 0 0 1 19 22H5a2.5 2.5 0 0 1-2.5-2.5v-13A2.5 2.5 0 0 1 5 4h2.4v-.8a1 1 0 0 1 1-1Zm-1.9 9.1a.95.95 0 0 0 0 1.9h4.2a.95.95 0 0 0 0-1.9Zm0 4a.95.95 0 0 0 0 1.9h7.4a.95.95 0 0 0 0-1.9Zm9.4-4.9a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12.2c0 4.2-3.8 7.6-8.5 7.6a9.7 9.7 0 0 1-2.7-.38L4.2 21l1.2-3.7A7.2 7.2 0 0 1 3.5 12.2c0-4.2 3.8-7.6 8.5-7.6s8.5 3.4 8.5 7.6Z"/><path d="M8.8 12h.01M12 12h.01M15.2 12h.01" stroke-width="2.2"/></symbol>
+<symbol id="i-chat-f" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6c-5.2 0-9.5 3.85-9.5 8.6 0 2.1.84 4.02 2.24 5.5l-1.32 4.06a.8.8 0 0 0 1.05.98l4.5-1.75c.96.23 1.98.35 3.03.35 5.2 0 9.5-3.85 9.5-8.6S17.2 3.6 12 3.6Zm-3.2 9.75a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm3.2 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm3.2 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.6 20.2c.5-3.7 3.7-5.6 7.4-5.6s6.9 1.9 7.4 5.6"/></symbol>
+<symbol id="i-user-f" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.4"/><path d="M12 14c-4.1 0-7.6 2.2-8.1 6.2a.9.9 0 0 0 .9 1h14.4a.9.9 0 0 0 .9-1c-.5-4-4-6.2-8.1-6.2Z"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6.5h16M7 12h10M10 17.5h4"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7.5h4M12 7.5h8M4 16.5h8M16 16.5h4"/><circle cx="10" cy="7.5" r="2"/><circle cx="14" cy="16.5" r="2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s6.8-6 6.8-11a6.8 6.8 0 1 0-13.6 0c0 5 6.8 11 6.8 11Z"/><circle cx="12" cy="10.4" r="2.4"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5v-11M3 12h18v6.5M21 18.5v-4"/><path d="M6.5 12V9.2h5V12"/><circle cx="16.4" cy="9.6" r="1.9"/></symbol>
+<symbol id="i-area" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="2"/><path d="M8.4 3.6v4.8H3.6M15.6 20.4v-4.8h4.8"/></symbol>
+<symbol id="i-land" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 21 8.4v7.2L12 20.8 3 15.6V8.4Z"/><path d="M3 8.4 12 13.6l9-5.2M12 13.6v7.2"/></symbol>
+<symbol id="i-bath" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5h17v3a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4Z"/><path d="M6.5 11.5V6a2.2 2.2 0 0 1 4.4 0"/><path d="M6 21l-1 1.2M18 21l1 1.2"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.4 3.4H20v8.6l-8.6 8.6-8.6-8.6Z"/><circle cx="16.2" cy="7.8" r="1.5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5" width="16.8" height="15.4" rx="2.4"/><path d="M3.6 9.8h16.8M8.4 3v4M15.6 3v4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 3.2H7a2.4 2.4 0 0 0-2.4 2.4v13a2.4 2.4 0 0 0 2.4 2.4h10a2.4 2.4 0 0 0 2.4-2.4V9Z"/><path d="M13.4 3.4V9h5.8M8.6 13.5h6.8M8.6 17h4.4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.1 4.2 9.9 8l-2 1.7c.9 2.3 2.6 4 4.9 4.9l1.7-2 3.8 1.8v3.3c0 .9-.8 1.6-1.7 1.5C9.7 18.6 5.4 14.3 4.8 6.4c-.1-.9.6-1.7 1.5-1.7Z"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 11.6c0 4-3.8 7.2-8.4 7.2-1 0-1.9-.1-2.8-.4L4.4 20l1.3-3.7a7 7 0 0 1-2.1-4.7c0-4 3.8-7.2 8.4-7.2s8.4 3.2 8.4 7.2Z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.4" cy="5.8" r="2.6"/><circle cx="6.6" cy="12" r="2.6"/><circle cx="17.4" cy="18.2" r="2.6"/><path d="M8.9 10.7 15.1 7.1M8.9 13.3l6.2 3.6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.4S3.6 15.5 3.6 9.6a4.6 4.6 0 0 1 8.4-2.6 4.6 4.6 0 0 1 8.4 2.6c0 5.9-8.4 10.8-8.4 10.8Z"/></symbol>
+<symbol id="i-heart-f" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.6S3.4 15.6 3.4 9.5A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.6 2.9c0 6.1-8.6 11.1-8.6 11.1Z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 21V3.6M5.4 4.6h11.8l-2.2 4 2.2 4H5.4"/></symbol>
+<symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 1.9 4.9 4.9 1.9-4.9 1.9L12 16.4l-1.9-4.9L5.2 9.6l4.9-1.9Z"/><path d="m18.6 15.6.85 2.15L21.6 18.6l-2.15.85-.85 2.15-.85-2.15L15.6 18.6l2.15-.85Z"/><path d="m5.4 3.2.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5L3.3 5.3l1.5-.6Z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.2" width="14.8" height="10.2" rx="2.4"/><path d="M8 10.2V7.6a4 4 0 0 1 8 0v2.6"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.6 15.6 4.2 4.2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.8 12.6 4.8 4.8L19.2 7.2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5 16.5 12l-7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 7.5 12l7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.8v14.4M5.6 13.2 12 19.6l6.4-6.4"/></symbol>
+<symbol id="i-verified" viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.8 2.6 1.9 3.2-.3 1 3.1 2.6 1.9-1.2 3 1.2 3-2.6 1.9-1 3.1-3.2-.3L12 21.2l-2.6-1.9-3.2.3-1-3.1L2.6 14.6l1.2-3-1.2-3 2.6-1.9 1-3.1 3.2.3Z"/><path d="m8.4 11.9 2.4 2.4 4.8-4.8" fill="none" stroke="#0B1420" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 19.6 6v6.2c0 4.4-3.2 7.6-7.6 9-4.4-1.4-7.6-4.6-7.6-9V6Z"/><path d="m9 12 2.2 2.2L15.4 10"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.7 5.6 6.1.85-4.4 4.3 1.05 6.1L12 17.2l-5.45 2.85L7.6 14 3.2 9.65l6.1-.85Z"/></symbol>
+<symbol id="i-build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 20.6V6.4l7-3.2v17.4M11.4 9.4h8.2v11.2M4.4 20.6h16.4"/><path d="M7.2 9.6h1.4M7.2 13h1.4M7.2 16.4h1.4M14.4 13h2.4M14.4 16.4h2.4"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.2 8.4 4.4-8.4 4.4-8.4-4.4Z"/><path d="m4.2 12 7.8 4.1 7.8-4.1M4.2 16.3l7.8 4.1 7.8-4.1"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.2" cy="8" r="3.4"/><path d="M2.8 19.6c.4-3.2 3.1-4.9 6.4-4.9s6 1.7 6.4 4.9"/><path d="M16.4 5.1a3.4 3.4 0 0 1 0 6.5M17.6 15.1c2.1.5 3.4 1.9 3.7 4.1"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 8.2v7.6L12 20.6l-8.6-4.8V8.2L12 3.4Z"/><path d="M3.4 8.2 12 13l8.6-4.8M12 13v7.6M7.7 5.8l8.6 4.8"/></symbol>
+<symbol id="i-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3.4 7.6 2.2 2.2 3.8-4M3.4 17.2l2.2 2.2 3.8-4M13 8.4h7.6M13 17.6h7.6"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18.2 16.4H5.8l1.3-2.2V10a4.9 4.9 0 0 1 9.8 0v4.2Z"/><path d="M10.2 19.4a2 2 0 0 0 3.6 0"/></symbol>
+<symbol id="i-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.1"/><g fill="currentColor" stroke="none"><rect x="10.5" y="1.7" width="3" height="4" rx="1.1" transform="rotate(0 12 12)"/><rect x="10.5" y="1.7" width="3" height="4" rx="1.1" transform="rotate(45 12 12)"/><rect x="10.5" y="1.7" width="3" height="4" rx="1.1" transform="rotate(90 12 12)"/><rect x="10.5" y="1.7" width="3" height="4" rx="1.1" transform="rotate(135 12 12)"/><rect x="10.5" y="1.7" width="3" height="4" rx="1.1" transform="rotate(180 12 12)"/><rect x="10.5" y="1.7" width="3" height="4" rx="1.1" transform="rotate(225 12 12)"/><rect x="10.5" y="1.7" width="3" height="4" rx="1.1" transform="rotate(270 12 12)"/><rect x="10.5" y="1.7" width="3" height="4" rx="1.1" transform="rotate(315 12 12)"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.4A8.6 8.6 0 0 1 9.6 3.6a8.8 8.8 0 1 0 10.8 10.8Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6M12 3.2c2.4 2.4 3.6 5.4 3.6 8.8s-1.2 6.4-3.6 8.8c-2.4-2.4-3.6-5.4-3.6-8.8S9.6 5.6 12 3.2Z"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.4" width="18.4" height="13.2" rx="2.4"/><path d="M2.8 10h18.4M6.4 14.8h3.2"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.4"/><circle cx="12" cy="7.9" r="1.05" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4 21.4 19.8H2.6Z"/><path d="M12 9.8v4.2"/><circle cx="12" cy="16.9" r="1.05" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-wifioff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 18 18M8.4 13.4a5.2 5.2 0 0 1 5-1.3M4.6 9.6a10.6 10.6 0 0 1 4.2-2.4M14.6 7.4a10.6 10.6 0 0 1 4.8 2.2M11.2 16.6a1.8 1.8 0 0 1 2.6 1.4"/><circle cx="12" cy="19.4" r="1.05" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="4.6" width="17.2" height="14.8" rx="2.6"/><path d="M7.6 12h8.8"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 6.8V12l3.4 2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 12S5.6 5.4 12 5.4 22.2 12 22.2 12 18.4 18.6 12 18.6 1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="7" height="7" rx="1.4"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.4"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.4"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.4"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 6.6V4.4h15.2v2.2M12 4.4v15.2M9 19.6h6"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.4-3.4M20 16H7l3.4 3.4"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 6.4h15.2M4.4 11.2h15.2M4.4 16h9.4"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4v17.2M5.6 8h12.8"/><path d="M5.6 8 2.8 14.4h5.6ZM18.4 8l-2.8 6.4h5.6Z"/></symbol>
+<symbol id="sc-villa" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice">
+  <linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31506F"/><stop offset=".46" stop-color="#182B41"/><stop offset="1" stop-color="#0A121C"/></linearGradient>
+  <radialGradient id="sv" cx=".76" cy=".08" r=".66"><stop offset="0" stop-color="#FFCF8C" stop-opacity=".36"/><stop offset="1" stop-color="#FFCF8C" stop-opacity="0"/></radialGradient>
+  <rect width="400" height="220" fill="url(#gv)"/><rect width="400" height="220" fill="url(#sv)"/>
+  <g fill="#132234" opacity=".7"><rect x="6" y="104" width="26" height="42"/><rect x="40" y="92" width="18" height="54"/><rect x="66" y="112" width="30" height="34"/><rect x="300" y="98" width="22" height="48"/><rect x="330" y="86" width="16" height="60"/><rect x="354" y="106" width="34" height="40"/></g>
+  <rect x="0" y="146" width="400" height="1" fill="#FFCF8C" opacity=".18"/>
+  <g fill="#0B1421"><rect x="-6" y="86" width="118" height="134"/><rect x="290" y="70" width="116" height="150"/></g>
+  <rect x="290" y="70" width="2.5" height="150" fill="#FFCF8C" opacity=".2"/>
+  <rect x="106" y="86" width="2" height="134" fill="#FFCF8C" opacity=".08"/>
+  <g fill="#122032"><rect x="104" y="92" width="176" height="128"/></g>
+  <rect x="98" y="83" width="188" height="10" fill="#17273C"/>
+  <rect x="277" y="92" width="3.5" height="128" fill="#FFCF8C" opacity=".32"/>
+  <rect x="277" y="83" width="9" height="10" fill="#FFCF8C" opacity=".18"/>
+  <g fill="#FFCF8C"><rect x="120" y="106" width="23" height="16" rx="1.5" opacity=".52"/><rect x="157" y="106" width="23" height="16" rx="1.5" opacity=".22"/><rect x="194" y="106" width="23" height="16" rx="1.5" opacity=".46"/><rect x="231" y="106" width="23" height="16" rx="1.5" opacity=".18"/><rect x="120" y="140" width="23" height="16" rx="1.5" opacity=".2"/><rect x="157" y="140" width="23" height="16" rx="1.5" opacity=".44"/><rect x="231" y="140" width="23" height="16" rx="1.5" opacity=".3"/><rect x="194" y="140" width="23" height="16" rx="1.5" opacity=".14"/></g>
+  <rect x="104" y="169" width="176" height="1.5" fill="#FFCF8C" opacity=".1"/>
+  <rect x="186" y="178" width="32" height="42" rx="1.5" fill="#1D3049"/><rect x="186" y="178" width="32" height="2.5" fill="#FFCF8C" opacity=".34"/>
+  <rect x="130" y="180" width="26" height="18" rx="1.5" fill="#FFCF8C" opacity=".26"/>
+  <rect x="58" y="192" width="288" height="28" fill="#0D1826"/>
+  <rect x="58" y="192" width="288" height="2" fill="#FFCF8C" opacity=".14"/>
+  <rect x="0" y="214" width="400" height="6" fill="#070E17"/>
+</symbol>
+<symbol id="sc-towers" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice">
+  <linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4A54"/><stop offset=".5" stop-color="#0F2A32"/><stop offset="1" stop-color="#07141A"/></linearGradient>
+  <radialGradient id="st" cx=".22" cy=".08" r=".64"><stop offset="0" stop-color="#5AF0DF" stop-opacity=".3"/><stop offset="1" stop-color="#5AF0DF" stop-opacity="0"/></radialGradient>
+  <rect width="400" height="220" fill="url(#gt)"/><rect width="400" height="220" fill="url(#st)"/>
+  <rect x="0" y="140" width="400" height="1" fill="#5AF0DF" opacity=".14"/>
+  <g fill="#081820"><rect x="292" y="66" width="104" height="154"/><rect x="4" y="98" width="86" height="122"/></g>
+  <rect x="292" y="66" width="2.5" height="154" fill="#5AF0DF" opacity=".22"/>
+  <g fill="#0D2531"><rect x="104" y="40" width="88" height="180"/><rect x="98" y="32" width="100" height="9"/></g>
+  <rect x="189" y="40" width="3" height="180" fill="#5AF0DF" opacity=".3"/>
+  <g fill="#0A1F29"><rect x="204" y="80" width="78" height="140"/><rect x="199" y="73" width="88" height="8"/></g>
+  <rect x="279" y="80" width="3" height="140" fill="#5AF0DF" opacity=".2"/>
+  <g fill="#8FF3E6"><rect x="114" y="56" width="16" height="11" rx="1" opacity=".42"/><rect x="140" y="56" width="16" height="11" rx="1" opacity=".18"/><rect x="166" y="56" width="16" height="11" rx="1" opacity=".36"/><rect x="114" y="84" width="16" height="11" rx="1" opacity=".2"/><rect x="140" y="84" width="16" height="11" rx="1" opacity=".4"/><rect x="166" y="84" width="16" height="11" rx="1" opacity=".16"/><rect x="114" y="112" width="16" height="11" rx="1" opacity=".34"/><rect x="166" y="112" width="16" height="11" rx="1" opacity=".26"/><rect x="140" y="140" width="16" height="11" rx="1" opacity=".3"/><rect x="114" y="168" width="16" height="11" rx="1" opacity=".22"/><rect x="166" y="168" width="16" height="11" rx="1" opacity=".18"/><rect x="214" y="96" width="15" height="10" rx="1" opacity=".3"/><rect x="238" y="96" width="15" height="10" rx="1" opacity=".16"/><rect x="214" y="122" width="15" height="10" rx="1" opacity=".2"/><rect x="238" y="122" width="15" height="10" rx="1" opacity=".34"/><rect x="214" y="150" width="15" height="10" rx="1" opacity=".14"/><rect x="238" y="176" width="15" height="10" rx="1" opacity=".24"/></g>
+  <rect x="0" y="214" width="400" height="6" fill="#050F14"/>
+</symbol>
+<symbol id="sc-mid" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice">
+  <linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#413A5C"/><stop offset=".5" stop-color="#221F36"/><stop offset="1" stop-color="#0B0D16"/></linearGradient>
+  <radialGradient id="sm" cx=".68" cy=".14" r=".6"><stop offset="0" stop-color="#FFC9A0" stop-opacity=".26"/><stop offset="1" stop-color="#FFC9A0" stop-opacity="0"/></radialGradient>
+  <rect width="400" height="220" fill="url(#gm)"/><rect width="400" height="220" fill="url(#sm)"/>
+  <rect x="0" y="134" width="400" height="1" fill="#FFC9A0" opacity=".14"/>
+  <g fill="#0A0C16"><rect x="-6" y="120" width="112" height="100"/><rect x="316" y="106" width="90" height="114"/></g>
+  <g fill="#141530"><rect x="96" y="74" width="128" height="146"/><rect x="90" y="66" width="140" height="9"/></g>
+  <rect x="221" y="74" width="3" height="146" fill="#FFC9A0" opacity=".28"/>
+  <g fill="#101128"><rect x="234" y="98" width="92" height="122"/><rect x="229" y="91" width="102" height="8"/></g>
+  <rect x="323" y="98" width="3" height="122" fill="#FFC9A0" opacity=".18"/>
+  <g fill="#FFD9B4"><rect x="108" y="90" width="19" height="13" rx="1" opacity=".44"/><rect x="136" y="90" width="19" height="13" rx="1" opacity=".18"/><rect x="164" y="90" width="19" height="13" rx="1" opacity=".38"/><rect x="192" y="90" width="19" height="13" rx="1" opacity=".2"/><rect x="108" y="120" width="19" height="13" rx="1" opacity=".2"/><rect x="136" y="120" width="19" height="13" rx="1" opacity=".42"/><rect x="192" y="120" width="19" height="13" rx="1" opacity=".3"/><rect x="108" y="150" width="19" height="13" rx="1" opacity=".32"/><rect x="164" y="150" width="19" height="13" rx="1" opacity=".16"/><rect x="136" y="180" width="19" height="13" rx="1" opacity=".24"/><rect x="246" y="112" width="17" height="12" rx="1" opacity=".28"/><rect x="272" y="112" width="17" height="12" rx="1" opacity=".14"/><rect x="298" y="112" width="17" height="12" rx="1" opacity=".3"/><rect x="246" y="142" width="17" height="12" rx="1" opacity=".18"/><rect x="298" y="142" width="17" height="12" rx="1" opacity=".22"/><rect x="272" y="172" width="17" height="12" rx="1" opacity=".26"/></g>
+  <rect x="0" y="214" width="400" height="6" fill="#07080F"/>
+</symbol>
+<symbol id="i-money" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M14.8 9.2a3 3 0 0 0-2.8-1.6c-1.7 0-2.8.9-2.8 2.2 0 3 5.6 1.6 5.6 4.6 0 1.3-1.1 2.2-2.8 2.2a3 3 0 0 1-2.8-1.6M12 5.8v12.4"/></symbol>
+</svg>
+
+<!-- ============ ١ · الواجهة ============ -->
+<header class="hero">
+  <div class="hero-rake"></div>
+  <div class="hero-grid"></div>
+  <div class="wrap hero-in">
+
+    <div class="brandline">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 4h30l10 10v30H14L4 34Z" fill="none" stroke="var(--gold)" stroke-width="1.6"/>
+        <path d="M13 13h22v22H13Z" fill="none" stroke="var(--plasma)" stroke-width="1.3" opacity=".85"/>
+        <path d="M24 9.5 38.5 24 24 38.5 9.5 24Z" fill="none" stroke="var(--sand)" stroke-width="1.1" opacity=".45"/>
+        <path d="M20 20h8v8h-8Z" fill="var(--gold)"/>
+      </svg>
+      <div class="brandname">زون<small>ZONE&nbsp;·&nbsp;REAL ESTATE</small></div>
+    </div>
+
+    <h1 class="hero-h">منصة تُبنى على <b>الخانة</b> لا على النص.</h1>
+
+    <p class="hero-sub">
+      نظام تصميم لمنصة زون العقارية — مشتقّ من وثيقة القواعد نفسها لا من قالب جاهز.
+      كل لون يحمل معنى، وكل خط يحمل قاعدة، وكل عمق يحمل أولوية.
+      <strong>هوية اسمها «الشبكة»:</strong> العمارة النجدية كمبدأ بنيوي — هندسة متشابكة، فتحات غائرة، وتباين يصمد أمام ضوء الجزيرة.
+    </p>
+
+    <div class="doctrine">
+      <div class="doc"><span class="n">01</span><div class="t">الخانات قبل النص</div><div class="d">الوصف الحر معطّل حتى تكتمل الخانات — والتعطيل يُرى بالعين لا يُشرح بكلام</div></div>
+      <div class="doc"><span class="n">02</span><div class="t">الرقم من قاعدة البيانات</div><div class="d">لهذا أعطينا الأرقام خطاً مستقلاً — الرقم لا يُكتب بخط النثر</div></div>
+      <div class="doc"><span class="n">03</span><div class="t">الرئيسية بلا ذكاء</div><div class="d">اللون الفيروزي غائب كلياً عن الرئيسية — غيابه هو الرسالة</div></div>
+      <div class="doc"><span class="n">04</span><div class="t">موافقة المُعلن قبل النشر</div><div class="d">بوابة موافقة بنصّين متجاورين — لا نشر آلي</div></div>
+      <div class="doc"><span class="n">05</span><div class="t">الوحدة لا تُعرض مستقلة</div><div class="d">بطاقة المشروع بلون وحدود مختلفة — تُقرأ قبل أن تُقرأ</div></div>
+      <div class="doc"><span class="n">06</span><div class="t">عزل بيانات الوسيط</div><div class="d">أدوات العمل خارج الملف العام — ولا زر واحد يسرّبها</div></div>
+    </div>
+
+    <a class="scroller" href="#identity">
+      <svg width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg>
+      ابدأ من هوية التصميم
+    </a>
+  </div>
+</header>
+
+<!-- ============ ٢ · هوية التصميم ============ -->
+<section id="identity">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-idx">01</span>
+      <div>
+        <h2 class="sec-title">هوية التصميم — «الشبكة»</h2>
+        <p class="sec-lede">
+          بحثتُ أولاً كما اشترطت. وأهم ما خرجت به قاعدة تحكم كل ما بعدها:
+          <b>نقل الزخرفة النجدية كما هي يُنتج «تصميماً معاصراً يلبس ثوباً تراثياً»</b> — أما نقل مبدئها فيُنتج هوية.
+          فأخذنا المبدأ: هندسة متشابكة، فتحات غائرة تُقتطع لضوء قاسٍ، وتباين عالٍ.
+          ثم أضفنا إليه لغة ٢٠٢٦ — العمق معلومةٌ لا زينة، والزجاج على الطبقات الطافية وحدها.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-bottom:56px">
+    <div class="eyebrow" style="margin-bottom:16px">A · COLOR AS GRAMMAR</div>
+    <h3 style="font-size:23px;color:var(--bone);font-weight:400;margin-bottom:10px;letter-spacing:-.025em">اللون قاعدة لا زينة</h3>
+    <p class="sec-lede" style="margin:0 0 26px">
+      لم نختر ألواناً «تليق بالعقار». أخذنا <b>جدول طبقات الخدمة من وثيقتك</b> — صفر ذكاء · ذكاء · مدفوع — وحوّلناه إلى ثلاث قواعد لونية.
+      فيتعلّم المستخدم النحو من شاشة واحدة، ويرى مبدأك «الذكاء كله خلف الباقة» <b>بعينه لا بقراءته</b>.
+    </p>
+
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-cap" style="background:linear-gradient(145deg,#2A3444,#141C28)">
+          <span class="hex" style="color:#B9C6D6">#7186A0 · #D2DBE7</span>
+        </div>
+        <div class="tier-b">
+          <h4>رمليّ — صفر ذكاء</h4>
+          <p>البنية والمجاني: الفلاتر، الخانات، إدارة العملاء، المخزون، المهام. كل ما يعمل بلا نداء نموذج.</p>
+          <div class="use">يظهر في: الرئيسية · بطاقة العرض · أدوات عمل الوسيط</div>
+        </div>
+      </div>
+      <div class="tier">
+        <div class="tier-cap" style="background:linear-gradient(145deg,#3AE6D2,#083F3A)">
+          <span class="hex" style="color:#04231F">#33E0CD — PLASMA</span>
+        </div>
+        <div class="tier-b">
+          <h4>بلازما — طبقة الذكاء</h4>
+          <p>البحث الدلالي، مساعد المطابقة، وكيل التلخيص، الشات. ولا يظهر هذا اللون في الرئيسية إطلاقاً — لأن الرئيسية بلا ذكاء.</p>
+          <div class="use">يظهر في: الخدمات الذكية · إفصاح الذكاء · وسوم التوسيع</div>
+        </div>
+      </div>
+      <div class="tier">
+        <div class="tier-cap" style="background:linear-gradient(145deg,#F5D590,#9E6D12)">
+          <span class="hex" style="color:#2A1C03">#D9A441 — GOLD</span>
+        </div>
+        <div class="tier-b">
+          <h4>ذهبيّ — المدفوع والقيمة</h4>
+          <p>السعر، شارة «مميّز»، سطر الترويج، الباقة، القفل. الذهبي هنا ليس فخامة — هو <b>إشارة إلى المال</b>.</p>
+          <div class="use">يظهر في: الأسعار · الشارات · أزرار الاشتراك · زر الإضافة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="neutrals">
+      <div class="neu"><div class="sw" style="background:#070C14"></div><div class="nm">الفراغ</div><div class="hx">#070C14</div></div>
+      <div class="neu"><div class="sw" style="background:#0F1928"></div><div class="nm">الطبقة</div><div class="hx">#0F1928</div></div>
+      <div class="neu"><div class="sw" style="background:#152234"></div><div class="nm">الطبقة العليا</div><div class="hx">#152234</div></div>
+      <div class="neu"><div class="sw" style="background:#1E2C40"></div><div class="nm">الخط</div><div class="hx">#1E2C40</div></div>
+      <div class="neu"><div class="sw" style="background:#7186A0"></div><div class="nm">الكثيب</div><div class="hx">#7186A0</div></div>
+      <div class="neu"><div class="sw" style="background:#D2DBE7"></div><div class="nm">الرمل</div><div class="hx">#D2DBE7</div></div>
+      <div class="neu"><div class="sw" style="background:#3FD183"></div><div class="nm">توثيق</div><div class="hx">#3FD183</div></div>
+      <div class="neu"><div class="sw" style="background:#F2555A"></div><div class="nm">إيقاف</div><div class="hx">#F2555A</div></div>
+    </div>
+    <p style="font-size:12.2px;color:var(--dune-dim);margin-top:13px;line-height:1.8">
+      الرماديات كلها منحازة إلى الأزرق بدرجة واحدة — رمادي محايد تماماً يُقرأ كأنه لم يُختر.
+      والأسود ليس أسود: <span class="num">#070C14</span> يحمل أثر السماء قبل الفجر.
+    </p>
+  </div>
+
+  <div class="wrap" style="margin-bottom:56px">
+    <div class="eyebrow" style="margin-bottom:16px">B · TYPE CARRIES THE DOCTRINE</div>
+    <h3 style="font-size:23px;color:var(--bone);font-weight:400;margin-bottom:10px;letter-spacing:-.025em">ثلاثة خطوط · ثلاث وظائف</h3>
+    <p class="sec-lede" style="margin:0 0 26px">
+      مبدؤك الثاني يقول: <b>الرقم من قاعدة البيانات — لا من نص ولا من مخرج نموذج.</b>
+      فجعلنا الرقم يُكتب بخطٍّ مختلف كلياً عن النثر. لا يستطيع مصمم ولا مبرمج أن يخلط بينهما بعد اليوم:
+      إن رأيت رقماً بخط النص فهو خطأ تسليم يُرى من بُعد متر.
+    </p>
+
+    <div class="type-grid">
+      <div class="spec">
+        <div class="role">Display</div>
+        <div class="face">Readex&nbsp;Pro — 200/300/500/600</div>
+        <div class="samp s-display">عروض ومشاريع<br>في مكان واحد</div>
+        <div class="why"><b>لماذا؟</b> خط عربي هندسي منخفض التباين، حروفه مبنية على الدائرة والمستقيم — أقرب ما يكون إلى «الشبكة» في هيئة حرف. يُستعمل في العناوين والأسماء فقط، بتتبّع سالب ووزن خفيف.</div>
+        <div class="scale"><span>38/1.06</span><span>27/1.2</span><span>20/1.4</span><span>-0.03em</span></div>
+      </div>
+      <div class="spec">
+        <div class="role">Interface</div>
+        <div class="face">IBM Plex Sans Arabic — 300…700</div>
+        <div class="samp s-ui">الوصف الحر معطّل<br>حتى تكتمل الخانات</div>
+        <div class="why"><b>لماذا؟</b> دقّة أدواتية تصمد عند ١١ بكسل — وهذا حجم أكثر النصوص في التطبيق. الوثيقة تنص على أن العربي يحتاج حجماً أكبر وارتفاع سطر أوسع، فرفعنا ارتفاع السطر إلى <span class="num">1.75</span> وألغينا تتبّع الحروف تماماً.</div>
+        <div class="scale"><span>15/1.75</span><span>12.5/1.8</span><span>11/1.6</span><span>0em</span></div>
+      </div>
+      <div class="spec">
+        <div class="role">Data · LTR</div>
+        <div class="face">JetBrains Mono — tabular</div>
+        <div class="samp s-mono">1,450,000<br>SAR · 420m²</div>
+        <div class="why"><b>لماذا؟</b> أرقام جدولية متساوية العرض تصطف رأسياً في الجداول والعدّادات. اتجاهها <span class="num">ltr</span> معزول داخل النص العربي بـ<span class="num">unicode-bidi:isolate</span> — فلا ينكسر السطر ولا تنقلب الفاصلة.</div>
+        <div class="scale"><span>tabular-nums</span><span>isolate</span><span>19/700</span><span>10/0.2em</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-bottom:56px">
+    <div class="eyebrow" style="margin-bottom:16px">C · ICON SYSTEM</div>
+    <h3 style="font-size:23px;color:var(--bone);font-weight:400;margin-bottom:10px;letter-spacing:-.025em">الأيقونات — شبكة ٢٤ وسماكة ١٫٧٥</h3>
+    <p class="sec-lede" style="margin:0 0 26px">
+      مرسومة يدوياً لهذه المنصة، لا مستوردة من مكتبة عامة. المفردات كلها عقارية أو تنظيمية:
+      صك، مساحة أرض، مساحة بناء، ترخيص، توثيق، مطابقة. ولا إيموجي في أي موضع — الإيموجي يُشيخ التطبيق في سنة.
+    </p>
+
+    <div class="icon-board">
+      <div class="ic"><svg><use href="#i-home"/></svg><span>الرئيسية</span></div>
+      <div class="ic"><svg><use href="#i-req"/></svg><span>الطلبات</span></div>
+      <div class="ic"><svg><use href="#i-chat"/></svg><span>المحادثات</span></div>
+      <div class="ic"><svg><use href="#i-user"/></svg><span>حسابي</span></div>
+      <div class="ic"><svg><use href="#i-land"/></svg><span>مساحة الأرض</span></div>
+      <div class="ic"><svg><use href="#i-area"/></svg><span>مساحة البناء</span></div>
+      <div class="ic"><svg><use href="#i-bed"/></svg><span>الغرف</span></div>
+      <div class="ic"><svg><use href="#i-bath"/></svg><span>دورات المياه</span></div>
+      <div class="ic"><svg><use href="#i-doc"/></svg><span>الصك</span></div>
+      <div class="ic"><svg><use href="#i-shield"/></svg><span>الترخيص</span></div>
+      <div class="ic"><svg><use href="#i-verified"/></svg><span>موثّق</span></div>
+      <div class="ic"><svg><use href="#i-build"/></svg><span>مشروع</span></div>
+      <div class="ic"><svg><use href="#i-layers"/></svg><span>نموذج وحدة</span></div>
+      <div class="ic"><svg><use href="#i-users"/></svg><span>إدارة العملاء</span></div>
+      <div class="ic"><svg><use href="#i-box"/></svg><span>المخزون</span></div>
+      <div class="ic"><svg><use href="#i-checks"/></svg><span>مهامي</span></div>
+      <div class="ic"><svg><use href="#i-ai"/></svg><span>ذكاء</span></div>
+      <div class="ic"><svg><use href="#i-target"/></svg><span>مطابقة</span></div>
+      <div class="ic"><svg><use href="#i-lock"/></svg><span>خلف الباقة</span></div>
+      <div class="ic"><svg><use href="#i-flag"/></svg><span>إبلاغ</span></div>
+    </div>
+
+    <div class="icon-rules">
+      <div class="irule"><div class="k">24 × 24</div><div class="v">صندوق موحّد · حشوة بصرية ٢ بكسل من كل جهة</div></div>
+      <div class="irule"><div class="k">1.75px</div><div class="v">سماكة واحدة لا تتغير · نهايات وزوايا دائرية</div></div>
+      <div class="irule"><div class="k">outline → fill</div><div class="v">التنقل السفلي وحده يتحول للمملوء عند التنشيط</div></div>
+      <div class="irule"><div class="k">no mirror</div><div class="v">الأيقونات الاتجاهية تنقلب مع RTL · والمحايدة لا تُمسّ</div></div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-bottom:56px">
+    <div class="eyebrow" style="margin-bottom:16px">D · DEPTH IS INFORMATION</div>
+    <h3 style="font-size:23px;color:var(--bone);font-weight:400;margin-bottom:10px;letter-spacing:-.025em">العمق معلومة لا زينة</h3>
+    <p class="sec-lede" style="margin:0 0 26px">
+      أربع طبقات لا خامسة، والارتفاع يعني الأولوية لا الجمال.
+      <b>الزجاج على الطبقة الطافية وحدها</b> — التنقل السفلي، الشارات فوق الصور، الأوراق المنبثقة.
+      ولا يلمس الزجاج مستوى المحتوى أبداً: زجاج على النص يجعله يهتزّ عند التمرير.
+      <em style="font-style:normal;color:var(--dune-dim)">(مرّر مؤشرك على الرسم)</em>
+    </p>
+    <div class="depth">
+      <div class="stackview">
+        <div class="layer" style="--tx:0px;--ty:78px;--sc:.94; z-index:1">الأرضية — الفراغ<span class="lz">z0</span></div>
+        <div class="layer" style="--tx:0px;--ty:26px;--sc:.97; z-index:2">المحتوى — البطاقات<span class="lz">z1</span></div>
+        <div class="layer" style="--tx:0px;--ty:-26px;--sc:1; z-index:3">الثابت — الرؤوس والتبويبات<span class="lz">z2</span></div>
+        <div class="layer" style="--tx:0px;--ty:-78px;--sc:1.03; z-index:4; border-color:var(--gold); color:var(--gold)">الطافي — الزجاج والأوراق<span class="lz" style="color:var(--gold-hot)">z3</span></div>
+      </div>
+      <div class="depth-list">
+        <div class="dl"><span class="z">z0</span><span class="nm">الفراغ</span><span class="ds">بلا ظل · بلا حدّ · هو الأرض التي تُقتطع منها الفتحات</span></div>
+        <div class="dl"><span class="z">z1</span><span class="nm">المحتوى</span><span class="ds">حدّ ١ بكسل + ظل خفيف · هنا كل البطاقات والجداول</span></div>
+        <div class="dl"><span class="z">z2</span><span class="nm">الثابت</span><span class="ds">يبقى عند التمرير · بلا زجاج لأنه يحمل نصاً</span></div>
+        <div class="dl"><span class="z">z3</span><span class="nm">الطافي</span><span class="ds">زجاج ٢٢ بكسل + تشبّع ١٦٠٪ · التنقل والأوراق والشارات</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="eyebrow" style="margin-bottom:16px">E · RTL-NATIVE, NOT MIRRORED</div>
+    <h3 style="font-size:23px;color:var(--bone);font-weight:400;margin-bottom:10px;letter-spacing:-.025em">عربيّ أصلاً — لا واجهة إنجليزية مقلوبة</h3>
+    <p class="sec-lede" style="margin:0 0 26px">
+      البحث كان صريحاً: التطبيقات التي تقلب واجهتها الإنجليزية إلى RTL تُصاب بمعدلات ارتداد عالية في الخليج.
+      فبُني هذا النظام عربياً من أول خط، والإنجليزية هي التي ستُشتق منه لاحقاً.
+    </p>
+    <div class="rtl-grid">
+      <div class="rtlc"><div class="h"><svg><use href="#i-swap"/></svg>خصائص منطقية لا فيزيائية</div><div class="p">لا وجود لـ<span class="num">left</span> ولا <span class="num">right</span> في الأنماط. كلها <span class="num">inline-start</span> و<span class="num">inline-end</span> — فتنقلب الواجهة كلها بتبديل سمة واحدة.</div></div>
+      <div class="rtlc"><div class="h"><svg><use href="#i-text"/></svg>نصّ أطول ٢٠–٣٠٪</div><div class="p">العربي أطول من الإنجليزي في التسميات القصيرة. فلا زر بعرض ثابت، ولا تسمية تنقل تُقصّ. اختُبرت كل تسمية بأطول صيغة محتملة.</div></div>
+      <div class="rtlc"><div class="h"><svg><use href="#i-scale"/></svg>الرقم يبقى LTR</div><div class="p">السعر والمساحة ورقم الجوال ورقم الترخيص تُعزل بـ<span class="num">unicode-bidi:isolate</span>. بدونها تنقلب <span class="num">1,450,000</span> عند حافة السطر.</div></div>
+      <div class="rtlc"><div class="h"><svg><use href="#i-next"/></svg>السحب ينعكس</div><div class="p">إن كان الحذف بسحب يمين→يسار في الإنجليزية، فهو يسار→يمين هنا. والرجوع من حافة اليمين لا اليسار.</div></div>
+    </div>
+  </div>
+</section>
+<hr class="rule">
+<style>
+/* مركّب الصور — مشهد معماري مرسوم بالكود، لا صور خارجية */
+.scene{position:absolute; inset:0; width:100%; height:100%; display:block}
+</style>
+
+<!-- ============ ٣ · التطبيق ============ -->
+<section id="app">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-idx">02</span>
+      <div>
+        <h2 class="sec-title">التطبيق — تسع شاشات حيّة</h2>
+        <p class="sec-lede">
+          ليست لقطات ثابتة. التنقل السفلي يعمل، والبطاقات تُفتح، والذكاء مقفل حتى تكتمل الخانات.
+          <b>جرّبها.</b> وبجانبها الشرح: أي قاعدة من وثيقتك تُنفّذها هذه الشاشة بالضبط.
+        </p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <!-- ===== الجهاز ===== -->
+      <div class="device-col">
+        <div class="phone" id="phone" data-mode="dark">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="statusbar">
+              <span>9:41</span>
+              <span class="sb-r">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 17h3v4H2zM7 13h3v8H7zM12 9h3v12h-3zM17 4h3v17h-3z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9.5a14 14 0 0 1 20 0M5.5 13a9 9 0 0 1 13 0M9 16.5a4 4 0 0 1 6 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+                <svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="18" height="10" rx="3"/><rect x="4" y="9" width="12" height="6" rx="1.6" fill="currentColor" stroke="none"/><path d="M22 11v2" stroke-linecap="round" stroke-width="2.4"/></svg>
+              </span>
+            </div>
+
+            <div class="view" id="view">
+
+              <!-- ---------- الرئيسية ---------- -->
+              <div class="pane on" data-pane="home">
+                <div class="shead">
+                  <div>
+                    <h2>الرئيسية</h2>
+                    <div class="sh-sub">الرياض · <span class="num">1,284</span> عرضاً منشوراً</div>
+                  </div>
+                  <div class="grow">
+                    <button class="iconbtn" title="الإشعارات"><svg><use href="#i-bell"/></svg></button>
+                  </div>
+                </div>
+
+                <div class="filterbar">
+                  <div class="fpill act">للبيع</div>
+                  <div class="fpill">للإيجار السنوي</div>
+                  <div class="fpill"><svg><use href="#i-pin"/></svg>الرياض</div>
+                  <div class="fpill">النرجس</div>
+                  <div class="fpill">الكل <span class="cnt">·المصدر</span></div>
+                  <div class="fpill"><svg><use href="#i-sliders"/></svg>تصفية متقدمة</div>
+                </div>
+
+                <div class="promo" data-go="account">
+                  <span class="pi"><svg><use href="#i-target"/></svg></span>
+                  <span class="pt">عندنا <b>١٤ عرضاً</b> يطابق ما تبحث عنه بدقة أكبر</span>
+                  <span class="pa">فعّل الباقة ←</span>
+                </div>
+
+                <div class="cards">
+
+                  <div class="card" data-go="listing">
+                    <div class="photo">
+                      <svg class="scene"><use href="#sc-villa"/></svg>
+                      <div class="badges">
+                        <span class="b b-feat">مميّز</span>
+                        <span class="b b-src">وساطة</span>
+                      </div>
+                      <button class="fav on" title="المفضلة"><svg><use href="#i-heart-f"/></svg></button>
+                    </div>
+                    <div class="cbody">
+                      <div class="ctitle">فيلا درج داخلي وشقة — حي النرجس</div>
+                      <div class="cloc"><svg><use href="#i-pin"/></svg>الرياض · النرجس · شمال</div>
+                      <div class="cprice">
+                        <span class="v">1,450,000</span><span class="u">ريال</span>
+                        <span class="neg">قابل للتفاوض</span>
+                      </div>
+                      <div class="cmeta">
+                        <div><svg><use href="#i-area"/></svg><span class="n">312</span>م² بناء</div>
+                        <div><svg><use href="#i-bed"/></svg><span class="n">6</span> غرف</div>
+                        <div><svg><use href="#i-doc"/></svg>بصك</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="card proj">
+                    <div class="photo">
+                      <svg class="scene"><use href="#sc-towers"/></svg>
+                      <div class="badges"><span class="b b-src" style="background:#0B3A3AC4;color:#8FF3E6;border-color:#3AE6D23D">مشروع مطوّر</span></div>
+                    </div>
+                    <div class="cbody">
+                      <div class="ctitle">مشروع أَوَج السكني — شركة بناء المستقبل</div>
+                      <div class="cloc"><svg><use href="#i-pin"/></svg>الرياض · حطين</div>
+                      <div class="cprice">
+                        <span class="u">ابتداءً من</span><span class="v">890,000</span><span class="u">ريال</span>
+                      </div>
+                      <div class="cmeta">
+                        <div><svg><use href="#i-layers"/></svg><span class="n">4</span> نماذج</div>
+                        <div><svg><use href="#i-box"/></svg><span class="n">27</span> وحدة متاحة</div>
+                        <div><svg><use href="#i-area"/></svg><span class="n">148</span>م²+</div>
+                      </div>
+                    </div>
+                    <div class="proj-strip">
+                      <span>نسبة البيع</span>
+                      <span class="bar"><i style="width:73%"></i></span>
+                      <span class="n">73%</span>
+                    </div>
+                  </div>
+
+                  <div class="card">
+                    <div class="photo">
+                      <svg class="scene"><use href="#sc-mid"/></svg>
+                      <div class="badges"><span class="b b-src">مالك فرد</span></div>
+                      <button class="fav" title="المفضلة"><svg><use href="#i-heart"/></svg></button>
+                    </div>
+                    <div class="cbody">
+                      <div class="ctitle">شقة ٣ غرف بمدخل مستقل — الملقا</div>
+                      <div class="cloc"><svg><use href="#i-pin"/></svg>الرياض · الملقا</div>
+                      <div class="cprice"><span class="v">72,000</span><span class="u">ريال / سنوياً</span></div>
+                      <div class="cmeta">
+                        <div><svg><use href="#i-area"/></svg><span class="n">165</span>م²</div>
+                        <div><svg><use href="#i-bed"/></svg><span class="n">3</span> غرف</div>
+                        <div><svg><use href="#i-bath"/></svg><span class="n">2</span> دورات</div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- ---------- صفحة العرض ---------- -->
+              <div class="pane" data-pane="listing">
+                <div class="hero-photo">
+                      <svg class="scene"><use href="#sc-villa"/></svg>
+                  <button class="backbtn" data-back style="position:absolute;top:14px;right:14px;z-index:5;background:#0A121CB8;border-color:#FFFFFF1F;color:#E6EEF8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)"><svg><use href="#i-back"/></svg></button>
+                  <div class="acts">
+                    <span class="a"><svg><use href="#i-share"/></svg></span>
+                    <span class="a" style="color:#F2555A"><svg><use href="#i-heart-f"/></svg></span>
+                  </div>
+                  <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+                </div>
+
+                <div class="sheet">
+                  <div class="dtitle">فيلا درج داخلي وشقة — حي النرجس</div>
+                  <div class="cloc" style="margin-top:7px"><svg><use href="#i-pin"/></svg>الرياض · النرجس · للبيع</div>
+                  <span class="dprice">1,450,000 <span style="font-size:14px;font-weight:400;color:var(--p-dim)">SAR</span></span>
+
+                  <div class="fields">
+                    <div class="fld"><span class="k"><svg><use href="#i-tag"/></svg>الغرض</span><span class="v">للبيع</span></div>
+                    <div class="fld"><span class="k"><svg><use href="#i-cal"/></svg>عمر العقار</span><span class="v num">3</span></div>
+                    <div class="fld"><span class="k"><svg><use href="#i-doc"/></svg>بصك</span><span class="v" style="color:var(--p-ok)">نعم</span></div>
+                    <div class="fld cond"><span class="k"><svg><use href="#i-money"/></svg>يقبل البنك</span><span class="v" style="color:var(--p-ok)">نعم</span></div>
+                    <div class="fld"><span class="k"><svg><use href="#i-land"/></svg>مساحة الأرض</span><span class="v num">400 m²</span></div>
+                    <div class="fld"><span class="k"><svg><use href="#i-area"/></svg>مساحة البناء</span><span class="v num">312 m²</span></div>
+                    <div class="fld"><span class="k"><svg><use href="#i-bed"/></svg>عدد الغرف</span><span class="v num">6</span></div>
+                    <div class="fld"><span class="k"><svg><use href="#i-swap"/></svg>قابل للتفاوض</span><span class="v">نعم</span></div>
+                  </div>
+                  <p style="font-size:10.5px;color:var(--p-dim);margin-top:8px;line-height:1.7">
+                    الحقل المميّز شرطيّ — «يقبل البنك» لا يظهر إلا إذا كان الجواب على «بصك» نعم.
+                  </p>
+
+                  <div class="blk-h">الوصف</div>
+                  <p class="desc">
+                    مدخل رئيسي من الشمال ومدخل خدمة منفصل. حوش خلفي مبلّط بمساحة تكفي سيارتين،
+                    وتراس علوي مطلّ على الشارع العريض. تشطيب سوبر لوكس، ومطبخ راكب.
+                    قريبة من مسجد الحي ومدارس البنين على بُعد شارعين.
+                  </p>
+
+                  <div class="license">
+                    <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-label="رمز الترخيص الإعلاني">
+                      <rect width="21" height="21" fill="#fff"/>
+                      <g fill="#0A121C">
+                        <path d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/>
+                        <path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2z" fill="#fff"/>
+                        <path d="M2.6 2.6h1.8v1.8H2.6zM16.6 2.6h1.8v1.8h-1.8zM2.6 16.6h1.8v1.8H2.6z"/>
+                        <path d="M8 1h1v2H8zM10 1h1v1h-1zM12 2h1v2h-1zM8 4h2v1H8zM11 3h1v1h-1zM8 6h1v1H8zM10 6h1v1h-1zM12 6h1v1h-1zM1 8h1v1H1zM3 8h2v1H3zM6 8h1v2H6zM1 10h2v1H1zM4 10h1v1H4zM1 12h1v1H1zM3 12h1v1H3zM5 12h1v1H5zM8 8h1v1H8zM10 8h2v1h-2zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h2v1h-2zM8 10h2v1H8zM11 10h1v1h-1zM13 10h2v1h-2zM16 10h1v1h-1zM18 10h1v1h-1zM8 12h1v1H8zM10 12h1v1h-1zM12 12h2v1h-2zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM8 14h2v1H8zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM18 14h1v1h-1zM8 16h1v2H8zM10 16h1v1h-1zM12 16h1v2h-1zM14 16h1v1h-1zM16 16h2v1h-2zM19 16h1v1h-1zM9 18h2v1H9zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h2v1h-2zM8 19h1v1H8zM11 19h1v1h-1zM14 19h2v1h-2zM19 19h1v1h-1z"/>
+                      </g>
+                    </svg>
+                    <div>
+                      <div class="lt"><svg><use href="#i-shield"/></svg>ترخيص إعلاني متحقَّق منه</div>
+                      <div class="ld">صادر عن الهيئة العامة للعقار. امسح الرمز للتحقق مباشرةً من موقع الهيئة — <b style="color:var(--p-txt2)">الرقم لا يُعرض كنص</b>.</div>
+                    </div>
+                  </div>
+
+                  <div class="blk-h">المُعلن</div>
+                  <div class="advertiser">
+                    <div class="av">م</div>
+                    <div>
+                      <div class="adv-n">مكتب مسارات العقارية <svg><use href="#i-verified"/></svg></div>
+                      <div class="adv-r">وسيط<span class="stars">★★★★☆</span><span class="num" style="font-size:10px">4.6</span></div>
+                    </div>
+                    <div class="adv-btns">
+                      <span class="cbtn"><svg><use href="#i-phone"/></svg></span>
+                      <span class="cbtn pri" data-go="chats"><svg><use href="#i-msg"/></svg></span>
+                    </div>
+                  </div>
+                  <p style="font-size:10.5px;color:var(--p-dim);margin-top:8px;line-height:1.7">
+                    زر المحادثة يسحب العرض معه — تُفتح المحادثة وفيها بطاقة هذا العرض مرفقة تلقائياً.
+                  </p>
+
+                  <button class="report"><svg><use href="#i-flag"/></svg>الإبلاغ عن هذا الإعلان</button>
+                </div>
+              </div>
+
+              <!-- ---------- الطلبات ---------- -->
+              <div class="pane" data-pane="requests">
+                <div class="shead">
+                  <div>
+                    <h2>الطلبات</h2>
+                    <div class="sh-sub">طلبات منشورة من كل الأدوار</div>
+                  </div>
+                  <div class="grow"><button class="iconbtn"><svg><use href="#i-filter"/></svg></button></div>
+                </div>
+                <div class="tabs">
+                  <div class="tab act">الكل</div>
+                  <div class="tab">وسطاء</div>
+                  <div class="tab">ملاك</div>
+                  <div class="tab">باحثون</div>
+                  <div class="tab">مطورون</div>
+                </div>
+
+                <div style="padding:0 18px">
+                  <div class="req">
+                    <div class="req-top">
+                      <span class="req-kind k-buy">طلب شراء</span>
+                      <span class="req-when">قبل 12 د</span>
+                    </div>
+                    <div class="req-line"><svg><use href="#i-pin"/></svg><span>الرياض · <b>النرجس، الياسمين، العارض</b></span></div>
+                    <div class="req-line"><svg><use href="#i-build"/></svg><span>فيلا · دور علوي</span></div>
+                    <div class="req-line"><svg><use href="#i-money"/></svg><span class="req-budget">1,200,000 — 1,600,000</span></div>
+                    <div class="req-note">يبي فيلا درج داخلي بمدخلين، يفضّل شمال الرياض وقريب من مدارس. جاهز يدفع كاش بدون تمويل.</div>
+                    <div class="req-foot">
+                      <span class="who"><span class="av" style="width:26px;height:26px;border-radius:9px;font-size:11px">ع</span>عبدالله ا.<span class="rl">باحث</span></span>
+                      <span class="sp">
+                        <span class="mini"><svg><use href="#i-phone"/></svg></span>
+                        <span class="mini"><svg><use href="#i-msg"/></svg></span>
+                        <span class="mini crm"><svg><use href="#i-users"/></svg>للعملاء</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="req">
+                    <div class="req-top">
+                      <span class="req-kind k-rent">طلب إيجار</span>
+                      <span class="req-when">قبل ساعة</span>
+                    </div>
+                    <div class="req-line"><svg><use href="#i-pin"/></svg><span>جدة · <b>الشاطئ، النعيم</b></span></div>
+                    <div class="req-line"><svg><use href="#i-build"/></svg><span>شقة</span></div>
+                    <div class="req-line"><svg><use href="#i-money"/></svg><span class="req-budget">45,000 — 70,000</span></div>
+                    <div class="req-note">مطلوب شقة ٣ غرف بمواقف مظللة، الدور لا يهم بشرط وجود مصعد.</div>
+                    <div class="req-foot">
+                      <span class="who"><span class="av" style="width:26px;height:26px;border-radius:9px;font-size:11px">ن</span>نورة ق.<span class="rl">مالك</span></span>
+                      <span class="sp">
+                        <span class="mini"><svg><use href="#i-phone"/></svg></span>
+                        <span class="mini"><svg><use href="#i-msg"/></svg></span>
+                        <span class="mini crm"><svg><use href="#i-users"/></svg>للعملاء</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="req">
+                    <div class="req-top">
+                      <span class="req-kind k-buy">طلب شراء</span>
+                      <span class="req-when">قبل 3 س</span>
+                    </div>
+                    <div class="req-line"><svg><use href="#i-pin"/></svg><span>الرياض · <b>حطين، الملقا</b></span></div>
+                    <div class="req-line"><svg><use href="#i-build"/></svg><span>أرض تجارية</span></div>
+                    <div class="req-line"><svg><use href="#i-money"/></svg><span class="req-budget">4,000,000 — 6,500,000</span></div>
+                    <div class="req-note">أرض على شارعين لمشروع سكني، الواجهة لا تقل عن ٣٠ متراً.</div>
+                    <div class="req-foot">
+                      <span class="who"><span class="av" style="width:26px;height:26px;border-radius:9px;font-size:11px">ب</span>بناء المستقبل<span class="rl">مطوّر</span></span>
+                      <span class="sp">
+                        <span class="mini"><svg><use href="#i-phone"/></svg></span>
+                        <span class="mini"><svg><use href="#i-msg"/></svg></span>
+                        <span class="mini crm"><svg><use href="#i-users"/></svg>للعملاء</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ---------- المحادثات ---------- -->
+              <div class="pane" data-pane="chats">
+                <div class="shead">
+                  <div><h2>المحادثات</h2><div class="sh-sub">المحادثة تبدأ من عرض أو طلب</div></div>
+                </div>
+
+                <div class="aichat">
+                  <span class="pinned">ثابت أعلى الشاشة</span>
+                  <div class="row">
+                    <span class="orb"><svg><use href="#i-ai"/></svg></span>
+                    <div>
+                      <h4>الشات الذكي</h4>
+                      <p>شروط التملك · أنواع الصك · متطلبات التمويل</p>
+                    </div>
+                    <div class="quota"><div class="q">7/10</div><div class="l">اليوم</div></div>
+                  </div>
+                </div>
+
+                <div class="tabs">
+                  <div class="tab act">الكل</div>
+                  <div class="tab">ملاك</div>
+                  <div class="tab">وسطاء</div>
+                  <div class="tab">مطورون</div>
+                  <div class="tab">باحثون</div>
+                </div>
+
+                <div class="thread">
+                  <div class="av">ع</div>
+                  <div class="th-b">
+                    <div class="th-top"><span class="th-n">عبدالله العتيبي</span><svg><use href="#i-verified"/></svg><span class="th-t">9:12</span></div>
+                    <span class="th-ctx"><svg><use href="#i-home"/></svg>فيلا النرجس · 1,450,000</span>
+                    <div class="th-m">طيب، أقدر أعاين يوم الخميس العصر؟</div>
+                  </div>
+                  <span class="unread">2</span>
+                </div>
+                <div class="thread">
+                  <div class="av">ب</div>
+                  <div class="th-b">
+                    <div class="th-top"><span class="th-n">بناء المستقبل</span><svg><use href="#i-verified"/></svg><span class="th-t">أمس</span></div>
+                    <span class="th-ctx"><svg><use href="#i-build"/></svg>مشروع أَوَج · نموذج C1</span>
+                    <div class="th-m">النموذج C1 باقي منه ٦ وحدات بالسعر الحالي.</div>
+                  </div>
+                </div>
+                <div class="thread">
+                  <div class="av">ن</div>
+                  <div class="th-b">
+                    <div class="th-top"><span class="th-n">نورة القحطاني</span><span class="th-t">الثلاثاء</span></div>
+                    <span class="th-ctx"><svg><use href="#i-req"/></svg>طلب إيجار · جدة</span>
+                    <div class="th-m">شكراً لك، بانتظار الصور.</div>
+                  </div>
+                </div>
+
+                <div style="padding:30px 26px;text-align:center">
+                  <div style="width:52px;height:52px;border-radius:16px;margin:0 auto 13px;display:grid;place-items:center;background:var(--p-surf2);border:1px solid var(--p-line);color:var(--p-dim)"><svg style="width:24px;height:24px"><use href="#i-msg"/></svg></div>
+                  <div style="font-size:12.5px;color:var(--p-txt2);line-height:1.8">لا توجد محادثات أخرى.<br>المحادثة تبدأ من صفحة عرض أو طلب — افتح عرضاً واضغط زر المحادثة.</div>
+                </div>
+              </div>
+
+              <!-- ---------- حسابي ---------- -->
+              <div class="pane" data-pane="account">
+                <div class="shead">
+                  <div><h2>حسابي</h2></div>
+                  <div class="grow"><button class="iconbtn"><svg><use href="#i-cog"/></svg></button></div>
+                </div>
+
+                <div class="usercard aperture">
+                  <div class="lattice"></div>
+                  <div class="uc-top">
+                    <div class="uc-av">م</div>
+                    <div>
+                      <div class="uc-n">مكتب مسارات العقارية <svg><use href="#i-verified"/></svg></div>
+                      <div class="uc-role">وسيط معتمد <span class="lic">FAL 1200 4471</span></div>
+                      <div class="uc-stars">★★★★☆ <small>4.6 · 38 تقييماً</small></div>
+                    </div>
+                  </div>
+                  <div class="counters">
+                    <div class="ctr"><div class="v">1,204</div><div class="l">المتابِعون</div></div>
+                    <div class="ctr"><div class="v">86</div><div class="l">يتابِع</div></div>
+                    <div class="ctr"><div class="v">42</div><div class="l">المفضلة</div></div>
+                  </div>
+                </div>
+                <p style="font-size:10.5px;color:var(--p-dim);padding:9px 18px 0;line-height:1.7">
+                  هوية لا محفظة — لا معلومة مالية واحدة في هذه البطاقة.
+                </p>
+
+                <div class="blk-h" style="margin:18px 18px 10px">الخدمات الذكية</div>
+                <div class="svc-grid">
+                  <div class="svc ai locked" data-go="search">
+                    <span class="tag">ذكاء</span>
+                    <span class="si"><svg><use href="#i-search"/></svg></span>
+                    <span class="sn">البحث الدلالي</span>
+                    <span class="sd">في العروض · ٢٥ يومياً</span>
+                    <span class="lock"><b><svg><use href="#i-lock"/></svg>خلف الباقة</b></span>
+                  </div>
+                  <div class="svc ai locked">
+                    <span class="tag">ذكاء</span>
+                    <span class="si"><svg><use href="#i-req"/></svg></span>
+                    <span class="sn">البحث في الطلبات</span>
+                    <span class="sd">للوسيط حصراً</span>
+                    <span class="lock"><b><svg><use href="#i-lock"/></svg>خلف الباقة</b></span>
+                  </div>
+                  <div class="svc ai" data-go="match">
+                    <span class="tag">ذكاء</span>
+                    <span class="si"><svg><use href="#i-target"/></svg></span>
+                    <span class="sn">مساعد المطابقة</span>
+                    <span class="sd">١٥ يومياً · متاح</span>
+                  </div>
+                  <div class="svc ai">
+                    <span class="tag">ذكاء</span>
+                    <span class="si"><svg><use href="#i-ai"/></svg></span>
+                    <span class="sn">وكيل التلخيص</span>
+                    <span class="sd">٢ يومياً في المجاني</span>
+                  </div>
+                </div>
+
+                <div class="blk-h" style="margin:20px 18px 10px">أدوات العمل <span style="font-size:9.5px;font-weight:600;color:var(--p-dim);border:1px solid var(--p-line);padding:2px 7px;border-radius:20px;background:var(--p-surf2)">صفر ذكاء · معزولة</span></div>
+                <div class="svc-grid">
+                  <div class="svc zero" data-go="crm">
+                    <span class="tag">مفتوح</span>
+                    <span class="si"><svg><use href="#i-users"/></svg></span>
+                    <span class="sn">إدارة العملاء</span>
+                    <span class="sd">54 عميلاً</span>
+                  </div>
+                  <div class="svc zero">
+                    <span class="tag">مفتوح</span>
+                    <span class="si"><svg><use href="#i-user"/></svg></span>
+                    <span class="sn">إدارة الملاك</span>
+                    <span class="sd">تُملأ من النشر</span>
+                  </div>
+                  <div class="svc zero">
+                    <span class="tag">10/10</span>
+                    <span class="si"><svg><use href="#i-box"/></svg></span>
+                    <span class="sn">المخزون</span>
+                    <span class="sd">عروض غير منشورة</span>
+                  </div>
+                  <div class="svc zero">
+                    <span class="tag">7 مفتوحة</span>
+                    <span class="si"><svg><use href="#i-checks"/></svg></span>
+                    <span class="sn">مهامي</span>
+                    <span class="sd">2 متأخرة</span>
+                  </div>
+                </div>
+
+                <div class="blk-h" style="margin:20px 18px 6px">الإعدادات</div>
+                <div class="setrow" data-theme-toggle><span class="si2"><svg><use href="#i-moon"/></svg></span><span class="t">المظهر</span><span class="val" id="modeLabel">داكن</span></div>
+                <div class="setrow"><span class="si2"><svg><use href="#i-globe"/></svg></span><span class="t">اللغة</span><span class="val">العربية</span></div>
+                <div class="setrow"><span class="si2"><svg><use href="#i-bell"/></svg></span><span class="t">الإشعارات</span><span class="arw"><svg><use href="#i-next"/></svg></span></div>
+                <div class="setrow"><span class="si2"><svg><use href="#i-card"/></svg></span><span class="t">الاشتراكات</span><span class="val" style="color:var(--p-gold)">مجاني</span></div>
+                <div class="setrow"><span class="si2"><svg><use href="#i-shield"/></svg></span><span class="t">الشروط والسياسات</span><span class="arw"><svg><use href="#i-next"/></svg></span></div>
+                <div class="setrow"><span class="si2"><svg><use href="#i-flag"/></svg></span><span class="t">الدعم والشكاوى</span><span class="arw"><svg><use href="#i-next"/></svg></span></div>
+              </div>
+
+              <!-- ---------- البحث الدلالي ---------- -->
+              <div class="pane" data-pane="search">
+                <div class="shead">
+                  <button class="backbtn" data-back><svg><use href="#i-back"/></svg></button>
+                  <div><h2>البحث الدلالي</h2><div class="sh-sub">الخانات تصفّي · ثم يقرأ الذكاء</div></div>
+                  <div class="grow"><span class="chip chip-ai" style="align-self:center"><svg style="width:11px;height:11px"><use href="#i-ai"/></svg>ذكاء</span></div>
+                </div>
+
+                <div class="gate">
+                  <div class="gstep" data-gate="1"><span class="gn">1</span><div><div class="gl">المدينة</div><div class="gv" data-val>اختر المدينة</div></div><span class="req">إجباري</span></div>
+                  <div class="gstep" data-gate="2"><span class="gn">2</span><div><div class="gl">الحي</div><div class="gv" data-val>اختر الحي</div></div><span class="req">إجباري</span></div>
+                  <div class="gstep" data-gate="3"><span class="gn">3</span><div><div class="gl">نوع العقار</div><div class="gv" data-val>اختر النوع</div></div><span class="req">إجباري</span></div>
+                </div>
+
+                <div class="freetext off" id="ftBox">
+                  <div class="ft-h"><svg><use href="#i-ai"/></svg>الوصف الحر<span class="st">معطّل</span></div>
+                  <div class="ft-area" id="ftArea">يُفتح بعد اكتمال الخانات الثلاث أعلاه…</div>
+                </div>
+
+                <button class="gobtn off" id="goBtn"><svg><use href="#i-search"/></svg>ابحث</button>
+
+                <div class="gatenote">
+                  <svg><use href="#i-info"/></svg>
+                  <span>الذكاء لا يبحث في المخزون كله — يبحث داخل <b style="color:var(--p-txt2)">٣٠٠ مرشّح</b> يحددها الاستعلام. وبلا الخانات لا توجد قائمة مرشحين، فينهار سقف الزمن وتكلفة البطاقة معاً.</span>
+                </div>
+                <div class="gatenote" style="margin-top:8px">
+                  <svg><use href="#i-money"/></svg>
+                  <span>وإن ذكرت سعراً في نصّك — «بحدود ٩٠٠ ألف» — يُستخرج ويُطبَّق <b style="color:var(--p-txt2)">شرطاً رقمياً في الاستعلام</b>، لا يُترك للنموذج ليقارنه. الأرقام تُصفّى ولا تُقرأ.</span>
+                </div>
+                <div class="disclose" style="margin:14px 18px 0">
+                  <svg><use href="#i-ai"/></svg>
+                  <span>الترتيب بمساعدة الذكاء الاصطناعي · الأسعار والمساحات من بيانات الإعلان</span>
+                </div>
+              </div>
+
+              <!-- ---------- مساعد المطابقة ---------- -->
+              <div class="pane" data-pane="match">
+                <div class="shead">
+                  <button class="backbtn" data-back><svg><use href="#i-back"/></svg></button>
+                  <div><h2>مساعد المطابقة</h2><div class="sh-sub">رغبتك المحفوظة · <span class="num">14</span> نتيجة</div></div>
+                </div>
+
+                <div class="grouphead"><span class="gh">مطابق</span><span class="gcount">6</span><span class="line"></span></div>
+                <div class="cards">
+                  <div class="card" data-go="listing">
+                    <div class="photo" style="height:118px">
+                      <svg class="scene"><use href="#sc-villa"/></svg>
+                    </div>
+                    <div class="cbody">
+                      <div class="ctitle">فيلا درج داخلي — النرجس</div>
+                      <div class="cprice"><span class="v">1,450,000</span><span class="u">ريال</span></div>
+                      <div class="wtags">
+                        <span class="wtag"><svg style="width:10px;height:10px"><use href="#i-check"/></svg>الحي مطلوب</span>
+                        <span class="wtag">داخل الميزانية</span>
+                        <span class="wtag">6 غرف</span>
+                      </div>
+                    </div>
+                    <div class="verdict">
+                      <button class="vbtn yes"><svg><use href="#i-check"/></svg>مطابق</button>
+                      <button class="vbtn no"><svg><use href="#i-x"/></svg>غير مطابق</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grouphead"><span class="gh">لتوسيع الإدراك</span><span class="gcount">8</span><span class="line"></span></div>
+                <p style="font-size:10.8px;color:var(--p-dim);padding:0 18px 10px;line-height:1.75">
+                  الميزانية ±١٥٪ أولاً · ثم الأحياء المجاورة · ثم الاثنان معاً. والمجموعتان لا تتقاطعان.
+                </p>
+                <div class="cards">
+                  <div class="card">
+                    <div class="photo" style="height:118px">
+                      <svg class="scene"><use href="#sc-mid"/></svg>
+                    </div>
+                    <div class="cbody">
+                      <div class="ctitle">فيلا زاوية — حي الياسمين</div>
+                      <div class="cprice"><span class="v">1,620,000</span><span class="u">ريال</span></div>
+                      <div class="wtags">
+                        <span class="wtag near">حي مجاور</span>
+                        <span class="wtag up">أعلى بـ8%</span>
+                        <span class="wtag">مساحة أكبر</span>
+                      </div>
+                    </div>
+                    <div class="prevnote">
+                      <svg><use href="#i-clock"/></svg>
+                      <span>ملاحظتك السابقة على هذا العرض: «الشارع ضيق» — ٢١ يوليو</span>
+                    </div>
+                    <div class="verdict">
+                      <button class="vbtn yes"><svg><use href="#i-check"/></svg>مطابق</button>
+                      <button class="vbtn no sel"><svg><use href="#i-x"/></svg>غير مطابق</button>
+                    </div>
+                  </div>
+                </div>
+                <p style="font-size:10.5px;color:var(--p-dim);padding:14px 18px 0;line-height:1.75">
+                  الوسوم مولّدة بالكود لا بالنموذج — صفر تكلفة وصفر هلوسة. ولا تعليل نصيّ هنا: المستخدم سجّل رغبته فالسبب معروف.
+                </p>
+              </div>
+
+              <!-- ---------- إدارة العملاء ---------- -->
+              <div class="pane" data-pane="crm">
+                <div class="shead">
+                  <button class="backbtn" data-back><svg><use href="#i-back"/></svg></button>
+                  <div><h2>إدارة العملاء</h2><div class="sh-sub"><span class="num">54</span> عميلاً · معزولة تماماً</div></div>
+                  <div class="grow"><button class="iconbtn"><svg><use href="#i-plus"/></svg></button></div>
+                </div>
+
+                <div style="padding:0 18px">
+                  <div class="client">
+                    <div class="av" style="width:38px;height:38px;border-radius:12px;font-size:14px">ع</div>
+                    <div style="flex:1;min-width:0">
+                      <div class="cl-n">عبدالله العتيبي</div>
+                      <div class="cl-m"><span class="num">0555 214 880</span> · شراء · النرجس</div>
+                    </div>
+                    <span class="state st-act">نشط</span>
+                  </div>
+
+                  <div class="blk-h">الملاحظات <span style="font-size:10px;font-weight:500;color:var(--p-dim)">التصنيف قبل النص</span></div>
+
+                  <div class="note-item cash">
+                    <div class="ni-top"><span class="ni-cat cash">كاش</span><span class="ni-d">2026-08-21</span></div>
+                    <div class="ni-t">جاهز يدفع كاش بدون تمويل، ويبي الإفراغ خلال أسبوعين.</div>
+                  </div>
+                  <div class="note-item">
+                    <div class="ni-top"><span class="ni-cat">تم العرض</span><span class="ni-d">2026-08-18</span></div>
+                    <div class="ni-t">عرضت عليه فيلتين بالنرجس وواحدة بالياسمين.</div>
+                  </div>
+                  <div class="note-item obj">
+                    <div class="ni-top"><span class="ni-cat obj">اعتراض</span><span class="ni-d">2026-08-16</span></div>
+                    <div class="ni-t">قال السعر مرتفع مقابل المساحة، ويبي أرض ٤٠٠ فأكثر.</div>
+                  </div>
+                  <div class="note-item rej">
+                    <div class="ni-top"><span class="ni-cat rej">رفض</span><span class="ni-d">2026-08-11</span></div>
+                    <div class="ni-t">جبت له عقار ورفض لأن الشارع ضيق.</div>
+                  </div>
+
+                  <button class="sumbtn">
+                    <svg><use href="#i-ai"/></svg>تلخيص الملاحظات <span class="cost">4 ملاحظات</span>
+                  </button>
+                  <p style="font-size:10.5px;color:var(--p-dim);margin-top:10px;line-height:1.75">
+                    يُحذف اسم العميل ورقمه قبل الإرسال — النموذج يرى «عميلاً» بلا هوية.
+                    وبصمة الملاحظات محفوظة: الضغط مرة أخرى بلا ملاحظة جديدة يعيد الملخّص المحفوظ بلا خصم من الرصيد.
+                  </p>
+                </div>
+              </div>
+
+            </div><!-- /view -->
+
+            <!-- ---------- التنقل السفلي ---------- -->
+            <nav class="nav">
+              <button class="nb act" data-nav="home"><svg class="out"><use href="#i-home"/></svg><svg class="fill"><use href="#i-home-f"/></svg><span>الرئيسية</span></button>
+              <button class="nb" data-nav="requests"><svg class="out"><use href="#i-req"/></svg><svg class="fill"><use href="#i-req-f"/></svg><span>الطلبات</span></button>
+              <button class="nb raise" id="addBtn"><span class="cap"><svg><use href="#i-plus"/></svg></span><span>الإضافة</span></button>
+              <button class="nb" data-nav="chats"><svg class="out"><use href="#i-chat"/></svg><svg class="fill"><use href="#i-chat-f"/></svg><span>المحادثات</span></button>
+              <button class="nb" data-nav="account"><svg class="out"><use href="#i-user"/></svg><svg class="fill"><use href="#i-user-f"/></svg><span>حسابي</span></button>
+            </nav>
+
+            <!-- ---------- ورقة الإضافة ---------- -->
+            <div class="scrim" id="scrim">
+              <div class="bsheet">
+                <div class="grip"></div>
+                <h3>ماذا تريد أن تضيف؟</h3>
+                <p class="bs-d">أنت مسجَّل كـ<b style="color:var(--p-gold)">وسيط</b> — فالخياران مفتوحان لك.</p>
+                <div class="opt offer">
+                  <span class="oi"><svg><use href="#i-home"/></svg></span>
+                  <div><div class="on">عرض عقاري</div><div class="od">يبدأ بمعلومات المالك — تُحفظ في إدارة الملاك</div></div>
+                  <span class="oa"><svg><use href="#i-next"/></svg></span>
+                </div>
+                <div class="opt request">
+                  <span class="oi"><svg><use href="#i-req"/></svg></span>
+                  <div><div class="on">طلب</div><div class="od">تعبّي أولاً ثم تدفع · ويُحفظ مسودة إن لم تدفع</div></div>
+                  <span class="oa"><svg><use href="#i-next"/></svg></span>
+                </div>
+                <div class="roleline">
+                  <b>الباحث</b> يرى هذه الأيقونة أيضاً — لكنها تفتح <b>طلباً فقط</b>.<br>و<b>المطوّر</b> تفتح له <b>مشروعاً</b> لا عرضاً مفرداً.
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /screen -->
+        </div><!-- /phone -->
+
+        <div class="switchrow">
+          <button class="tog act" id="darkTog"><svg><use href="#i-moon"/></svg>داكن</button>
+          <button class="tog" id="lightTog"><svg><use href="#i-sun"/></svg>فاتح</button>
+        </div>
+        <div class="hint">TAP THE NAV · OPEN A CARD · TRY THE LOCKED SEARCH</div>
+      </div>
+
+      <!-- ===== رفّ الشروح ===== -->
+      <div class="rail">
+        <div class="rail-sticky">
+
+          <div class="ann on" data-ann="home">
+            <div class="a-eye">SCREEN 01 · HOME</div>
+            <h3>الرئيسية — والذكاء غائب عمداً</h3>
+            <p>هذه أهم شاشة في التطبيق، وأخطر ما فيها هو ما لا تراه: <b>لا شريط بحث نصي، ولا لون فيروزي، ولا زر «مطابق»</b>. الغياب هنا قرار لا نقص.</p>
+            <ul>
+              <li><span class="bul">١</span><span><b>لا بحث نصي إطلاقاً.</b> شريط نصي بلا ذكاء يُنتج نتائج رديئة، فيستنتج المستخدم أن المنصة ضعيفة لا أن الميزة محجوبة.</span></li>
+              <li><span class="bul">٢</span><span><b>السعر إلزامي على البطاقة.</b> بطاقة بلا سعر تجبر المستخدم على فتح كل شيء ليعرف — أسرع طريق لإغلاق التطبيق.</span></li>
+              <li><span class="bul">٣</span><span><b>بطاقة المشروع تُقرأ قبل أن تُقرأ.</b> حدّ فيروزي، «ابتداءً من»، وشريط نسبة البيع — تختلف عن العرض المفرد قبل أن تصل عينك للنص.</span></li>
+              <li><span class="bul">٤</span><span><b>سطر ترويج واحد لا نافذة.</b> رقم حقيقي محسوب بالخانات بلا نداء ذكاء. يحوّل الحرمان من إحباط إلى فضول.</span></li>
+            </ul>
+            <div class="rulebox"><em>القاعدة البصرية:</em> الفيروزي ممنوع في هذه الشاشة. غيابه هو ما يجعل ظهوره في «حسابي» يعني شيئاً.</div>
+          </div>
+
+          <div class="ann" data-ann="listing">
+            <div class="a-eye">SCREEN 02 · LISTING</div>
+            <h3>صفحة العرض — والرقم لا يُكتب بخط النثر</h3>
+            <p>الترتيب هنا ليس اجتهاداً — هو الترتيب المعتمد في وثيقتك حرفياً، من معرض الصور إلى زر الإبلاغ.</p>
+            <ul>
+              <li><span class="bul">١</span><span><b>خط منفصل للأرقام.</b> كل رقم في الجدول بـ JetBrains Mono واتجاه <span class="num">ltr</span> معزول. الرقم بخط النثر = خطأ تسليم يُرى بالعين.</span></li>
+              <li><span class="bul">٢</span><span><b>«يقبل البنك» حقل شرطي.</b> مميّز بشريط فيروزي وخلفية خفيفة — لا يظهر إلا إذا كان «بصك» نعم. عرضه دائماً يربك المُعلن ويُنتج بيانات خاطئة.</span></li>
+              <li><span class="bul">٣</span><span><b>الترخيص رمز QR لا نص.</b> مرسوم هنا فعلاً. وعرض رقم غير متحقق منه يعرّضك لغرامات اللائحة.</span></li>
+              <li><span class="bul">٤</span><span><b>زر الإبلاغ ظاهر دائماً</b> أسفل كل عرض — شرط متجر إلزامي، وغيابه سبب رفض مباشر.</span></li>
+            </ul>
+            <div class="rulebox"><em>القاعدة البصرية:</em> زر المحادثة أخضر ومملوء، وزر الاتصال محايد. الأخضر يعني «يبدأ محادثة تسحب العرض معها».</div>
+          </div>
+
+          <div class="ann" data-ann="requests">
+            <div class="a-eye">SCREEN 03 · REQUESTS</div>
+            <h3>الطلبات — شاشة لم تكن في القالب</h3>
+            <p>الموضع الثاني في التنقل تحوّل من المحادثات إلى الطلبات، والمحادثات نزلت للرابع، وإعلاناتي انتقلت داخل حسابي.</p>
+            <ul>
+              <li><span class="bul">١</span><span><b>«الكل» هو الافتراضي دائماً</b> — كما في فلتر مصدر العرض. الهدف أن يعرف المستخدم نوع من نشر الطلب قبل أن يتواصل.</span></li>
+              <li><span class="bul">٢</span><span><b>نوع الطلب لون لا كلمة.</b> شراء أخضر، إيجار فيروزي — يُفرز بالعين قبل القراءة.</span></li>
+              <li><span class="bul">٣</span><span><b>«إضافة إلى إدارة العملاء» بلون ذهبي</b> — لأنه الزر الذي يحوّل الطلب إلى عمل. وهو للوسيط والمطوّر فقط.</span></li>
+              <li><span class="bul">٤</span><span><b>«طلباتي» ليست هنا.</b> هي داخل حسابي. هذه الشاشة للطلبات العامة المنشورة من الجميع.</span></li>
+            </ul>
+          </div>
+
+          <div class="ann" data-ann="chats">
+            <div class="a-eye">SCREEN 04 · CHATS</div>
+            <h3>المحادثات — والشات ثابت لا عائم</h3>
+            <p>الأيقونة العائمة تلاحق المستخدم في كل شاشة فيضغطها بالخطأ ويستنزف رصيده اليومي — ثم تصير مصدر إحباط. فثُبّت أعلى القائمة ولا يتحرك مع التبويبات.</p>
+            <ul>
+              <li><span class="bul">١</span><span><b>العدّاد <span class="num">7/10</span> ظاهر قبل الدخول</b> — لا يكتشف المستخدم نفاد رصيده بعد أن كتب سؤاله.</span></li>
+              <li><span class="bul">٢</span><span><b>كل محادثة تحمل سياقها.</b> شارة ذهبية صغيرة تُظهر العرض أو الطلب الذي وُلدت منه — فيعرف الطرفان الموضوع بلا شرح.</span></li>
+              <li><span class="bul">٣</span><span><b>حالة الفراغ تعلّم لا تعتذر:</b> «المحادثة تبدأ من صفحة عرض أو طلب» — رسالة مفيدة لا شاشة بيضاء.</span></li>
+            </ul>
+            <div class="rulebox"><em>القاعدة البصرية:</em> الشات الذكي هو العنصر الفيروزي الوحيد في هذه الشاشة — لأنه الذكاء الوحيد فيها.</div>
+          </div>
+
+          <div class="ann" data-ann="account">
+            <div class="a-eye">SCREEN 05 · ACCOUNT</div>
+            <h3>حسابي — حيث يصير نحو اللون مقروءاً</h3>
+            <p>هنا وحدها تجتمع القواعد اللونية الثلاث في شاشة واحدة، فيقرأ المستخدم النظام كله في ثانيتين: فيروزي = ذكاء، رمادي = مفتوح، قفل ذهبي = يُشترى.</p>
+            <ul>
+              <li><span class="bul">١</span><span><b>البطاقة مقتطعة الزوايا</b> — الفتحة النجدية مطبَّقة حرفياً. هوية لا محفظة: صفر معلومة مالية فيها.</span></li>
+              <li><span class="bul">٢</span><span><b>المفضلة عدّاد لا أيقونة.</b> واحدة بجوار المتابعين أوضح من اثنتين متشابهتين في التنقل.</span></li>
+              <li><span class="bul">٣</span><span><b>إدارة العملاء مفتوحة والبحث مقفل.</b> الوسيط يبني عمله على المنصة فيرتبط بها — ثم يرى الفرصة المقفلة. ومن أدخل خمسين عميلاً لن يغادر.</span></li>
+              <li><span class="bul">٤</span><span><b>القفل لا يُخفي البطاقة.</b> يتدرّج فوقها فتبقى مقروءة — ميزة تُشترى لا ميزة غائبة.</span></li>
+            </ul>
+            <div class="rulebox"><em>جرّب:</em> اضغط «المظهر» في الإعدادات — الوضع الفاتح مصمَّم بالكامل لا مقلوب آلياً.</div>
+          </div>
+
+          <div class="ann" data-ann="search">
+            <div class="a-eye">SCREEN 06 · SEMANTIC SEARCH</div>
+            <h3>الخانات قبل النص — مرسومة لا مكتوبة</h3>
+            <p>هذه الشاشة هي مبدؤك الأول مجسَّماً. الوصف الحر <b>مطفأ بصرياً</b> — شفافية وتشبّع منخفض — وزر «ابحث» رمادي معطّل. ولا رسالة خطأ واحدة.</p>
+            <ul>
+              <li><span class="bul">١</span><span><b>املأ الخانات الثلاث بالترتيب</b> — راقب الوصف وهو يستيقظ وزر البحث وهو يشتعل. التعليم بالحالة لا بالتحذير.</span></li>
+              <li><span class="bul">٢</span><span><b>الحي يعتمد على المدينة.</b> لا يُفتح قبلها — تبعية مرئية لا مخفية.</span></li>
+              <li><span class="bul">٣</span><span><b>الإفصاح عن الذكاء بخط واضح</b> أسفل الشاشة — متطلب متاجر ٢٠٢٦، وآبل تشترط ظهوره لا إخفاءه في الشروط.</span></li>
+            </ul>
+            <div class="rulebox"><em>لماذا هذا التصميم يوفّر مالاً:</em> بلا الخانات لا توجد قائمة مرشحين، فينهار سقف الزمن (<span class="num">1.2–3.5s</span>) وتكلفة البطاقة معاً. التعطيل البصري حماية للميزانية لا للذوق.</div>
+          </div>
+
+          <div class="ann" data-ann="match">
+            <div class="a-eye">SCREEN 07 · MATCHING</div>
+            <h3>مجموعتان لا تتقاطعان</h3>
+            <p>«مطابق» و«لتوسيع الإدراك» مفصولتان برأس مجموعة وعدّاد. والتوسيع يُنفَّذ في SQL لا في النموذج — شرط قبول يُختبر.</p>
+            <ul>
+              <li><span class="bul">١</span><span><b>الوسوم مولّدة بالكود.</b> «حي مجاور» فيروزي، «أعلى بـ٨٪» ذهبي — صفر تكلفة وصفر هلوسة. ولا تعليل نصيّ إطلاقاً.</span></li>
+              <li><span class="bul">٢</span><span><b>مطابق / غير مطابق أسفل كل نتيجة</b> — أثمن إشارة تجمعها المنصة. وهي هنا وفي البحث الدلالي فقط، ولا وجود لها في الرئيسية.</span></li>
+              <li><span class="bul">٣</span><span><b>«المنصة تتذكرك».</b> ملاحظتك السابقة على العرض تظهر مع تاريخها — استعلام على <span class="num">search_feedback</span> بلا أي ذكاء.</span></li>
+            </ul>
+          </div>
+
+          <div class="ann" data-ann="crm">
+            <div class="a-eye">SCREEN 08 · BROKER CRM</div>
+            <h3>التصنيف قبل النص — ولون لكل تصنيف</h3>
+            <p>نص بلا تصنيف لا يمكن تحليله لاحقاً. فأعطينا كل تصنيف نقطةً ملوّنة على خطّ زمني رأسي: كاش أخضر، اعتراض ذهبي، رفض أحمر.</p>
+            <ul>
+              <li><span class="bul">١</span><span><b>الخط الزمني يقرأ رحلة العميل بالعين</b> — تسلسل النقاط الملوّنة يكشف نمط العميل قبل قراءة كلمة.</span></li>
+              <li><span class="bul">٢</span><span><b>زر التلخيص فيروزي</b> — الذكاء الوحيد في أدوات العمل كلها، فيُميَّز بلونه. ويظهر بعد ٣ ملاحظات فأكثر.</span></li>
+              <li><span class="bul">٣</span><span><b>عزل تام.</b> هذه الشاشة لا تظهر في الملف العام إطلاقاً، وكل استعلام يحمل معرّف صاحب الحساب في شرطه — في الباك إند لا في الواجهة.</span></li>
+            </ul>
+            <div class="rulebox"><em>التصنيف نصف قيمة الملاحظة</em> — وهو ما يجعل «أسباب الرفض» تقريراً قابلاً للبيع لاحقاً.</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /stage -->
+  </div>
+</section>
+<hr class="rule">
+
+<!-- ============ ٤ · حالات لا تُنسى ============ -->
+<section id="states">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-idx">03</span>
+      <div>
+        <h2 class="sec-title">حالات لا تُنسى</h2>
+        <p class="sec-lede">
+          وثيقتك تقول: <b>«المصممون ينتجون الحالة المثالية عادةً، فيسلّمها المبرمج، ثم تُكتشف بعد الإطلاق»</b> — واعتبرتها بنداً يُرد التسليم بدونه.
+          فصُمّمت هنا قبل الحالة المثالية لا بعدها. وكل واحدة لها لون من نحو الهوية نفسه.
+        </p>
+      </div>
+    </div>
+
+    <div class="states">
+      <div class="state-tile"><span class="si3"><svg><use href="#i-empty"/></svg></span>
+        <h4>لا نتائج في الفلتر</h4><p>رسالة تشرح لماذا، لا شاشة بيضاء.</p>
+        <div class="fix"><svg><use href="#i-check"/></svg><span>زر «وسّع البحث» + زر «ارفع طلب بحث» — وهي أعلى لحظة استعداد للدفع في رحلة الباحث كلها.</span></div>
+      </div>
+      <div class="state-tile"><span class="si3"><svg><use href="#i-home"/></svg></span>
+        <h4>لا عروض في حسابه</h4><p>حساب جديد بلا محتوى.</p>
+        <div class="fix"><svg><use href="#i-check"/></svg><span>رسالة + زر «أضف أول عرض» يفتح مسار النشر مباشرة.</span></div>
+      </div>
+      <div class="state-tile"><span class="si3"><svg><use href="#i-users"/></svg></span>
+        <h4>لا عملاء في الإدارة</h4><p>أول دخول للوسيط.</p>
+        <div class="fix"><svg><use href="#i-check"/></svg><span>رسالة + زر «أضف عميلاً» — لأن الحقول هنا هي ما يقرأه مساعد المطابقة.</span></div>
+      </div>
+      <div class="state-tile bad"><span class="si3"><svg><use href="#i-wifioff"/></svg></span>
+        <h4>انقطاع الإنترنت</h4><p>الحالة الأكثر إهمالاً في التسليم.</p>
+        <div class="fix"><svg><use href="#i-check"/></svg><span>رسالة صريحة + زر إعادة محاولة. الشاشة البيضاء هنا عيب تسليم يُرد.</span></div>
+      </div>
+      <div class="state-tile warn"><span class="si3"><svg><use href="#i-lock"/></svg></span>
+        <h4>تجاوز الحد اليومي</h4><p>نفد رصيد خدمة ذكية.</p>
+        <div class="fix"><svg><use href="#i-check"/></svg><span>رسالة واحدة + موعد التجديد + زر الباقة — <b>ولا تكشف أي عدّاد امتلأ</b>.</span></div>
+      </div>
+      <div class="state-tile ai"><span class="si3"><svg><use href="#i-ai"/></svg></span>
+        <h4>تعذّر الذكاء</h4><p>فشل نداء النموذج.</p>
+        <div class="fix"><svg><use href="#i-check"/></svg><span>تُعرض نتائج الاسترجاع بلا تعليل — ولا يرى المستخدم عطلاً أصلاً.</span></div>
+      </div>
+      <div class="state-tile bad"><span class="si3"><svg><use href="#i-shield"/></svg></span>
+        <h4>فشل التحقق من فال</h4><p>رخصة غير سارية عند التسجيل.</p>
+        <div class="fix"><svg><use href="#i-check"/></svg><span>رسالة صريحة · لا يُفتح الحساب · <b>ولا وعد بزمن محدد</b>.</span></div>
+      </div>
+      <div class="state-tile warn"><span class="si3"><svg><use href="#i-clock"/></svg></span>
+        <h4>نفاد رصيد التراخيص</h4><p>رصيد الهيئة انتهى أثناء النشر.</p>
+        <div class="fix"><svg><use href="#i-check"/></svg><span>«قيد إصدار الترخيص» ويكمل تلقائياً عند الشحن — لا شاشة خطأ ولا فقدان بيانات.</span></div>
+      </div>
+      <div class="state-tile"><span class="si3"><svg><use href="#i-doc"/></svg></span>
+        <h4>وصف لم يُعتمد</h4><p>مرّت ٧٢ ساعة بلا موافقة المُعلن.</p>
+        <div class="fix"><svg><use href="#i-check"/></svg><span>يُنشر الوصف الأصلي كما هو — لا يبقى معلقاً بلا نهاية.</span></div>
+      </div>
+      <div class="state-tile"><span class="si3"><svg><use href="#i-box"/></svg></span>
+        <h4>مشروع بلا وحدة متاحة</h4><p>نفدت كل النماذج.</p>
+        <div class="fix"><svg><use href="#i-check"/></svg><span>يختفي من البحث والمطابقة تلقائياً — ونماذجه المباعة تبقى مختومة «تم البيع» لا مخفية.</span></div>
+      </div>
+      <div class="state-tile warn"><span class="si3"><svg><use href="#i-card"/></svg></span>
+        <h4>طلب لم يُدفع</h4><p>أكمل النموذج ولم يدفع.</p>
+        <div class="fix"><svg><use href="#i-check"/></svg><span>يُحفظ مسودة ويُذكَّر به — فتكسب من يتردد اليوم ويعود غداً.</span></div>
+      </div>
+      <div class="state-tile ai"><span class="si3"><svg><use href="#i-alert"/></svg></span>
+        <h4>التحديث الإجباري</h4><p>إصدار أقدم من الأدنى المقبول.</p>
+        <div class="fix"><svg><use href="#i-check"/></svg><span>شاشة تمنع الاستخدام وزر واحد للمتجر — <b>لا زر إغلاق ولا تخطٍّ</b>.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-b">
+        <div class="brandline" style="margin:0">
+          <svg class="mark" style="width:38px;height:38px" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M4 4h30l10 10v30H14L4 34Z" fill="none" stroke="var(--gold)" stroke-width="1.6"/>
+            <path d="M13 13h22v22H13Z" fill="none" stroke="var(--plasma)" stroke-width="1.3" opacity=".85"/>
+            <path d="M24 9.5 38.5 24 24 38.5 9.5 24Z" fill="none" stroke="var(--sand)" stroke-width="1.1" opacity=".45"/>
+            <path d="M20 20h8v8h-8Z" fill="var(--gold)"/>
+          </svg>
+          <div class="brandname">زون<small>ZONE&nbsp;·&nbsp;DESIGN SYSTEM</small></div>
+        </div>
+        <p>
+          نظام «الشبكة» — مشتق من وثيقة الشاشات والقواعد v1.1، ومن بحثٍ في هوية التصميم قبل رسم أول بكسل.
+          العمارة النجدية أُخذ مبدؤها لا زخرفتها، وطبقات الخدمة صارت نحواً لونياً، والرقم أُعطي خطاً لا يشاركه فيه النثر.
+        </p>
+      </div>
+      <div class="foot-meta">
+        <span><b>Type</b> Readex Pro · IBM Plex Sans Arabic · JetBrains Mono</span>
+        <span><b>Grid</b> 8pt modular · 24px icon box · 1.75 stroke</span>
+        <span><b>Depth</b> 4 levels · glass on z3 only</span>
+        <span><b>Direction</b> RTL-native · logical properties</span>
+        <span><b>Themes</b> dark + light, both authored</span>
+        <span><b>Screens</b> 9 interactive · 12 mandatory states</span>
+      </div>
+    </div>
+    <div class="srclist">
+      <span style="font-size:11px;color:var(--dune-dim);margin-inline-end:6px">مراجع البحث:</span>
+      <a href="https://www.sanjaydey.com/mobile-ui-trends-2026-glassmorphism-spatial-computing/" target="_blank" rel="noopener">Mobile UI Trends 2026 — Glassmorphism to Spatial</a>
+      <a href="https://www.milaajbrandset.com/blog/rtl-mobile-app-design-arabic-users/" target="_blank" rel="noopener">RTL UI Guide for Arabic Users</a>
+      <a href="https://hamrix.com/ksa/blog/arabic-rtl-ui-ux-design-guide" target="_blank" rel="noopener">Arabic RTL UI/UX Guide — KSA</a>
+      <a href="https://wasila.blog/najdi-architecture-traditional-saudi-design/" target="_blank" rel="noopener">Najdi Architecture — Principle over Motif</a>
+      <a href="https://bateeltech.sa/en/blog/" target="_blank" rel="noopener">هويات بصرية سعودية ناجحة</a>
+      <a href="https://iconly.ai/blog/icon-trends-2026/" target="_blank" rel="noopener">Icon Design Trends 2026</a>
+      <a href="https://www.untitledui.com/blog/icon-sets" target="_blank" rel="noopener">Icon Sets — Stroke Standards</a>
+      <a href="https://www.techugo.com/blog/how-vision-2030-is-driving-innovation-in-saudi-real-estate-mobile-apps/" target="_blank" rel="noopener">Vision 2030 & Saudi Real Estate Apps</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var view=document.getElementById('view');
+  var phone=document.getElementById('phone');
+  var scrim=document.getElementById('scrim');
+  var panes=view.querySelectorAll('.pane');
+  var anns=document.querySelectorAll('.ann');
+  var navBtns=document.querySelectorAll('.nb[data-nav]');
+  var history=['home'];
+
+  function show(name,push){
+    var found=false;
+    panes.forEach(function(p){
+      var on=p.getAttribute('data-pane')===name;
+      p.classList.toggle('on',on);
+      if(on) found=true;
+    });
+    if(!found) return;
+    anns.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-ann')===name); });
+    navBtns.forEach(function(b){ b.classList.toggle('act', b.getAttribute('data-nav')===name); });
+    view.scrollTop=0;
+    if(push!==false && history[history.length-1]!==name) history.push(name);
+  }
+
+  /* التنقل السفلي */
+  navBtns.forEach(function(b){
+    b.addEventListener('click',function(){ history=['home']; show(b.getAttribute('data-nav')); });
+  });
+
+  /* الانتقال من البطاقات والخدمات */
+  view.addEventListener('click',function(e){
+    var go=e.target.closest('[data-go]');
+    if(go){ show(go.getAttribute('data-go')); return; }
+    var back=e.target.closest('[data-back]');
+    if(back){
+      history.pop();
+      show(history[history.length-1]||'home',false);
+      return;
+    }
+    /* المفضلة */
+    var fav=e.target.closest('.fav');
+    if(fav){
+      e.stopPropagation();
+      var on=fav.classList.toggle('on');
+      fav.querySelector('use').setAttribute('href', on?'#i-heart-f':'#i-heart');
+      return;
+    }
+    /* التبويبات والفلاتر */
+    var tab=e.target.closest('.tab');
+    if(tab){ tab.parentNode.querySelectorAll('.tab').forEach(function(t){t.classList.remove('act')}); tab.classList.add('act'); return; }
+    var fp=e.target.closest('.fpill');
+    if(fp && (fp.textContent.indexOf('للبيع')>-1 || fp.textContent.indexOf('للإيجار')>-1)){
+      fp.parentNode.querySelectorAll('.fpill').forEach(function(t){
+        if(t.textContent.indexOf('للبيع')>-1||t.textContent.indexOf('للإيجار')>-1) t.classList.remove('act');
+      });
+      fp.classList.add('act'); return;
+    }
+    /* مطابق / غير مطابق */
+    var vb=e.target.closest('.vbtn');
+    if(vb){ vb.parentNode.querySelectorAll('.vbtn').forEach(function(t){t.classList.remove('sel')}); vb.classList.add('sel'); return; }
+  });
+
+  /* ورقة الإضافة */
+  document.getElementById('addBtn').addEventListener('click',function(){ scrim.classList.add('on'); });
+  scrim.addEventListener('click',function(e){ if(e.target===scrim) scrim.classList.remove('on'); });
+  scrim.querySelectorAll('.opt').forEach(function(o){ o.addEventListener('click',function(){ scrim.classList.remove('on'); }); });
+
+  /* بوابة البحث الدلالي — الخانات قبل النص */
+  var gateVals={1:['الرياض','جدة','الدمام','الخبر'],2:['النرجس','الملقا','حطين','الياسمين'],3:['فيلا','شقة','دور','أرض']};
+  var gatePick={1:0,2:0,3:0};
+  var gateDone={1:false,2:false,3:false};
+  document.querySelectorAll('.gstep').forEach(function(g){
+    g.addEventListener('click',function(){
+      var k=g.getAttribute('data-gate');
+      if(k==='2' && !gateDone[1]) return;      /* الحي يعتمد على المدينة */
+      if(k==='3' && !(gateDone[1]&&gateDone[2])) return;
+      if(!gateDone[k]){ gateDone[k]=true; } else { gatePick[k]=(gatePick[k]+1)%gateVals[k].length; }
+      g.classList.add('done');
+      g.querySelector('[data-val]').textContent=gateVals[k][gatePick[k]];
+      var req=g.querySelector('.req'); if(req) req.remove();
+      var gc=g.querySelector('.gc'); if(!gc){ var s=document.createElement('span'); s.className='gc'; s.innerHTML='<svg><use href="#i-check"/></svg>'; g.appendChild(s); }
+      refreshGate();
+    });
+  });
+  function refreshGate(){
+    var all=gateDone[1]&&gateDone[2]&&gateDone[3];
+    var box=document.getElementById('ftBox'), btn=document.getElementById('goBtn'), area=document.getElementById('ftArea');
+    box.classList.toggle('off',!all); box.classList.toggle('on',all);
+    box.querySelector('.st').textContent=all?'مفعّل':'معطّل';
+    btn.classList.toggle('off',!all); btn.classList.toggle('on',all);
+    area.textContent=all
+      ? 'أبي بيت مدخلين وحوش واسع، والشارع ما يكون ضيق. بحدود ٩٠٠ ألف.'
+      : 'يُفتح بعد اكتمال الخانات الثلاث أعلاه…';
+  }
+
+  /* المظهر — فاتح وداكن مصمَّمان كلاهما */
+  var darkTog=document.getElementById('darkTog'), lightTog=document.getElementById('lightTog'), label=document.getElementById('modeLabel');
+  function setMode(m){
+    phone.setAttribute('data-mode',m);
+    darkTog.classList.toggle('act',m==='dark');
+    lightTog.classList.toggle('act',m==='light');
+    if(label) label.textContent = m==='dark' ? 'داكن' : 'فاتح';
+    var u=document.querySelector('[data-theme-toggle] use');
+    if(u) u.setAttribute('href', m==='dark' ? '#i-moon' : '#i-sun');
+  }
+  darkTog.addEventListener('click',function(){setMode('dark')});
+  lightTog.addEventListener('click',function(){setMode('light')});
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(r){
+    r.addEventListener('click',function(){ setMode(phone.getAttribute('data-mode')==='dark'?'light':'dark'); });
+  });
+})();
+</script>
